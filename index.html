@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AHEI 커플 식단</title>
+  <!-- PWA / 홈 화면 추가 메타태그 (iOS Safari & Android Chrome) -->
+  <meta name="theme-color" content="#5F8068" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="AHEI 커플 식단" />
+  <meta name="application-name" content="AHEI 커플 식단" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%235F8068%22%2F%3E%3Cpath%20d%3D%22M160%20342c0-108%2078-174%20196-174%200%20118-66%20196-174%20196h-22v-22z%22%20fill%3D%22%23FAF8F4%22%2F%3E%3Cpath%20d%3D%22M174%20338c42-54%2096-96%20164-130%22%20stroke%3D%22%235F8068%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22180%22%20r%3D%2218%22%20fill%3D%22%23D0765C%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%235F8068%22%2F%3E%3Cpath%20d%3D%22M160%20342c0-108%2078-174%20196-174%200%20118-66%20196-174%20196h-22v-22z%22%20fill%3D%22%23FAF8F4%22%2F%3E%3Cpath%20d%3D%22M174%20338c42-54%2096-96%20164-130%22%20stroke%3D%22%235F8068%22%20stroke-width%3D%2222%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22180%22%20r%3D%2218%22%20fill%3D%22%23D0765C%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22AHEI%20%EC%BB%A4%ED%94%8C%20%EC%8B%9D%EB%8B%A8%22%2C%20%22short_name%22%3A%20%22AHEI%20%EC%BB%A4%ED%94%8C%20%EC%8B%9D%EB%8B%A8%22%2C%20%22description%22%3A%20%22Nature%20Medicine%202025%20AHEI%2030%EC%9D%BC%20%EC%BB%A4%ED%94%8C%20%ED%95%9C%EC%8B%9D%20%EC%8B%9D%EB%8B%A8%C2%B7%EC%8B%9D%EB%B9%84%C2%B7%EC%BA%98%EB%A6%B0%EB%8D%94%C2%B7%EC%B6%94%EC%96%B5%20%EA%B3%B5%EC%9C%A0%20%EC%95%B1%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23FAF8F4%22%2C%20%22theme_color%22%3A%20%22%235F8068%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%25235F8068%2522%252F%253E%253Cpath%2520d%253D%2522M160%2520342c0-108%252078-174%2520196-174%25200%2520118-66%2520196-174%2520196h-22v-22z%2522%2520fill%253D%2522%2523FAF8F4%2522%252F%253E%253Cpath%2520d%253D%2522M174%2520338c42-54%252096-96%2520164-130%2522%2520stroke%253D%2522%25235F8068%2522%2520stroke-width%253D%252222%2522%2520stroke-linecap%253D%2522round%2522%2520fill%253D%2522none%2522%252F%253E%253Ccircle%2520cx%253D%2522332%2522%2520cy%253D%2522180%2522%2520r%253D%252218%2522%2520fill%253D%2522%2523D0765C%2522%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22192x192%20512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F4',
+            sand: '#F2EDE4',
+            borderwarm: '#EAE4DA',
+            sage: {
+              50: '#F2F6F3',
+              100: '#E3ECE5',
+              200: '#C5D8C9',
+              500: '#5F8068',
+              600: '#4E6B56',
+              700: '#3D5544',
+            },
+            coral: {
+              50: '#FCF3F0',
+              100: '#F7E2DB',
+              200: '#EEC4B6',
+              500: '#D0765C',
+              600: '#BA6047',
+              700: '#9A4B35',
+            },
+            ink: {
+              900: '#272C28',
+              600: '#646D66',
+              400: '#959D96',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 2px 12px rgba(43, 48, 44, 0.04)',
+            card: '0 6px 24px rgba(43, 48, 44, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #FAF8F4;
+      color: #272C28;
+      font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="checkbox"].ahei-check { accent-color: #5F8068; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 미니멀 상단 헤더 -->
+  <header class="sticky top-0 z-30 bg-cream/92 backdrop-blur-md border-b border-borderwarm">
+    <div class="max-w-5xl mx-auto px-4 h-15 py-2.5 flex items-center justify-between gap-2">
+      <!-- 브랜드 + 심플 동기화 배지 -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-sage-500 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="leaf" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-ink-900 truncate">AHEI 30일</h1>
+            <button id="syncBadgeBtn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-borderwarm text-[10px] font-medium text-ink-600 hover:bg-sand transition shrink-0" title="동기화 상태">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-ink-400"></span>
+              <span id="syncText" class="hidden xs:inline sm:inline">로컬 저장 중</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PC 5탭 네비게이션 -->
+      <nav class="hidden md:flex items-center gap-1 bg-sand/80 p-1 rounded-xl" aria-label="주요 메뉴">
+        <button data-tab="today" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">오늘</button>
+        <button data-tab="planner" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">식단표</button>
+        <button data-tab="calendar" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">캘린더</button>
+        <button data-tab="stats" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">비용·통계</button>
+        <button data-tab="grocery" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap">장보기</button>
+      </nav>
+
+      <!-- 우측 최소 버튼: 나/여친/함께 + 연동 아이콘 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="inline-flex items-center bg-white border border-borderwarm p-0.5 rounded-xl" role="tablist">
+          <button data-profile="me" class="profile-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap">나</button>
+          <button data-profile="gf" class="profile-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap">여친</button>
+          <button data-profile="both" class="profile-btn px-2 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap">함께</button>
+        </div>
+        <button id="btnOpenShare" class="w-8 h-8 rounded-xl bg-white border border-borderwarm hover:bg-sage-50 text-ink-600 hover:text-sage-700 flex items-center justify-center transition" title="공유 · 실시간 연동" aria-label="공유 및 실시간 연동">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- URL 해시 자동 감지 배너 -->
+  <div id="hashBanner" class="hidden max-w-5xl mx-auto px-4 pt-3 w-full">
+    <div class="bg-sage-50 border border-sage-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs">
+      <span class="text-sage-700 font-medium">공유 링크에서 식단 기록이 감지됐어요.</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnApplyHash" class="px-3 py-1 rounded-lg bg-sage-500 text-white font-semibold">불러오기</button>
+        <button id="btnDismissHash" class="px-2 py-1 rounded-lg bg-white border border-borderwarm text-ink-600">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-24 md:pb-12">
+
+    <!-- ============== 탭 1: 오늘 ============== -->
+    <section id="view-today" class="tab-view space-y-5 fade-in">
+      <!-- 날짜 이동 + 한눈에 보는 오늘 점수/식비 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button id="btnPrevDay" class="w-8 h-8 rounded-xl bg-cream hover:bg-sand flex items-center justify-center transition" aria-label="이전 날">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="todayDayBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sage-100 text-sage-700">Day 1</span>
+              <span id="todayDateLabel" class="text-sm sm:text-base font-bold text-ink-900">2026-12-28 (월)</span>
+            </div>
+            <p class="text-[11px] text-ink-400 mt-0.5">Nature Medicine 2025 · AHEI 건강 노화 식단</p>
+          </div>
+          <button id="btnNextDay" class="w-8 h-8 rounded-xl bg-cream hover:bg-sand flex items-center justify-center transition" aria-label="다음 날">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-5 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-borderwarm">
+          <div>
+            <p class="text-[11px] text-ink-400">오늘 점수</p>
+            <p class="text-xl font-bold text-sage-700 leading-tight"><span id="todayScoreVal">0</span><span class="text-xs font-normal text-ink-400">/100</span></p>
+          </div>
+          <div class="w-px h-8 bg-borderwarm"></div>
+          <div>
+            <p class="text-[11px] text-ink-400">오늘 식비</p>
+            <p class="text-xl font-bold text-ink-900 leading-tight"><span id="todayCostVal">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+          </div>
+          <div class="ml-auto sm:ml-2 flex items-center gap-1.5 shrink-0">
+            <label class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="오늘 사진 기록 추가">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">사진 기록</span>
+              <input id="todayPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <button id="btnQuickKakao" class="px-3 py-2 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>카톡 요약
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오늘의 4끼 카드 (SVG 일러스트 + 체크 + 비용 입력) -->
+      <div id="todayMealsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- 오늘의 추억 사진 카드 (업로드된 경우 표시) -->
+      <div id="todayPhotosSection" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-ink-900">오늘의 추억 기록</h2>
+          <button type="button" id="btnGoAllMemories" class="text-[11px] font-medium text-sage-600 hover:underline">전체 모아보기</button>
+        </div>
+        <div id="todayPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- 최소화 5대 클린 체크 (심플한 칩 형태) -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-ink-900">클린 체크 <span class="text-xs font-normal text-ink-400 ml-1">최소화 식품 피하기 (+4점)</span></h2>
+          <button id="btnOpenEvidence" class="text-[11px] font-medium text-sage-600 hover:underline">논문 근거</button>
+        </div>
+        <div id="cautionContainer" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ============== 탭 2: 식단표 ============== -->
+    <section id="view-planner" class="tab-view hidden space-y-4 fade-in">
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-ink-900">30일 식단표</h2>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex bg-sand p-0.5 rounded-xl">
+              <button data-pview="week" class="pview-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">주간</button>
+              <button data-pview="day" class="pview-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition">날짜별</button>
+            </div>
+            <button id="btnResetMeals" class="text-[11px] text-ink-400 hover:text-coral-600 px-2 py-1">초기화</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="mealSearchInput" type="text" placeholder="메뉴·재료 검색 (고등어, 두부, 요거트...)" class="w-full pl-9 pr-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/25" />
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="mealFilterChips">
+            <button data-filter="전체" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">전체</button>
+            <button data-filter="채식" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">채식</button>
+            <button data-filter="고단백" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">고단백</button>
+            <button data-filter="초간편" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">초간편</button>
+            <button data-filter="오메가3" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">오메가3</button>
+            <button data-filter="콩·두부" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">콩·두부</button>
+          </div>
+        </div>
+
+        <div id="plannerWeekTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-pweek="1" class="pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">1주차</button>
+          <button data-pweek="2" class="pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">2주차</button>
+          <button data-pweek="3" class="pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">3주차</button>
+          <button data-pweek="4" class="pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">4주차 (22~30일)</button>
+          <button data-pweek="0" class="pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">전체</button>
+        </div>
+      </div>
+
+      <div id="plannerListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ============== 탭: 캘린더 & 기념일 & 추억 ============== -->
+    <section id="view-calendar" class="tab-view hidden space-y-4 fade-in">
+      <!-- 다가오는 기념일 D-Day 카드 -->
+      <div id="ddayStrip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- 월간 달력 카드 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btnPrevMonth" class="w-8 h-8 rounded-xl bg-cream hover:bg-sand flex items-center justify-center transition" aria-label="이전 달">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <h2 id="calMonthTitle" class="text-base font-bold text-ink-900 min-w-[100px] text-center">2026년 12월</h2>
+            <button id="btnNextMonth" class="w-8 h-8 rounded-xl bg-cream hover:bg-sand flex items-center justify-center transition" aria-label="다음 달">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnCalToday" class="px-2.5 py-1.5 rounded-xl bg-sand text-ink-600 text-[11px] font-semibold hover:bg-borderwarm transition">오늘</button>
+            <button id="btnAddEventTop" class="px-3 py-1.5 rounded-xl bg-sage-500 text-white text-[11px] font-semibold hover:bg-sage-600 flex items-center gap-1 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>일정 추가
+            </button>
+          </div>
+        </div>
+
+        <!-- 범례 -->
+        <div class="flex flex-wrap items-center gap-3 text-[10px] text-ink-600">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-coral-500"></span>기념일</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sage-500"></span>함께</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-500"></span><span id="calLegendMe">나</span></span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span id="calLegendGf">여친</span></span>
+          <span class="inline-flex items-center gap-1"><i data-lucide="camera" class="w-3 h-3 text-ink-400"></i>사진</span>
+        </div>
+
+        <!-- 요일 헤더 -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-ink-400">
+          <span class="text-coral-500">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-sage-600">토</span>
+        </div>
+        <div id="calGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+      </div>
+
+      <!-- 선택 날짜 상세 패널 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderwarm">
+          <div>
+            <h3 id="calDetailDate" class="text-sm sm:text-base font-bold text-ink-900">2026-12-28</h3>
+            <p id="calDetailSub" class="text-[11px] text-ink-400 mt-0.5">선택한 날짜의 일정·식단·사진 기록</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label class="px-3 py-1.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>사진 기록 추가
+              <input id="calPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+            <button id="btnAddEventDetail" class="px-3 py-1.5 rounded-xl bg-ink-900 text-white text-[11px] font-semibold hover:bg-sage-700 transition">+ 일정</button>
+          </div>
+        </div>
+
+        <!-- 연결된 식단·식비 요약 -->
+        <div id="calLinkedMealBox" class="hidden bg-cream/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs min-w-0">
+            <span class="font-bold text-sage-700" id="calLinkedDayBadge">Day 1</span>
+            <span class="text-ink-600 ml-1.5" id="calLinkedMealText">점심: 고등어구이</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="calLinkedCostText" class="text-xs font-bold text-ink-900">0원</span>
+            <button id="btnCalJumpMeal" class="text-[11px] font-semibold text-sage-600 hover:underline">오늘 탭 이동</button>
+          </div>
+        </div>
+
+        <!-- 일정 목록 -->
+        <div id="calEventsList" class="space-y-2"></div>
+
+        <!-- 해당 날짜 사진 카드 -->
+        <div id="calDayPhotosWrap" class="hidden space-y-2 pt-2 border-t border-borderwarm/70">
+          <p class="text-xs font-bold text-ink-900">이 날의 추억 사진</p>
+          <div id="calDayPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- 추억 모아보기 타임라인 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-ink-900 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-coral-500"></i>추억 모아보기
+            <span id="memoryCountBadge" class="text-[11px] font-medium text-ink-400">0장</span>
+          </h3>
+          <div class="flex items-center gap-1">
+            <button data-mfilter="all" class="mem-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ink-900 text-white">전체</button>
+            <button data-mfilter="me" class="mem-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-ink-600">나</button>
+            <button data-mfilter="gf" class="mem-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-ink-600">여친</button>
+          </div>
+        </div>
+        <div id="allMemoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ============== 탭 3: 비용·통계 ============== -->
+    <section id="view-stats" class="tab-view hidden space-y-4 fade-in">
+      <!-- 핵심 식비 KPI -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft">
+          <p class="text-[11px] text-ink-400">오늘 지출</p>
+          <p class="text-xl font-bold text-ink-900 mt-1"><span id="statTodayCost">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft">
+          <p class="text-[11px] text-ink-400">이번 주 합계</p>
+          <p class="text-xl font-bold text-sage-700 mt-1"><span id="statWeekCost">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft">
+          <p class="text-[11px] text-ink-400">이번 달 총 식비</p>
+          <p class="text-xl font-bold text-coral-600 mt-1"><span id="statMonthCost">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft">
+          <p class="text-[11px] text-ink-400">1인당 평균 (월)</p>
+          <p class="text-xl font-bold text-ink-900 mt-1"><span id="statPerPerson">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft col-span-2 lg:col-span-1">
+          <p class="text-[11px] text-ink-400">끼니당 평균</p>
+          <p class="text-xl font-bold text-ink-900 mt-1"><span id="statPerMeal">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+        </div>
+      </div>
+
+      <!-- 월 목표 식비 진행 바 & 결제자 분담 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-ink-900">월 목표 식비 진행률</h2>
+            <p id="budgetStatusText" class="text-xs text-ink-600 mt-0.5">목표 대비 0% 사용</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <label for="monthlyBudgetInput" class="text-[11px] text-ink-400">목표</label>
+            <input id="monthlyBudgetInput" type="number" step="10000" min="0" class="w-28 px-2.5 py-1.5 rounded-xl bg-cream border border-borderwarm text-xs font-semibold text-right focus:outline-none focus:ring-2 focus:ring-sage-500/25" />
+            <span class="text-xs text-ink-600">원</span>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-sand rounded-full overflow-hidden">
+          <div id="budgetBar" class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="bg-sage-50 rounded-2xl py-2.5 px-2">
+            <p class="text-[10px] font-semibold text-sage-700" id="payerLabelMe">나 결제</p>
+            <p id="statPaidMe" class="text-sm font-bold text-ink-900 mt-0.5">0원</p>
+          </div>
+          <div class="bg-coral-50 rounded-2xl py-2.5 px-2">
+            <p class="text-[10px] font-semibold text-coral-700" id="payerLabelGf">여친 결제</p>
+            <p id="statPaidGf" class="text-sm font-bold text-ink-900 mt-0.5">0원</p>
+          </div>
+          <div class="bg-sand/70 rounded-2xl py-2.5 px-2">
+            <p class="text-[10px] font-semibold text-ink-600">더치 (반반)</p>
+            <p id="statPaidSplit" class="text-sm font-bold text-ink-900 mt-0.5">0원</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 달성률 & 스트릭 요약 -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft text-center">
+          <p class="text-[11px] text-ink-400">연속 달성</p>
+          <p class="text-xl font-bold text-coral-600 mt-0.5"><span id="statStreak">0</span><span class="text-xs font-normal text-ink-400">일</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft text-center">
+          <p class="text-[11px] text-ink-400">이번 주 달성률</p>
+          <p class="text-xl font-bold text-sage-700 mt-0.5"><span id="statWeekRate">0</span><span class="text-xs font-normal text-ink-400">%</span></p>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft text-center">
+          <p class="text-[11px] text-ink-400">월간 달성률</p>
+          <p class="text-xl font-bold text-ink-900 mt-0.5"><span id="statMonthRate">0</span><span class="text-xs font-normal text-ink-400">%</span></p>
+        </div>
+      </div>
+
+      <!-- 차트 3종 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft">
+          <h3 class="text-sm font-bold text-ink-900 mb-3">이번 주 일별 식비</h3>
+          <div class="relative h-60"><canvas id="costChart"></canvas></div>
+        </div>
+        <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft">
+          <h3 class="text-sm font-bold text-ink-900 mb-3">이번 주 커플 AHEI 점수 추이</h3>
+          <div class="relative h-60"><canvas id="trendChart"></canvas></div>
+        </div>
+      </div>
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft">
+        <h3 class="text-sm font-bold text-ink-900 mb-3">이번 주 권장·주의 식품 밸런스</h3>
+        <div class="relative h-60"><canvas id="balanceChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============== 탭 4: 장보기 ============== -->
+    <section id="view-grocery" class="tab-view hidden space-y-4 fade-in">
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-ink-900">주차별 장보기</h2>
+          <div class="flex items-center gap-1.5">
+            <button id="btnCopyGrocery" class="px-3 py-1.5 rounded-xl bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600 transition">미구매 복사</button>
+            <button id="btnClearGroceryWeek" class="px-2.5 py-1.5 rounded-xl bg-sand text-ink-600 text-xs font-medium">해제</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="groceryWeekTabs">
+          <button data-gweek="1" class="gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">1주차</button>
+          <button data-gweek="2" class="gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">2주차</button>
+          <button data-gweek="3" class="gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">3주차</button>
+          <button data-gweek="4" class="gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition">4주차</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-2 bg-sand rounded-full overflow-hidden">
+            <div id="groceryProgressBar" class="h-full bg-sage-500 rounded-full transition-all" style="width:0%"></div>
+          </div>
+          <span id="groceryProgressText" class="text-[11px] font-semibold text-sage-700 whitespace-nowrap">0 / 0</span>
+        </div>
+
+        <form id="customGroceryForm" class="flex gap-2">
+          <input id="customGroceryInput" type="text" placeholder="직접 항목 추가 (예: 올리브유)" class="flex-1 px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none focus:ring-2 focus:ring-sage-500/25" />
+          <select id="customGroceryCat" class="px-2 py-2 rounded-xl bg-cream border border-borderwarm text-xs">
+            <option value="채소·나물">채소</option>
+            <option value="과일">과일</option>
+            <option value="곡물·콩류">곡물·콩</option>
+            <option value="단백질·생선·유제품">단백질</option>
+            <option value="견과·오일·양념">견과·오일</option>
+          </select>
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-ink-900 text-white text-xs font-semibold">추가</button>
+        </form>
+      </div>
+
+      <div id="groceryCategoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- 모바일 하단 5탭 바 -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-borderwarm px-1 py-1.5 grid grid-cols-5">
+    <button data-tab="today" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
+      <i data-lucide="home" class="w-5 h-5"></i><span>오늘</span>
+    </button>
+    <button data-tab="planner" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
+      <i data-lucide="utensils" class="w-5 h-5"></i><span>식단표</span>
+    </button>
+    <button data-tab="calendar" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
+      <i data-lucide="calendar-heart" class="w-5 h-5"></i><span>캘린더</span>
+    </button>
+    <button data-tab="stats" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
+      <i data-lucide="wallet" class="w-5 h-5"></i><span>비용·통계</span>
+    </button>
+    <button data-tab="grocery" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
+      <i data-lucide="shopping-basket" class="w-5 h-5"></i><span>장보기</span>
+    </button>
+  </nav>
+
+  <!-- ============== 모달 1: 메뉴 교체/수정 ============== -->
+  <div id="modalMealEdit" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderwarm flex items-center justify-between">
+        <h3 id="mealEditTitle" class="font-bold text-ink-900 text-sm">메뉴 교체</h3>
+        <button data-close="modalMealEdit" class="p-1 rounded-lg hover:bg-sand text-ink-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-3.5">
+        <input id="editMealName" type="text" placeholder="메뉴 이름" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-sm focus:outline-none" />
+        <input id="editMealDesc" type="text" placeholder="구성·설명" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="editMealKcal" type="number" placeholder="칼로리(kcal)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+          <input id="editMealTags" type="text" placeholder="태그 (고단백, 초간편)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        </div>
+        <input id="editMealIng" type="text" placeholder="장보기 재료 (쉼표 구분)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        <div>
+          <p class="text-[11px] font-semibold text-ink-600 mb-2">원클릭 추천 메뉴</p>
+          <div id="swapPresets" class="grid grid-cols-1 gap-1.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-borderwarm bg-cream/60 flex items-center justify-between">
+        <button id="btnRestoreMeal" class="px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs font-medium text-ink-600">기본 복원</button>
+        <div class="flex gap-2">
+          <button data-close="modalMealEdit" class="px-3 py-2 rounded-xl bg-sand text-xs font-semibold">취소</button>
+          <button id="btnSaveMeal" class="px-4 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 2: 공유 & 무료 실시간 동기화 ============== -->
+  <div id="modalShare" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderwarm flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-ink-900 text-sm">무료 실시간 연동 · 공유</h3>
+          <p class="text-[11px] text-ink-400">기본 로컬 저장 + P2P / Firebase / Supabase / 코드 공유</p>
+        </div>
+        <button data-close="modalShare" class="p-1 rounded-lg hover:bg-sand text-ink-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- 호칭 / 시작일 -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="text-[10px] text-ink-400 font-medium">내 호칭</label>
+            <input id="cfgMeName" type="text" maxlength="8" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-cream border border-borderwarm text-xs" />
+          </div>
+          <div>
+            <label class="text-[10px] text-ink-400 font-medium">상대방 호칭</label>
+            <input id="cfgGfName" type="text" maxlength="8" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-cream border border-borderwarm text-xs" />
+          </div>
+          <div>
+            <label class="text-[10px] text-ink-400 font-medium">시작일</label>
+            <input id="cfgStartDate" type="date" class="w-full mt-0.5 px-2 py-1.5 rounded-xl bg-cream border border-borderwarm text-xs" />
+          </div>
+        </div>
+        <button id="btnSaveBasicCfg" class="w-full py-1.5 rounded-xl bg-sand hover:bg-borderwarm text-ink-900 text-xs font-semibold transition">호칭·시작일 저장</button>
+
+        <!-- 실시간 동기화 방식 선택 -->
+        <div class="border border-borderwarm rounded-2xl p-4 space-y-3 bg-cream/40">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink-900">자동 실시간 동기화 (비용 0원)</span>
+            <span id="modalSyncStatus" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sand text-ink-600">로컬 저장 중</span>
+          </div>
+
+          <select id="syncMode" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs font-medium">
+            <option value="local">로컬 모드 (이 브라우저에만 저장)</option>
+            <option value="peer">방법 B · 무료 P2P (가입 없이 방 코드로 즉시 연결)</option>
+            <option value="firebase">방법 A · Firebase Realtime DB (무료 Spark)</option>
+            <option value="supabase">방법 A · Supabase REST (무료 플랜)</option>
+          </select>
+
+          <!-- 방법 B: PeerJS P2P -->
+          <div id="peerFields" class="hidden space-y-2">
+            <input id="peerRoom" type="text" placeholder="비밀 방 코드 (예: mint-couple-0428)" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <input id="peerPass" type="password" placeholder="선택: 암호화 비밀번호 (AES-GCM, 둘이 같게 입력)" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnPeerHost" type="button" class="py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold">호스트 시작</button>
+              <button id="btnPeerJoin" type="button" class="py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-semibold">방 참여하기</button>
+            </div>
+            <button id="btnPeerDisconnect" type="button" class="hidden w-full py-1.5 rounded-xl bg-sand text-ink-600 text-[11px] font-semibold">P2P 연결 해제</button>
+            <p class="text-[10px] text-ink-400 leading-relaxed">※ PeerJS 공용 시그널링 서버는 연결 중개에만 사용됩니다. 민감한 정보는 입력하지 말고, 가급적 암호화 비밀번호를 함께 설정하세요. 두 기기가 모두 열려 있을 때 체크·식비·메모가 자동 동기화됩니다.</p>
+          </div>
+
+          <!-- 방법 A-1: Firebase -->
+          <div id="firebaseFields" class="hidden space-y-2">
+            <input id="fbUrl" type="url" placeholder="https://YOUR-PROJECT.firebaseio.com" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <div class="flex gap-1.5">
+              <input id="fbRoom" type="text" placeholder="비밀 룸 ID (예: ahei-8f4k9m2q...)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+              <button id="btnGenFbRoom" type="button" class="px-2.5 py-2 rounded-xl bg-sand hover:bg-borderwarm text-ink-900 text-[11px] font-semibold shrink-0 transition">난수 생성</button>
+            </div>
+            <input id="fbToken" type="password" placeholder="선택: auth 토큰" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <div class="flex gap-2">
+              <button id="btnSaveCloudCfg" type="button" class="flex-1 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">저장·자동 동기화 켜기</button>
+              <button id="btnCloudPull" type="button" class="px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs font-semibold">지금 받기</button>
+            </div>
+          </div>
+
+          <!-- 방법 A-2: Supabase -->
+          <div id="supabaseFields" class="hidden space-y-2">
+            <input id="sbUrl" type="url" placeholder="https://YOUR-PROJECT.supabase.co" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <input id="sbKey" type="password" placeholder="Supabase anon public key" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <input id="sbRoom" type="text" placeholder="테이블/룸ID (예: couple_state/room1)" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <div class="flex gap-2">
+              <button id="btnSaveCloudCfgSb" type="button" class="flex-1 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">저장·자동 동기화 켜기</button>
+              <button id="btnCloudPullSb" type="button" class="px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs font-semibold">지금 받기</button>
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between gap-2 pt-2 border-t border-borderwarm/70 cursor-pointer">
+            <span class="text-[11px] text-ink-600">사진도 실시간 동기화에 포함 <span class="text-[10px] text-ink-400">(압축 썸네일)</span></span>
+            <input id="cfgSyncPhotos" type="checkbox" class="ahei-check w-4 h-4 rounded" />
+          </label>
+          <p id="syncFeedback" class="text-[11px] hidden"></p>
+        </div>
+
+        <!-- 백업 & 수동 공유 -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold text-ink-900">백업 · 수동 공유</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnCopyKakaoModal" class="py-2 rounded-xl bg-coral-50 text-coral-700 text-xs font-semibold hover:bg-coral-100">카톡 요약 복사</button>
+            <button id="btnGenShareUrl" class="py-2 rounded-xl bg-sage-50 text-sage-700 text-xs font-semibold hover:bg-sage-100">공유 링크 복사</button>
+            <button id="btnExportJson" class="py-2 rounded-xl bg-sand text-ink-900 text-xs font-semibold hover:bg-borderwarm">JSON 백업</button>
+            <label class="py-2 rounded-xl bg-sand text-ink-900 text-xs font-semibold hover:bg-borderwarm text-center cursor-pointer">
+              JSON 복원<input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <input id="importCodeInput" type="text" placeholder="공유 코드 또는 #ahei=... 링크 붙여넣기" class="flex-1 px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+            <button id="btnImportCode" class="px-3.5 py-2 rounded-xl bg-ink-900 text-white text-xs font-semibold">불러오기</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-borderwarm flex justify-end">
+          <button id="btnRequestResetAll" class="text-xs text-coral-600 hover:underline font-medium">전체 데이터 초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 3: 논문 근거 ============== -->
+  <div id="modalEvidence" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderwarm flex items-center justify-between">
+        <h3 class="font-bold text-ink-900 text-sm">과학적 근거 (PMC12092270)</h3>
+        <button data-close="modalEvidence" class="p-1 rounded-lg hover:bg-sand text-ink-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3 text-xs leading-relaxed text-ink-600">
+        <div class="bg-sage-50 rounded-2xl p-3.5 text-ink-900 space-y-1">
+          <p class="font-bold text-sage-700">Optimal dietary patterns for healthy aging</p>
+          <p class="text-[11px] text-ink-600">Tessier et al. · Nature Medicine 2025;31(5):1644–1652</p>
+          <p class="pt-1">성인 <strong>105,015명</strong> 최대 <strong>30년</strong> 추적 결과, <strong>AHEI</strong> 최상위군은 70세 건강 노화 오즈비 <strong>1.86</strong>(95% CI 1.71–2.01), 75세 기준 <strong>2.24</strong>(95% CI 2.01–2.50)로 가장 높았습니다.</p>
+        </div>
+        <p><strong class="text-sage-700">권장:</strong> 과일, 채소, 통곡물, 불포화지방(올리브유·들기름), 견과류, 콩류(두부·렌틸·병아리콩), 저지방 유제품, 생선·달걀·닭가슴살 적당량</p>
+        <p><strong class="text-coral-700">최소화:</strong> 트랜스지방, 과도한 나트륨, 가당 음료, 붉은 고기·가공육, 초가공식품</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 4: 초기화 확인 ============== -->
+  <div id="modalConfirmReset" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl shadow-2xl border border-borderwarm p-5 space-y-4 text-center">
+      <h3 class="font-bold text-ink-900 text-sm">모든 기록을 초기화할까요?</h3>
+      <p class="text-xs text-ink-600">체크, 메모, 식비, 수정 메뉴가 모두 초기화됩니다.</p>
+      <div class="flex gap-2">
+        <button data-close="modalConfirmReset" class="flex-1 py-2 rounded-xl bg-sand text-xs font-semibold">취소</button>
+        <button id="btnConfirmResetAll" class="flex-1 py-2 rounded-xl bg-coral-500 text-white text-xs font-semibold">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 5: 레시피 & 재료 ============== -->
+  <div id="modalRecipe" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderwarm flex items-center justify-between">
+        <div class="min-w-0">
+          <h3 id="recipeTitle" class="font-bold text-ink-900 text-sm sm:text-base truncate">레시피</h3>
+          <p id="recipeSub" class="text-[11px] text-ink-400 truncate">재료 · 초간단 조리법 · 영상/정리글</p>
+        </div>
+        <button data-close="modalRecipe" class="p-1 rounded-lg hover:bg-sand text-ink-600 shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <!-- 1인 / 2인 토글 + 장보기 담기 -->
+        <div class="flex items-center justify-between gap-2 bg-cream rounded-2xl p-3">
+          <div class="flex items-center gap-1 bg-white p-0.5 rounded-xl border border-borderwarm">
+            <button type="button" data-serving="1" class="serving-btn px-3 py-1 rounded-lg text-xs font-semibold transition">1인분</button>
+            <button type="button" data-serving="2" class="serving-btn px-3 py-1 rounded-lg text-xs font-semibold transition">2인분</button>
+          </div>
+          <button type="button" id="btnAddRecipeGrocery" class="px-3 py-1.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold flex items-center gap-1 transition">
+            <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>장보기에 담기
+          </button>
+        </div>
+
+        <!-- 필요 재료 -->
+        <div>
+          <h4 class="text-xs font-bold text-ink-900 mb-2">필요 재료</h4>
+          <div id="recipeIngredients" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 초간단 조리 단계 -->
+        <div>
+          <h4 class="text-xs font-bold text-ink-900 mb-2">초간단 조리 단계</h4>
+          <ol id="recipeSteps" class="space-y-2 text-xs text-ink-900 leading-relaxed"></ol>
+        </div>
+
+        <!-- 유튜브 / 만개의레시피 / 네이버 바로가기 -->
+        <div class="pt-2 border-t border-borderwarm">
+          <h4 class="text-xs font-bold text-ink-900 mb-2">외부 레시피 바로가기</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a id="linkYoutube" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>유튜브 영상
+            </a>
+            <a id="link10000" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="book-open" class="w-4 h-4"></i>만개의레시피
+            </a>
+            <a id="linkNaver" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-sand hover:bg-borderwarm text-ink-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="search" class="w-4 h-4"></i>네이버 정리글
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 6: 일정 추가/수정 ============== -->
+  <div id="modalEvent" class="fixed inset-0 z-50 hidden bg-ink-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm overflow-hidden">
+      <div class="px-5 py-4 border-b border-borderwarm flex items-center justify-between">
+        <h3 id="eventModalTitle" class="font-bold text-ink-900 text-sm">일정 추가</h3>
+        <button data-close="modalEvent" class="p-1 rounded-lg hover:bg-sand text-ink-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input id="evTitle" type="text" placeholder="일정·기념일 제목 (예: 2주년, 건강검진)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-sm focus:outline-none" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="evDate" type="date" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+          <input id="evTime" type="time" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        </div>
+        <select id="evCategory" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs font-medium">
+          <option value="anniv">기념일</option>
+          <option value="together">함께</option>
+          <option value="me">나</option>
+          <option value="gf">여친</option>
+        </select>
+        <input id="evMemo" type="text" placeholder="간단한 메모 (장소, 준비물 등)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        <div class="flex items-center gap-4 pt-1">
+          <label class="flex items-center gap-1.5 text-xs text-ink-600 cursor-pointer">
+            <input id="evRepeat" type="checkbox" class="ahei-check w-4 h-4 rounded" />매년 반복
+          </label>
+          <label class="flex items-center gap-1.5 text-xs text-ink-600 cursor-pointer">
+            <input id="evDDay" type="checkbox" class="ahei-check w-4 h-4 rounded" />D-Day 표시
+          </label>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-borderwarm bg-cream/60 flex items-center justify-between">
+        <button id="btnDeleteEvent" type="button" class="hidden px-3 py-2 rounded-xl bg-coral-50 text-coral-700 text-xs font-semibold">삭제</button>
+        <div class="flex gap-2 ml-auto">
+          <button data-close="modalEvent" type="button" class="px-3 py-2 rounded-xl bg-sand text-xs font-semibold">취소</button>
+          <button id="btnSaveEvent" type="button" class="px-4 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 모달 7: 사진 캡션 편집 / 크게 보기 ============== -->
+  <div id="modalMemory" class="fixed inset-0 z-50 hidden bg-ink-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-borderwarm overflow-hidden">
+      <div class="p-3 bg-cream">
+        <img id="memPreviewImg" src="" alt="추억 사진" class="w-full max-h-72 object-cover rounded-2xl" />
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="flex items-center justify-between text-[11px] text-ink-400">
+          <span id="memPreviewMeta">2026-12-28</span>
+          <span id="memPreviewTag" class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 font-medium"></span>
+        </div>
+        <input id="memCaptionInput" type="text" placeholder="한 줄 캡션 입력 (예: 같이 해 먹은 고등어구이!)" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+        <div class="flex items-center justify-between pt-1">
+          <button id="btnDeleteMemory" type="button" class="px-3 py-1.5 rounded-xl bg-coral-50 text-coral-700 text-xs font-semibold">삭제</button>
+          <div class="flex gap-2">
+            <button data-close="modalMemory" type="button" class="px-3 py-1.5 rounded-xl bg-sand text-xs font-semibold">닫기</button>
+            <button id="btnSaveMemory" type="button" class="px-3.5 py-1.5 rounded-xl bg-sage-500 text-white text-xs font-semibold">캡션 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-ink-900 text-white text-xs font-medium shadow-xl whitespace-nowrap"></div>
+
+<script>
+// ==================== 상수 ====================
+const STORAGE_KEY = 'ahei_couple_v2';
+// Firebase Realtime Database (Spark 무료 플랜) 기본 연결 설정
+const DEFAULT_FIREBASE_URL = 'https://goodeatt-99d93-default-rtdb.asia-southeast1.firebasedatabase.app';
+const DEFAULT_ROOM_ID = 'ahei-qr6a9uin3k95tu7dz0qpc36wr0o5';
+const SLOTS = [
+  { key: 'breakfast', label: '아침', time: '07:30~09:00' },
+  { key: 'lunch',     label: '점심', time: '12:00~13:30' },
+  { key: 'dinner',    label: '저녁', time: '18:30~20:00' },
+  { key: 'snack',     label: '간식', time: '15:30~16:30' },
+];
+const EMOJIS = ['😋', '👍', '🥗', '🔥', '💪', '😴'];
+const CAUTION_ITEMS = [
+  { key: 'transFat', label: '트랜스지방 X' },
+  { key: 'sodium',   label: '저나트륨' },
+  { key: 'sugary',   label: '가당 음료 X' },
+  { key: 'redMeat',  label: '붉은고기·가공육 X' },
+  { key: 'upf',      label: '초가공식품 X' },
+];
+const GROCERY_CATS = ['채소·나물', '과일', '곡물·콩류', '단백질·생선·유제품', '견과·오일·양념'];
+
+// ==================== 오프라인 100% 보장 인라인 SVG 음식 일러스트 ====================
+function detectFoodType(meal) {
+  const n = `${meal.name} ${meal.desc || ''}`;
+  if (/요거트|오트밀|스무디|리코타/.test(n)) return 'yogurt';
+  if (/고등어|연어|삼치|갈치|대구|북어|오징어|새우/.test(n)) return 'fish';
+  if (/비빔밥|포케|김밥|덮밥|볶음밥|콩나물밥|취나물/.test(n)) return 'bibimbap';
+  if (/메밀|국수|칼국수|두부면/.test(n)) return 'noodle';
+  if (/토스트|샌드위치|랩|오픈|오믈렛|브런치|팬케이크/.test(n)) return 'toast';
+  if (/두부|순두부|청국장|낫토|병아리콩|렌틸/.test(n)) return 'tofu';
+  if (/닭가슴살|닭안심|카레/.test(n)) return 'chicken';
+  if (/국|찌개|탕|전골|찜/.test(n)) return 'soup';
+  return 'snack';
+}
+
+const FOOD_SVGS = {
+  yogurt: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F2F6F3"/>
+    <ellipse cx="44" cy="64" rx="28" ry="6" fill="#DCE6DE"/>
+    <path d="M16 42 Q16 66 44 66 Q72 66 72 42 Z" fill="#FFFFFF" stroke="#C5D8C9" stroke-width="2"/>
+    <ellipse cx="44" cy="42" rx="28" ry="11" fill="#FBF9F5" stroke="#C5D8C9" stroke-width="2"/>
+    <ellipse cx="44" cy="42" rx="23" ry="8" fill="#FFFDF9"/>
+    <circle cx="34" cy="40" r="4.5" fill="#4A5A8C"/><circle cx="42" cy="38" r="4" fill="#5D6FA3"/>
+    <circle cx="38" cy="44" r="3.5" fill="#3B4973"/><circle cx="52" cy="40" r="5" fill="#D0765C"/>
+    <circle cx="54" cy="38.5" r="1.5" fill="#F7E2DB"/>
+    <ellipse cx="47" cy="45" rx="5.5" ry="3.2" fill="#A67C52" transform="rotate(-15 47 45)"/>
+    <path d="M27 39 Q30 33 35 37" fill="none" stroke="#5F8068" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="58" cy="44" r="1.2" fill="#7D6B5D"/><circle cx="31" cy="45" r="1.2" fill="#7D6B5D"/>
+  </svg>`,
+  fish: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#FCF3F0"/>
+    <ellipse cx="44" cy="46" rx="31" ry="20" fill="#FFFFFF" stroke="#EEC4B6" stroke-width="2"/>
+    <ellipse cx="44" cy="46" rx="26" ry="15" fill="#FAF6F0"/>
+    <path d="M22 47 Q38 30 62 43 L69 37 L67 48 L70 55 L61 50 Q38 60 22 47 Z" fill="#D0765C"/>
+    <path d="M31 44 L36 49 M39 41 L44 50 M47 41 L52 49 M55 43 L58 48" stroke="#F7E2DB" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="29" cy="45" r="1.8" fill="#272C28"/>
+    <circle cx="28" cy="31" r="6" fill="#F2D06B" stroke="#E0B642" stroke-width="1.5"/>
+    <path d="M28 25 L28 37 M22 31 L34 31" stroke="#FAF6F0" stroke-width="1.2"/>
+    <path d="M56 30 Q62 24 66 31 Q61 36 56 30 Z" fill="#5F8068"/>
+  </svg>`,
+  bibimbap: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F4F1EA"/>
+    <ellipse cx="44" cy="65" rx="27" ry="5" fill="#E3DDD2"/>
+    <path d="M15 41 Q16 66 44 66 Q72 66 73 41 Z" fill="#4E6B56"/>
+    <ellipse cx="44" cy="41" rx="29" ry="12" fill="#EFEAE0" stroke="#4E6B56" stroke-width="2.5"/>
+    <path d="M21 41 A23 9 0 0 1 44 32 L44 41 Z" fill="#5F8068"/>
+    <path d="M44 32 A23 9 0 0 1 67 41 L44 41 Z" fill="#D98A5F"/>
+    <path d="M21 41 A23 9 0 0 0 44 50 L44 41 Z" fill="#C9A87C"/>
+    <path d="M44 50 A23 9 0 0 0 67 41 L44 41 Z" fill="#8AA68E"/>
+    <ellipse cx="44" cy="41" rx="10" ry="7" fill="#FFFFFF"/>
+    <circle cx="44" cy="40.5" r="4.5" fill="#E8A23E"/>
+    <circle cx="42.5" cy="39" r="1.2" fill="#FFF3D6"/>
+  </svg>`,
+  tofu: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F2F6F3"/>
+    <ellipse cx="44" cy="48" rx="30" ry="18" fill="#FFFFFF" stroke="#C5D8C9" stroke-width="2"/>
+    <circle cx="30" cy="43" r="9" fill="#6F9479"/><circle cx="56" cy="41" r="10" fill="#5F8068"/>
+    <circle cx="43" cy="54" r="8" fill="#85A78E"/>
+    <rect x="27" y="39" width="14" height="11" rx="2.5" fill="#FAF6EE" stroke="#E0D6C5" stroke-width="1.5"/>
+    <rect x="44" y="35" width="15" height="12" rx="2.5" fill="#FFFDF8" stroke="#E0D6C5" stroke-width="1.5"/>
+    <rect x="37" y="46" width="14" height="11" rx="2.5" fill="#F5EFE4" stroke="#E0D6C5" stroke-width="1.5"/>
+    <circle cx="62" cy="51" r="4.5" fill="#D0765C"/>
+    <circle cx="25" cy="52" r="3.5" fill="#D9B45A"/>
+  </svg>`,
+  chicken: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F7F3EC"/>
+    <ellipse cx="44" cy="48" rx="31" ry="18" fill="#FFFFFF" stroke="#E8E2D7" stroke-width="2"/>
+    <path d="M22 50 C20 38, 36 33, 52 38 C64 42, 62 55, 48 56 C34 57, 23 56, 22 50 Z" fill="#E3B389" stroke="#C9946A" stroke-width="1.5"/>
+    <path d="M31 41 L35 52 M41 40 L44 53 M50 42 L53 51" stroke="#BA7E52" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="60" cy="36" r="7" fill="#5F8068"/><circle cx="65" cy="41" r="5" fill="#4E6B56"/>
+    <rect x="57" y="44" width="4" height="7" rx="1.5" fill="#9BB5A1"/>
+    <circle cx="26" cy="36" r="4" fill="#D0765C"/>
+  </svg>`,
+  toast: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F5F3EC"/>
+    <ellipse cx="44" cy="64" rx="28" ry="6" fill="#E8E2D7"/>
+    <path d="M23 33 Q23 25 32 25 L56 25 Q65 25 65 33 L63 60 Q63 63 58 63 L30 63 Q25 63 25 60 Z" fill="#C99A6B"/>
+    <path d="M27 35 Q27 29 34 29 L54 29 Q61 29 61 35 L59 58 L29 58 Z" fill="#EED9B7"/>
+    <ellipse cx="44" cy="45" rx="15" ry="11" fill="#7CA36E"/>
+    <ellipse cx="44" cy="44" rx="11" ry="8" fill="#FFFFFF"/>
+    <circle cx="44" cy="44" r="4.8" fill="#E8A23E"/>
+    <circle cx="31" cy="54" r="3.5" fill="#D0765C"/>
+    <circle cx="57" cy="34" r="3" fill="#D0765C"/>
+  </svg>`,
+  noodle: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F3EFE8"/>
+    <path d="M16 42 Q17 67 44 67 Q71 67 72 42 Z" fill="#5F8068"/>
+    <ellipse cx="44" cy="42" rx="28" ry="10" fill="#E8DEC8" stroke="#5F8068" stroke-width="2"/>
+    <path d="M24 41 Q34 33 44 41 T64 41" fill="none" stroke="#9C8469" stroke-width="3" stroke-linecap="round"/>
+    <path d="M26 45 Q36 37 46 45 T62 44" fill="none" stroke="#B59F84" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="44" cy="38" rx="8" ry="5" fill="#FFFFFF"/>
+    <circle cx="44" cy="38" r="3.2" fill="#E8A23E"/>
+    <path d="M52 20 L68 38 M57 18 L72 35" stroke="#425C49" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`,
+  soup: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#F6F1EA"/>
+    <path d="M35 20 Q32 25 36 29 M44 17 Q41 23 45 28 M53 20 Q50 25 54 29" fill="none" stroke="#C5B8A5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M16 42 Q17 67 44 67 Q71 67 72 42 Z" fill="#3D5544"/>
+    <ellipse cx="44" cy="42" rx="28" ry="11" fill="#D9A875" stroke="#3D5544" stroke-width="2.5"/>
+    <rect x="30" y="39" width="10" height="7" rx="1.5" fill="#FAF6EE"/>
+    <rect x="46" y="41" width="10" height="7" rx="1.5" fill="#FAF6EE"/>
+    <circle cx="41" cy="37" r="4" fill="#5F8068"/>
+    <circle cx="53" cy="37" r="3" fill="#D0765C"/>
+    <ellipse cx="33" cy="48" rx="4" ry="2.5" fill="#8C6E54"/>
+  </svg>`,
+  snack: `<svg viewBox="0 0 88 88" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <rect width="88" height="88" rx="18" fill="#FCF3F0"/>
+    <ellipse cx="44" cy="63" rx="26" ry="5" fill="#F0DFD8"/>
+    <circle cx="36" cy="45" r="14" fill="#D0765C"/>
+    <path d="M36 31 Q39 24 44 26 Q42 32 36 31 Z" fill="#5F8068"/>
+    <path d="M36 32 L36 26" stroke="#6E4E37" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="57" cy="49" r="10" fill="#E89D4A"/>
+    <circle cx="57" cy="49" r="2" fill="#FFF3D6"/>
+    <ellipse cx="47" cy="57" rx="6" ry="4" fill="#9E6E47" transform="rotate(-18 47 57)"/>
+    <ellipse cx="62" cy="34" rx="5.5" ry="3.5" fill="#B6855C" transform="rotate(22 62 34)"/>
+  </svg>`,
+};
+
+function getFoodIllustration(meal) {
+  return FOOD_SVGS[detectFoodType(meal)] || FOOD_SVGS.snack;
+}
+
+// ==================== 카테고리 추정 & 대체 메뉴 ====================
+function guessCat(name) {
+  if (/사과|바나나|블루베리|딸기|키위|배|귤|감귤|자몽|토마토|샤인머스캣|아보카도|레몬/.test(name)) return '과일';
+  if (/현미|귀리|오트밀|보리|잡곡|통밀|메밀|두부|순두부|콩|렌틸|병아리콩|서리태|낫토|에다마메|청국장|된장|고구마|단호박/.test(name)) return '곡물·콩류';
+  if (/고등어|연어|삼치|갈치|달걀|닭가슴살|닭안심|요거트|우유|치즈|오징어|새우|북어|대구/.test(name)) return '단백질·생선·유제품';
+  if (/호두|아몬드|캐슈넛|피스타치오|치아씨드|아마씨|호박씨|들기름|올리브유|들깨|김/.test(name)) return '견과·오일·양념';
+  return '채소·나물';
+}
+
+const SWAP_PRESETS = [
+  { name: '그릭요거트·블루베리·호두 볼', desc: '무가당 그릭요거트 + 블루베리 + 호두 + 치아씨드', kcal: 290, tags: ['채식', '초간편', '고단백'], ing: '그릭요거트, 블루베리, 호두, 치아씨드', good: ['과일', '유제품', '견과류'] },
+  { name: '고등어구이 & 귀리현미밥 정식', desc: '귀리현미밥 + 저염 고등어구이 + 시금치나물 + 깻잎', kcal: 560, tags: ['고단백', '오메가3'], ing: '귀리, 현미, 고등어, 시금치, 깻잎, 들기름', good: ['통곡물', '생선', '채소', '불포화지방'] },
+  { name: '두부·병아리콩 아보카도 비빔밥', desc: '현미밥 + 구운 두부 + 병아리콩 + 아보카도 + 들기름', kcal: 520, tags: ['채식', '콩·두부', '초간편'], ing: '현미, 두부, 병아리콩, 아보카도, 들기름', good: ['콩류', '통곡물', '채소', '불포화지방'] },
+  { name: '연어 포케 보울', desc: '현미보리밥 + 연어 + 에다마메 + 오이 + 해초', kcal: 540, tags: ['고단백', '오메가3', '초간편'], ing: '현미, 보리, 연어, 에다마메, 오이, 미역', good: ['생선', '통곡물', '채소', '콩류'] },
+  { name: '들기름 메밀막국수 & 달걀', desc: '메밀면 + 들기름 + 깻잎·김 + 삶은 달걀 2개', kcal: 480, tags: ['채식', '초간편', '고단백'], ing: '메밀면, 들기름, 깻잎, 달걀, 김', good: ['통곡물', '불포화지방', '채소'] },
+  { name: '닭가슴살·브로콜리 렌틸 카레', desc: '현미밥 + 렌틸콩·닭가슴살 저염 카레 + 파프리카', kcal: 530, tags: ['고단백', '콩·두부'], ing: '현미, 렌틸콩, 닭가슴살, 브로콜리, 파프리카', good: ['콩류', '통곡물', '채소'] },
+  { name: '맑은 순두부·버섯 들깨탕', desc: '순두부 + 표고·느타리버섯 + 들깨가루 + 보리밥', kcal: 460, tags: ['채식', '콩·두부'], ing: '순두부, 표고버섯, 느타리버섯, 들깨, 보리', good: ['콩류', '채소', '불포화지방'] },
+  { name: '통밀 오픈샌드위치 & 사과', desc: '통밀빵 + 아보카도 + 반숙 달걀 + 방울토마토 + 사과', kcal: 390, tags: ['채식', '초간편'], ing: '통밀빵, 아보카도, 달걀, 방울토마토, 사과', good: ['통곡물', '과일', '불포화지방'] },
+];
+
+// ==================== 30일 한식·일상식 AHEI 식단 데이터 ====================
+function m(name, desc, kcal, tags, ing, good) {
+  return { name, desc, kcal, tags, ing: ing.split(',').map(s => s.trim()).filter(Boolean), good };
+}
+
+const BASE_PLAN = [
+  { breakfast: m('그릭요거트·블루베리·호두 볼', '무가당 그릭요거트 + 블루베리 + 호두 + 치아씨드 + 사과', 310, ['채식','초간편','고단백'], '그릭요거트, 블루베리, 호두, 치아씨드, 사과', ['과일','유제품','견과류']),
+    lunch:     m('고등어구이 & 현미밥 정식', '현미밥 + 저염 고등어구이 + 시금치나물 + 무생채', 560, ['고단백','오메가3'], '현미, 고등어, 시금치, 무, 들기름', ['생선','통곡물','채소','불포화지방']),
+    dinner:    m('두부·버섯 들깨탕 & 보리밥', '보리밥 + 두부 + 느타리·표고버섯 들깨탕 + 오이무침', 480, ['채식','콩·두부'], '보리, 두부, 느타리버섯, 표고버섯, 들깨, 오이', ['콩류','채소','불포화지방','통곡물']),
+    snack:     m('아몬드 한 줌 & 감귤 2개', '무염 구운 아몬드 20g + 감귤 2개', 190, ['채식','초간편'], '아몬드, 감귤', ['견과류','과일']) },
+  { breakfast: m('통밀토스트·아보카도·달걀', '통밀빵 + 으깬 아보카도 + 반숙 달걀 + 방울토마토', 360, ['채식','초간편'], '통밀빵, 아보카도, 달걀, 방울토마토', ['통곡물','과일','불포화지방']),
+    lunch:     m('연어 아보카도 비빔밥', '귀리현미밥 + 구운 연어 + 깻잎·양상추 + 들기름', 570, ['고단백','오메가3','초간편'], '귀리, 현미, 연어, 깻잎, 양상추, 들기름, 아보카도', ['생선','통곡물','채소','불포화지방']),
+    dinner:    m('닭가슴살·브로콜리 볶음', '잡곡밥 + 닭가슴살·브로콜리·파프리카 올리브유 볶음', 510, ['고단백','초간편'], '잡곡, 닭가슴살, 브로콜리, 파프리카, 올리브유, 미역', ['채소','통곡물','불포화지방']),
+    snack:     m('키위 1개 & 저지방 우유', '그린키위 1개 + 저지방 우유 + 호박씨', 180, ['채식','초간편'], '키위, 저지방 우유, 호박씨', ['과일','유제품','견과류']) },
+  { breakfast: m('오트밀 사과 계피 죽', '귀리 오트밀 + 저지방 우유 + 사과 + 호두', 330, ['채식','초간편'], '오트밀, 저지방 우유, 사과, 호두', ['통곡물','과일','견과류','유제품']),
+    lunch:     m('나물 듬뿍 강된장 비빔밥', '현미보리밥 + 두부강된장 + 콩나물·취나물 + 들기름', 530, ['채식','콩·두부'], '현미, 보리, 두부, 된장, 콩나물, 취나물, 들기름', ['콩류','채소','통곡물','불포화지방']),
+    dinner:    m('삼치구이 & 콩나물밥', '삼치구이 + 달래장 콩나물현미밥 + 양배추 쌈', 540, ['고단백','오메가3'], '삼치, 콩나물, 현미, 양배추, 들기름', ['생선','채소','통곡물']),
+    snack:     m('방울토마토 & 캐슈넛', '방울토마토 10알 + 무염 캐슈넛 15g', 160, ['채식','초간편'], '방울토마토, 캐슈넛', ['채소','견과류']) },
+  { breakfast: m('서리태 두유·바나나·치아 볼', '무가당 서리태 두유 + 바나나 + 치아씨드 + 요거트', 300, ['채식','초간편','콩·두부'], '서리태, 바나나, 치아씨드, 그릭요거트', ['콩류','과일','유제품']),
+    lunch:     m('들기름 메밀막국수 & 달걀', '메밀면 + 들기름 + 깻잎·김 + 삶은 달걀 2개', 490, ['채식','초간편','고단백'], '메밀면, 들기름, 깻잎, 김, 달걀', ['통곡물','불포화지방','채소']),
+    dinner:    m('맑은 순두부·애호박 찌개', '현미밥 + 채소·순두부 맑은 찌개 + 가지나물', 470, ['채식','콩·두부'], '현미, 순두부, 애호박, 가지, 표고버섯', ['콩류','채소','통곡물']),
+    snack:     m('배 반 개 & 호두 4알', '아삭한 배 반 개 + 생호두 4알', 170, ['채식','초간편'], '배, 호두', ['과일','견과류']) },
+  { breakfast: m('야채 계란찜 & 귀리밥', '귀리밥 반 공기 + 당근·파 계란찜 + 시금치나물', 340, ['고단백','초간편'], '귀리, 달걀, 당근, 시금치, 김', ['통곡물','채소']),
+    lunch:     m('병아리콩 닭가슴살 샐러드', '로메인·방울토마토 + 병아리콩 + 닭가슴살 + 올리브유', 480, ['고단백','콩·두부','초간편'], '병아리콩, 닭가슴살, 방울토마토, 양상추, 올리브유', ['콩류','채소','불포화지방']),
+    dinner:    m('갈치구이 & 버섯 미역국', '잡곡밥 + 갈치구이 + 버섯미역국 + 부추무침', 530, ['고단백','오메가3'], '잡곡, 갈치, 미역, 표고버섯, 부추', ['생선','채소','통곡물']),
+    snack:     m('그릭요거트 & 딸기', '무가당 그릭요거트 + 딸기 5알 + 아마씨', 165, ['채식','초간편'], '그릭요거트, 딸기, 아마씨', ['유제품','과일','견과류']) },
+  { breakfast: m('단호박·고구마·삶은 달걀', '찐 단호박 + 미니 고구마 + 삶은 달걀 2개', 360, ['채식','초간편','고단백'], '단호박, 고구마, 달걀, 방울토마토', ['채소','통곡물']),
+    lunch:     m('연어 포케 & 에다마메 보울', '현미밥 + 연어 + 에다마메 + 오이 + 해초 + 올리브유', 560, ['고단백','오메가3','초간편'], '현미, 연어, 에다마메, 오이, 미역, 올리브유', ['생선','콩류','채소','불포화지방']),
+    dinner:    m('두부·채소 월남쌈', '파프리카·오이·깻잎·구운 두부 + 유자간장', 450, ['채식','콩·두부'], '두부, 파프리카, 오이, 깻잎, 아보카도', ['콩류','채소','불포화지방']),
+    snack:     m('사과 & 구운 아몬드', '사과 반 개 + 아몬드 15g', 160, ['채식','초간편'], '사과, 아몬드', ['과일','견과류']) },
+  { breakfast: m('통밀 브런치(리코타·베리)', '통밀빵 + 저지방 리코타 + 블루베리 + 호두', 350, ['채식','초간편'], '통밀빵, 리코타치즈, 블루베리, 호두', ['통곡물','유제품','과일','견과류']),
+    lunch:     m('저염 청국장찌개 & 보리밥', '보리현미밥 + 두부·애호박 청국장 + 봄동겉절이', 520, ['채식','콩·두부'], '보리, 현미, 청국장, 두부, 애호박, 봄동', ['콩류','채소','통곡물']),
+    dinner:    m('오징어·미나리 숙회 정식', '잡곡밥 + 데친 오징어 + 미나리·오이초무침', 480, ['고단백'], '잡곡, 오징어, 미나리, 오이, 된장', ['생선','채소','통곡물']),
+    snack:     m('감귤 2개 & 피스타치오', '감귤 2개 + 무염 피스타치오 15g', 175, ['채식','초간편'], '감귤, 피스타치오', ['과일','견과류']) },
+  { breakfast: m('그릭요거트·키위·아마씨 볼', '무가당 그릭요거트 + 키위 + 아마씨 + 아몬드', 295, ['채식','초간편','고단백'], '그릭요거트, 키위, 아마씨, 아몬드', ['유제품','과일','견과류']),
+    lunch:     m('닭가슴살·버섯 현미 덮밥', '현미밥 + 닭가슴살·표고·양파 볶음 + 브로콜리', 530, ['고단백','초간편'], '현미, 닭가슴살, 표고버섯, 양파, 브로콜리, 올리브유', ['통곡물','채소','불포화지방']),
+    dinner:    m('고등어 저염 조림 & 보리밥', '보리밥 + 무·대파 고등어조림 + 시금치나물', 550, ['고단백','오메가3'], '보리, 고등어, 무, 대파, 시금치, 들기름', ['생선','채소','통곡물']),
+    snack:     m('방울토마토 & 호두', '방울토마토 12알 + 호두 5알', 165, ['채식','초간편'], '방울토마토, 호두', ['채소','견과류']) },
+  { breakfast: m('낫토·달걀·현미밥', '현미밥 반 공기 + 낫토 + 김 + 반숙 달걀', 350, ['채식','콩·두부','초간편'], '현미, 낫토, 김, 달걀, 오이', ['콩류','통곡물','채소']),
+    lunch:     m('렌틸콩 채소 카레', '잡곡밥 + 렌틸콩·당근·브로콜리·토마토 카레', 510, ['채식','콩·두부'], '잡곡, 렌틸콩, 당근, 브로콜리, 방울토마토', ['콩류','채소','통곡물']),
+    dinner:    m('새우·브로콜리 올리브유 구이', '올리브유 마늘 새우·브로콜리·가지 + 통밀빵', 470, ['고단백','초간편'], '새우, 브로콜리, 가지, 올리브유, 통밀빵', ['생선','채소','불포화지방','통곡물']),
+    snack:     m('바나나 반 개 & 저지방 우유', '바나나 반 개 + 저지방 우유 + 시나몬', 155, ['채식','초간편'], '바나나, 저지방 우유', ['과일','유제품']) },
+  { breakfast: m('시금치·버섯 달걀 오믈렛', '달걀 2개 + 시금치·느타리버섯 + 올리브유', 320, ['채식','고단백','초간편'], '달걀, 시금치, 느타리버섯, 올리브유, 방울토마토', ['채소','불포화지방']),
+    lunch:     m('두부·아보카도 깻잎 포케', '귀리현미밥 + 구운 두부 + 아보카도 + 들기름', 520, ['채식','콩·두부','초간편'], '귀리, 현미, 두부, 아보카도, 깻잎, 오이, 들기름', ['콩류','채소','불포화지방','통곡물']),
+    dinner:    m('북어·콩나물 맑은국 정식', '현미밥 + 들기름 북어·콩나물국 + 무생채', 460, ['고단백'], '현미, 북어, 콩나물, 무, 들기름', ['생선','채소','통곡물','불포화지방']),
+    snack:     m('사과 & 캐슈넛', '사과 반 개 + 캐슈넛 15g', 170, ['채식','초간편'], '사과, 캐슈넛', ['과일','견과류']) },
+  { breakfast: m('오트밀 베리 오버나잇', '오트밀 + 그릭요거트 + 블루베리 + 치아씨드', 325, ['채식','초간편'], '오트밀, 그릭요거트, 블루베리, 치아씨드, 저지방 우유', ['통곡물','유제품','과일','견과류']),
+    lunch:     m('연어 스테이크 & 구운 채소', '구운 연어 + 브로콜리·파프리카 + 잡곡밥', 560, ['고단백','오메가3'], '연어, 브로콜리, 파프리카, 올리브유, 잡곡', ['생선','채소','불포화지방','통곡물']),
+    dinner:    m('들깨 미역국 & 두부부침', '보리밥 + 버섯 들깨 미역국 + 들기름 두부부침', 490, ['채식','콩·두부'], '보리, 미역, 표고버섯, 들깨, 두부, 들기름', ['콩류','채소','불포화지방','통곡물']),
+    snack:     m('자몽 반 개 & 아몬드', '자몽 반 개 + 아몬드 15g', 150, ['채식','초간편'], '자몽, 아몬드', ['과일','견과류']) },
+  { breakfast: m('닭가슴살 통밀 샌드위치', '통밀빵 + 닭가슴살 + 양상추·토마토·오이', 370, ['고단백','초간편'], '통밀빵, 닭가슴살, 양상추, 방울토마토, 오이, 올리브유', ['통곡물','채소','불포화지방']),
+    lunch:     m('취나물 들기름밥 & 된장국', '현미·취나물 들기름밥 + 애호박된장국 + 달걀말이', 520, ['채식'], '현미, 취나물, 들기름, 애호박, 된장, 달걀', ['채소','통곡물','불포화지방']),
+    dinner:    m('삼치 데리야끼(저염) 구이', '저염 간장 삼치구이 + 애호박·가지구이 + 귀리밥', 530, ['고단백','오메가3'], '삼치, 애호박, 가지, 귀리, 현미', ['생선','채소','통곡물']),
+    snack:     m('딸기 6알 & 호두', '딸기 6알 + 호두 4알', 145, ['채식','초간편'], '딸기, 호두', ['과일','견과류']) },
+  { breakfast: m('찐 고구마·그릭요거트 볼', '고구마 1개 + 그릭요거트 + 호박씨 + 사과', 340, ['채식','초간편'], '고구마, 그릭요거트, 호박씨, 사과', ['유제품','과일','견과류']),
+    lunch:     m('병아리콩·두부 현미 김밥', '현미밥 + 구운 두부 + 병아리콩 + 당근·시금치', 490, ['채식','콩·두부'], '현미, 두부, 병아리콩, 당근, 시금치, 김', ['콩류','채소','통곡물']),
+    dinner:    m('대구·무 맑은탕 정식', '잡곡밥 + 대구·무·미나리 맑은탕 + 콩나물무침', 470, ['고단백'], '잡곡, 대구, 무, 미나리, 콩나물', ['생선','채소','통곡물']),
+    snack:     m('배 반 개 & 저지방 우유', '배 반 개 + 저지방 우유 1컵', 165, ['채식','초간편'], '배, 저지방 우유', ['과일','유제품']) },
+  { breakfast: m('아보카도·달걀 토스트', '통밀빵 + 아보카도 + 스크램블 달걀 + 방울토마토', 360, ['채식','초간편'], '통밀빵, 아보카도, 달걀, 방울토마토', ['통곡물','과일','불포화지방']),
+    lunch:     m('고등어·나물 비빔밥', '현미보리밥 + 고등어살 + 시금치·콩나물 + 들기름', 560, ['고단백','오메가3'], '현미, 보리, 고등어, 시금치, 콩나물, 무, 들기름', ['생선','채소','통곡물','불포화지방']),
+    dinner:    m('순두부·버섯 저염 전골', '순두부 + 표고·느타리·양배추·부추 전골', 450, ['채식','콩·두부'], '순두부, 표고버섯, 느타리버섯, 양배추, 부추, 현미', ['콩류','채소','통곡물']),
+    snack:     m('감귤 2개 & 아몬드', '감귤 2개 + 아몬드 15g', 170, ['채식','초간편'], '감귤, 아몬드', ['과일','견과류']) },
+  { breakfast: m('그릭요거트·딸기·치아 볼', '무가당 그릭요거트 + 딸기 + 치아씨드 + 호두', 290, ['채식','초간편','고단백'], '그릭요거트, 딸기, 치아씨드, 호두', ['유제품','과일','견과류']),
+    lunch:     m('들기름 두부면 비빔', '두부면 + 시금치·오이·당근·깻잎 + 들기름', 440, ['채식','콩·두부','초간편'], '두부, 시금치, 오이, 당근, 깻잎, 들기름', ['콩류','채소','불포화지방']),
+    dinner:    m('갈치·애호박 조림 & 귀리밥', '귀리현미밥 + 저염 갈치조림 + 봄동무침', 530, ['고단백','오메가3'], '귀리, 현미, 갈치, 애호박, 봄동', ['생선','채소','통곡물']),
+    snack:     m('키위 1개 & 캐슈넛', '키위 1개 + 캐슈넛 15g', 160, ['채식','초간편'], '키위, 캐슈넛', ['과일','견과류']) },
+  { breakfast: m('고구마 & 서리태 두유', '구운 고구마 + 무가당 서리태 두유 + 달걀 1개', 340, ['채식','초간편','콩·두부'], '고구마, 서리태, 달걀', ['콩류','통곡물']),
+    lunch:     m('연어 아보카도 샐러드', '구운 연어 + 아보카도 + 로메인 + 통밀빵 1장', 520, ['고단백','오메가3','초간편'], '연어, 아보카도, 양상추, 방울토마토, 통밀빵, 올리브유', ['생선','채소','불포화지방','통곡물']),
+    dinner:    m('닭가슴살·양배추 찜', '잡곡밥 + 닭가슴살·양배추·버섯 들깨찜', 490, ['고단백'], '잡곡, 닭가슴살, 양배추, 표고버섯, 들깨, 미역', ['채소','통곡물','불포화지방']),
+    snack:     m('사과 & 피스타치오', '사과 반 개 + 피스타치오 15g', 165, ['채식','초간편'], '사과, 피스타치오', ['과일','견과류']) },
+  { breakfast: m('오트밀·바나나 팬케이크', '귀리가루 오트밀 + 바나나 + 달걀 + 호두', 350, ['채식'], '오트밀, 바나나, 달걀, 호두', ['통곡물','과일','견과류']),
+    lunch:     m('저염 청국장 나물 비빔밥', '현미보리밥 + 콩나물·시금치 + 청국장 + 들기름', 520, ['채식','콩·두부'], '현미, 보리, 콩나물, 시금치, 무, 청국장, 들기름', ['콩류','채소','통곡물','불포화지방']),
+    dinner:    m('오징어·브로콜리 숙회', '보리밥 + 데친 오징어·브로콜리 + 애호박된장국', 470, ['고단백'], '보리, 오징어, 브로콜리, 애호박, 된장', ['생선','채소','통곡물']),
+    snack:     m('블루베리 & 그릭요거트', '블루베리 한 줌 + 그릭요거트 100g', 150, ['채식','초간편'], '블루베리, 그릭요거트', ['과일','유제품']) },
+  { breakfast: m('두부 스크램블 & 통밀빵', '으깬 두부 + 파프리카·시금치 + 통밀빵 1장', 330, ['채식','콩·두부','초간편'], '두부, 파프리카, 시금치, 올리브유, 통밀빵', ['콩류','채소','불포화지방','통곡물']),
+    lunch:     m('고등어구이 & 들기름 김밥', '귀리현미밥 + 고등어구이 + 들기름·김 + 깻잎', 560, ['고단백','오메가3'], '귀리, 현미, 고등어, 들기름, 김, 깻잎, 오이', ['생선','통곡물','불포화지방','채소']),
+    dinner:    m('렌틸콩·닭안심 된장 수프', '저염 된장 육수 + 닭안심 + 렌틸콩 + 양배추', 470, ['고단백','콩·두부'], '현미, 닭안심, 렌틸콩, 양배추, 당근, 된장', ['콩류','채소','통곡물']),
+    snack:     m('방울토마토 & 아몬드', '방울토마토 10알 + 아몬드 15g', 155, ['채식','초간편'], '방울토마토, 아몬드', ['채소','견과류']) },
+  { breakfast: m('감귤·리코타 통밀빵', '통밀빵 + 저지방 리코타 + 감귤 + 호두', 335, ['채식','초간편'], '통밀빵, 리코타치즈, 감귤, 호두', ['통곡물','유제품','과일','견과류']),
+    lunch:     m('버섯·들깨 메밀 칼국수', '메밀면 + 느타리·표고버섯 + 들깨가루 + 애호박', 490, ['채식'], '메밀면, 느타리버섯, 표고버섯, 들깨, 애호박', ['통곡물','채소','불포화지방']),
+    dinner:    m('삼치구이 & 나물 정식', '잡곡밥 + 삼치구이 + 콩나물·시금치나물', 530, ['고단백','오메가3'], '잡곡, 삼치, 콩나물, 시금치, 미역', ['생선','채소','통곡물']),
+    snack:     m('배 반 개 & 호박씨', '배 반 개 + 볶은 호박씨 15g', 165, ['채식','초간편'], '배, 호박씨', ['과일','견과류']) },
+  { breakfast: m('병아리콩·달걀 샐러드 볼', '양상추 + 병아리콩 + 달걀 2개 + 올리브유·레몬', 350, ['채식','콩·두부','고단백','초간편'], '양상추, 병아리콩, 달걀, 올리브유, 레몬', ['콩류','채소','불포화지방']),
+    lunch:     m('새우·아보카도 현미 볶음밥', '현미밥 + 새우 + 브로콜리·파프리카 + 아보카도', 530, ['고단백','초간편'], '현미, 새우, 브로콜리, 파프리카, 올리브유, 아보카도', ['생선','채소','불포화지방','통곡물']),
+    dinner:    m('두부·가지 된장 구이', '저염 된장 두부·가지·표고 구이 + 보리밥', 450, ['채식','콩·두부'], '두부, 가지, 표고버섯, 된장, 보리, 오이', ['콩류','채소','통곡물']),
+    snack:     m('자몽 반 개 & 저지방 우유', '자몽 반 개 + 저지방 우유 1컵', 150, ['채식','초간편'], '자몽, 저지방 우유', ['과일','유제품']) },
+  { breakfast: m('단호박·사과·요거트 볼', '찐 단호박 + 사과 + 그릭요거트 + 아마씨', 310, ['채식','초간편'], '단호박, 사과, 그릭요거트, 아마씨, 아몬드', ['유제품','과일','견과류']),
+    lunch:     m('북어·두부 맑은 해장국', '잡곡밥 + 북어·두부·콩나물·무 맑은국', 480, ['고단백','콩·두부'], '잡곡, 북어, 두부, 콩나물, 무, 부추', ['생선','콩류','채소','통곡물']),
+    dinner:    m('연어·채소 파피요트', '연어 + 브로콜리·방울토마토·올리브유 + 귀리밥', 550, ['고단백','오메가3'], '연어, 브로콜리, 방울토마토, 양파, 올리브유, 귀리', ['생선','채소','불포화지방','통곡물']),
+    snack:     m('감귤 2개 & 호두', '감귤 2개 + 호두 4알', 170, ['채식','초간편'], '감귤, 호두', ['과일','견과류']) },
+  { breakfast: m('그릭요거트·블루베리·아몬드', '무가당 그릭요거트 + 블루베리 + 아몬드', 295, ['채식','초간편','고단백'], '그릭요거트, 블루베리, 아몬드, 치아씨드', ['유제품','과일','견과류']),
+    lunch:     m('고등어·묵은지 저염 찜', '현미밥 + 씻은 김치 고등어 찜 + 시금치나물', 550, ['고단백','오메가3'], '현미, 고등어, 시금치', ['생선','채소','통곡물']),
+    dinner:    m('에다마메·두부 비빔밥', '보리밥 + 에다마메 + 두부 + 양상추·들기름', 490, ['채식','콩·두부','초간편'], '보리, 에다마메, 두부, 양상추, 오이, 들기름', ['콩류','채소','불포화지방','통곡물']),
+    snack:     m('키위 1개 & 호두 4알', '키위 1개 + 호두 4알', 160, ['채식','초간편'], '키위, 호두', ['과일','견과류']) },
+  { breakfast: m('낫토·아보카도·달걀 보울', '귀리현미밥 + 낫토 + 아보카도 + 달걀 + 김', 370, ['채식','콩·두부','초간편'], '귀리, 현미, 낫토, 아보카도, 달걀, 김', ['콩류','불포화지방','통곡물']),
+    lunch:     m('닭가슴살·병아리콩 샐러드', '닭가슴살 + 병아리콩 + 파프리카 + 올리브유', 470, ['고단백','콩·두부','초간편'], '닭가슴살, 병아리콩, 파프리카, 오이, 양상추, 올리브유', ['콩류','채소','불포화지방']),
+    dinner:    m('맑은 대구·애호박탕', '잡곡밥 + 대구·애호박·미나리탕 + 가지나물', 470, ['고단백'], '잡곡, 대구, 애호박, 무, 미나리, 가지', ['생선','채소','통곡물']),
+    snack:     m('딸기 6알 & 저지방 우유', '딸기 6알 + 저지방 우유 1컵', 150, ['채식','초간편'], '딸기, 저지방 우유', ['과일','유제품']) },
+  { breakfast: m('통밀토스트·사과·아몬드버터', '통밀빵 + 무가당 아몬드버터 + 사과 슬라이스', 340, ['채식','초간편'], '통밀빵, 아몬드, 사과', ['통곡물','과일','견과류']),
+    lunch:     m('들기름 취나물·두부 비빔밥', '현미보리밥 + 취나물·콩나물·구운 두부', 510, ['채식','콩·두부'], '현미, 보리, 취나물, 콩나물, 두부, 들기름', ['콩류','채소','불포화지방','통곡물']),
+    dinner:    m('삼치구이 & 버섯 미역국', '잡곡밥 + 삼치구이 + 표고미역국 + 부추무침', 530, ['고단백','오메가3'], '잡곡, 삼치, 표고버섯, 미역, 부추', ['생선','채소','통곡물']),
+    snack:     m('방울토마토 & 피스타치오', '방울토마토 10알 + 피스타치오 15g', 160, ['채식','초간편'], '방울토마토, 피스타치오', ['채소','견과류']) },
+  { breakfast: m('오트밀·키위·치아 죽', '귀리 오트밀 + 저지방 우유 + 키위 + 호두', 320, ['채식','초간편'], '오트밀, 저지방 우유, 키위, 치아씨드, 호두', ['통곡물','과일','견과류','유제품']),
+    lunch:     m('연어 포케 & 해초 샐러드', '현미밥 + 연어 + 해초·미역 + 아보카도', 550, ['고단백','오메가3','초간편'], '현미, 연어, 미역, 오이, 아보카도, 들기름', ['생선','채소','불포화지방','통곡물']),
+    dinner:    m('렌틸콩·두부 순두부찌개', '보리밥 + 렌틸콩·순두부 맑은 찌개 + 오이무침', 480, ['채식','콩·두부'], '보리, 렌틸콩, 순두부, 표고버섯, 오이', ['콩류','채소','통곡물']),
+    snack:     m('배 반 개 & 아몬드', '배 반 개 + 아몬드 15g', 165, ['채식','초간편'], '배, 아몬드', ['과일','견과류']) },
+  { breakfast: m('시금치·달걀 통밀 랩', '통밀랩 + 스크램블 달걀 + 시금치 + 토마토', 340, ['채식','고단백','초간편'], '통밀빵, 달걀, 시금치, 방울토마토', ['통곡물','채소']),
+    lunch:     m('갈치구이 & 봄동겉절이', '귀리현미밥 + 갈치구이 + 봄동겉절이 + 된장국', 530, ['고단백','오메가3'], '귀리, 현미, 갈치, 봄동, 된장', ['생선','채소','통곡물']),
+    dinner:    m('닭가슴살·양배추 들깨볶음', '잡곡밥 + 닭가슴살·느타리·양배추 들깨볶음', 500, ['고단백'], '잡곡, 닭가슴살, 느타리버섯, 양배추, 들깨, 김', ['채소','통곡물','불포화지방']),
+    snack:     m('감귤 2개 & 캐슈넛', '감귤 2개 + 캐슈넛 15g', 170, ['채식','초간편'], '감귤, 캐슈넛', ['과일','견과류']) },
+  { breakfast: m('고구마·그릭요거트·베리', '찐 고구마 + 그릭요거트 + 블루베리 + 호박씨', 310, ['채식','초간편'], '고구마, 그릭요거트, 블루베리, 호박씨', ['유제품','과일','견과류']),
+    lunch:     m('들기름 메밀국수 & 두부구이', '메밀면 + 들기름·깻잎·김 + 구운 두부', 490, ['채식','콩·두부','초간편'], '메밀면, 들기름, 깻잎, 김, 두부, 오이', ['통곡물','콩류','불포화지방','채소']),
+    dinner:    m('새우·브로콜리·가지 찜', '현미밥 + 올리브유 새우·브로콜리·가지 찜', 480, ['고단백'], '현미, 새우, 브로콜리, 가지, 올리브유, 무', ['생선','채소','불포화지방','통곡물']),
+    snack:     m('사과 반 개 & 호두', '사과 반 개 + 호두 4알', 165, ['채식','초간편'], '사과, 호두', ['과일','견과류']) },
+  { breakfast: m('서리태 두유·오트 스무디볼', '서리태 두유 + 바나나 + 오트밀 + 아몬드', 330, ['채식','초간편','콩·두부'], '서리태, 바나나, 오트밀, 치아씨드, 아몬드', ['콩류','통곡물','과일','견과류']),
+    lunch:     m('저염 청국장·두부 정식', '현미보리밥 + 청국장 + 두부 + 콩나물·시금치', 520, ['채식','콩·두부'], '현미, 보리, 청국장, 두부, 콩나물, 시금치, 취나물', ['콩류','채소','통곡물']),
+    dinner:    m('고등어·채소 구이 & 미역국', '잡곡밥 + 고등어구이 + 파프리카·애호박구이', 550, ['고단백','오메가3'], '잡곡, 고등어, 파프리카, 애호박, 미역, 표고버섯', ['생선','채소','통곡물']),
+    snack:     m('딸기 5알 & 그릭요거트', '딸기 5알 + 그릭요거트 + 아마씨', 160, ['채식','초간편'], '딸기, 그릭요거트, 아마씨', ['과일','유제품','견과류']) },
+  { breakfast: m('달걀·아보카도 브런치', '반숙 달걀 2개 + 아보카도 + 방울토마토 + 통밀빵', 370, ['채식','고단백','초간편'], '달걀, 아보카도, 방울토마토, 통밀빵', ['통곡물','과일','불포화지방']),
+    lunch:     m('오징어·미나리 초무침 정식', '보리밥 + 오징어·미나리·오이 저염 무침', 480, ['고단백'], '보리, 오징어, 미나리, 오이, 된장', ['생선','채소','통곡물']),
+    dinner:    m('연어 스테이크 & 병아리콩', '연어구이 + 병아리콩 + 양상추·브로콜리', 540, ['고단백','오메가3','콩·두부'], '연어, 병아리콩, 양상추, 브로콜리, 올리브유', ['생선','콩류','채소','불포화지방']),
+    snack:     m('자몽 반 개 & 아몬드', '자몽 반 개 + 아몬드 15g', 150, ['채식','초간편'], '자몽, 아몬드', ['과일','견과류']) },
+  { breakfast: m('30일 완주 요거트 볼', '그릭요거트 + 사과 + 블루베리 + 호두 + 치아씨드', 310, ['채식','초간편','고단백'], '그릭요거트, 사과, 블루베리, 호두, 치아씨드', ['유제품','과일','견과류']),
+    lunch:     m('나물 5종 들기름 비빔밥', '현미귀리밥 + 5종 나물 + 들기름 + 두부국', 530, ['채식','콩·두부'], '현미, 귀리, 시금치, 콩나물, 취나물, 가지, 무, 들기름, 두부', ['콩류','채소','통곡물','불포화지방']),
+    dinner:    m('완주 한상: 연어·새우 구이', '올리브유 연어·새우·파프리카·브로콜리 + 현미밥', 560, ['고단백','오메가3'], '연어, 새우, 파프리카, 브로콜리, 올리브유, 현미, 레몬', ['생선','채소','불포화지방','통곡물']),
+    snack:     m('감귤 2개 & 모둠 견과', '감귤 2개 + 호두·아몬드·피스타치오', 185, ['채식','초간편'], '감귤, 호두, 아몬드, 피스타치오', ['과일','견과류']) },
+];
+
+// ==================== 상태 & 저장 ====================
+function defaultState() {
+  return {
+    startDate: '2026-12-28',
+    activeDay: 1,
+    activeProfile: 'both',
+    activeTab: 'today',
+    plannerView: 'week',
+    plannerWeek: 1,
+    groceryWeek: 1,
+    monthlyBudget: 600000,
+    profileNames: { me: '나', gf: '여친' },
+    customMeals: {},
+    logs: {},           // { "1": { me: { breakfast: { done, memo, emoji } }, gf: ... } }
+    costs: {},          // { "1": { breakfast: { amount: 0, payer: 'split' } } } // payer: 'me' | 'gf' | 'split'
+    cautionChecks: {},  // { "1": { me: { ... }, gf: { ... } } }
+    groceryChecks: {},
+    customGroceries: {},
+    events: [
+      { id: 'ev-welcome', title: 'AHEI 30일 챌린지 시작', date: '2026-12-28', time: '', category: 'anniv', memo: '함께 건강하게 먹기', repeat: false, dday: true },
+    ],
+    memories: [], // { id, date, dataUrl, caption, author, tag }
+    syncConfig: {
+      mode: DEFAULT_FIREBASE_URL ? 'firebase' : 'local',
+      syncPhotos: false,
+      peerRoom: '', peerPass: '',
+      firebaseUrl: DEFAULT_FIREBASE_URL, firebaseRoom: DEFAULT_ROOM_ID, firebaseToken: '',
+      supabaseUrl: '', supabaseKey: '', supabaseRoom: '',
+    },
+    updatedAt: 0,
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ahei_couple_v1');
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed, {
+      profileNames: Object.assign({ me: '나', gf: '여친' }, parsed.profileNames || {}),
+      syncConfig: (() => {
+        const sc = Object.assign(defaultState().syncConfig, parsed.syncConfig || {});
+        if (DEFAULT_FIREBASE_URL && !sc.firebaseUrl) {
+          sc.firebaseUrl = DEFAULT_FIREBASE_URL;
+          sc.firebaseRoom = sc.firebaseRoom || DEFAULT_ROOM_ID;
+          sc.mode = 'firebase';
+        }
+        return sc;
+      })(),
+      costs: parsed.costs || {},
+      events: Array.isArray(parsed.events) ? parsed.events : defaultState().events,
+      memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+    });
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+let pendingHashState = null;
+let editingTarget = null;
+let balanceChartInstance = null;
+let trendChartInstance = null;
+let costChartInstance = null;
+let toastTimer = null;
+
+// 실시간 동기화 런타임 변수
+let peerInstance = null;
+let peerConn = null;
+let pollTimer = null;
+let syncFlashTimer = null;
+let isApplyingRemote = false;
+
+function setSyncStatus(kind, label) {
+  const dot = document.getElementById('syncDot');
+  const txt = document.getElementById('syncText');
+  const modalPill = document.getElementById('modalSyncStatus');
+  if (!dot || !txt) return;
+  let dotCls = 'w-1.5 h-1.5 rounded-full ';
+  let pillCls = 'text-[10px] font-semibold px-2 py-0.5 rounded-full ';
+  if (kind === 'connected') {
+    dotCls += 'bg-emerald-500 animate-pulse';
+    pillCls += 'bg-emerald-50 text-emerald-700';
+  } else if (kind === 'synced') {
+    dotCls += 'bg-sage-500';
+    pillCls += 'bg-sage-100 text-sage-700';
+  } else if (kind === 'error') {
+    dotCls += 'bg-coral-500';
+    pillCls += 'bg-coral-50 text-coral-700';
+  } else {
+    dotCls += 'bg-ink-400';
+    pillCls += 'bg-sand text-ink-600';
+  }
+  dot.className = dotCls;
+  txt.textContent = label;
+  if (modalPill) {
+    modalPill.textContent = label;
+    modalPill.className = pillCls;
+  }
+}
+
+function flashSynced() {
+  setSyncStatus('synced', '방금 동기화됨');
+  clearTimeout(syncFlashTimer);
+  syncFlashTimer = setTimeout(() => {
+    if (peerConn && peerConn.open) setSyncStatus('connected', '실시간 연결됨');
+    else if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') setSyncStatus('connected', '실시간 연결됨');
+    else setSyncStatus('local', '로컬 저장 중');
+  }, 2000);
+}
+
+function saveState(skipPush) {
+  state.updatedAt = Date.now();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    showToast('저장 공간이 부족해요! 오래된 사진을 삭제하거나 JSON 백업을 이용해 주세요.');
+    return false;
+  }
+  if (!skipPush && !isApplyingRemote) {
+    broadcastLiveChange();
+  }
+  return true;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+// ==================== 유틸 ====================
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+}
+function fmtWon(n) {
+  return Math.round(Number(n) || 0).toLocaleString('ko-KR');
+}
+function getDayDateStr(dayNum) {
+  const [y, mo, d] = (state.startDate || '2026-12-28').split('-').map(Number);
+  const dt = new Date(y, (mo || 1) - 1, (d || 1) + (dayNum - 1));
+  const wk = ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')} (${wk})`;
+}
+function getWeekOfDay(d) { return d <= 7 ? 1 : d <= 14 ? 2 : d <= 21 ? 3 : 4; }
+function getWeekDays(w) {
+  if (w === 1) return [1,2,3,4,5,6,7];
+  if (w === 2) return [8,9,10,11,12,13,14];
+  if (w === 3) return [15,16,17,18,19,20,21];
+  if (w === 4) return [22,23,24,25,26,27,28,29,30];
+  return Array.from({ length: 30 }, (_, i) => i + 1);
+}
+function getMeal(d, slot) { return state.customMeals[`${d}-${slot}`] || BASE_PLAN[d - 1][slot]; }
+function getMealLog(d, p, slot) { return state.logs?.[d]?.[p]?.[slot] || { done: false, memo: '', emoji: '' }; }
+function setMealLog(d, p, slot, patch) {
+  if (!state.logs[d]) state.logs[d] = {};
+  if (!state.logs[d][p]) state.logs[d][p] = {};
+  state.logs[d][p][slot] = Object.assign({ done: false, memo: '', emoji: '' }, state.logs[d][p][slot], patch);
+  saveState();
+}
+function getMealCost(d, slot) {
+  return state.costs?.[d]?.[slot] || { amount: 0, payer: 'split' };
+}
+function setMealCost(d, slot, patch) {
+  if (!state.costs[d]) state.costs[d] = {};
+  state.costs[d][slot] = Object.assign({ amount: 0, payer: 'split' }, state.costs[d][slot], patch);
+  saveState();
+}
+function getCaution(d, p, k) { return !!state.cautionChecks?.[d]?.[p]?.[k]; }
+function toggleCaution(d, p, k) {
+  if (!state.cautionChecks[d]) state.cautionChecks[d] = {};
+  if (!state.cautionChecks[d][p]) state.cautionChecks[d][p] = {};
+  state.cautionChecks[d][p][k] = !state.cautionChecks[d][p][k];
+  saveState();
+}
+function calcDayScore(d, p) {
+  let sc = 0;
+  SLOTS.forEach(s => { if (getMealLog(d, p, s.key).done) sc += 20; });
+  CAUTION_ITEMS.forEach(c => { if (getCaution(d, p, c.key)) sc += 4; });
+  return sc;
+}
+function calcDayCost(d) {
+  return SLOTS.reduce((acc, s) => acc + (Number(getMealCost(d, s.key).amount) || 0), 0);
+}
+function calcStreak() {
+  let st = 0;
+  for (let d = state.activeDay; d >= 1; d--) {
+    const meD = SLOTS.filter(s => getMealLog(d, 'me', s.key).done).length;
+    const gfD = SLOTS.filter(s => getMealLog(d, 'gf', s.key).done).length;
+    if (meD >= 2 || gfD >= 2) st++;
+    else break;
+  }
+  return st;
+}
+function calcCompletionRate(days) {
+  let done = 0;
+  const total = days.length * SLOTS.length * 2;
+  days.forEach(d => SLOTS.forEach(s => {
+    if (getMealLog(d, 'me', s.key).done) done++;
+    if (getMealLog(d, 'gf', s.key).done) done++;
+  }));
+  return total ? Math.round((done / total) * 100) : 0;
+}
+
+function getCompactPayload(includePhotos) {
+  const withPhotos = includePhotos !== undefined ? includePhotos : !!state.syncConfig.syncPhotos;
+  const payload = {
+    startDate: state.startDate,
+    monthlyBudget: state.monthlyBudget,
+    profileNames: state.profileNames,
+    customMeals: state.customMeals,
+    logs: state.logs,
+    costs: state.costs,
+    cautionChecks: state.cautionChecks,
+    groceryChecks: state.groceryChecks,
+    customGroceries: state.customGroceries,
+    events: state.events || [],
+    updatedAt: state.updatedAt || Date.now(),
+  };
+  if (withPhotos) {
+    payload.memories = state.memories || [];
+  }
+  return payload;
+}
+
+function applyImportedPayload(data, fromRemote) {
+  if (!data || typeof data !== 'object') return;
+  isApplyingRemote = !!fromRemote;
+  if (data.startDate) state.startDate = data.startDate;
+  if (typeof data.monthlyBudget === 'number') state.monthlyBudget = data.monthlyBudget;
+  if (data.profileNames) state.profileNames = Object.assign({ me: '나', gf: '여친' }, data.profileNames);
+  if (data.customMeals) state.customMeals = data.customMeals;
+  if (data.logs) state.logs = data.logs;
+  if (data.costs) state.costs = data.costs;
+  if (data.cautionChecks) state.cautionChecks = data.cautionChecks;
+  if (data.groceryChecks) state.groceryChecks = data.groceryChecks;
+  if (data.customGroceries) state.customGroceries = data.customGroceries;
+  if (Array.isArray(data.events)) state.events = data.events;
+  if (Array.isArray(data.memories)) state.memories = data.memories;
+  if (data.updatedAt) state.updatedAt = data.updatedAt;
+  saveState(true);
+  isApplyingRemote = false;
+  renderAll();
+  if (fromRemote) flashSynced();
+}
+
+function encodeB64(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeB64(str) {
+  let b64 = str.trim().replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function copyText(text, msg) {
+  const fb = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('복사에 실패했어요.'); }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fb);
+  } else fb();
+}
+
+function buildKakaoSummary(dayNum) {
+  const meN = state.profileNames.me, gfN = state.profileNames.gf;
+  const meS = calcDayScore(dayNum, 'me'), gfS = calcDayScore(dayNum, 'gf');
+  const lines = [
+    `🌿 [AHEI 30일] Day ${dayNum} · ${getDayDateStr(dayNum)}`,
+    `💚 커플 점수: ${Math.round((meS + gfS)/2)}점 (${meN} ${meS} / ${gfN} ${gfS}) · 식비 ${fmtWon(calcDayCost(dayNum))}원`,
+    ''
+  ];
+  SLOTS.forEach(s => {
+    const meal = getMeal(dayNum, s.key);
+    const meL = getMealLog(dayNum, 'me', s.key), gfL = getMealLog(dayNum, 'gf', s.key);
+    const c = getMealCost(dayNum, s.key);
+    const costStr = c.amount > 0 ? ` (${fmtWon(c.amount)}원)` : '';
+    lines.push(`[${s.label}] ${meal.name}${costStr}`);
+    lines.push(`  ${meL.done?'✅':'⬜'}${meN}${meL.emoji?' '+meL.emoji:''}${meL.memo?` "${meL.memo}"`:''} | ${gfL.done?'✅':'⬜'}${gfN}${gfL.emoji?' '+gfL.emoji:''}${gfL.memo?` "${gfL.memo}"`:''}`);
+  });
+  return lines.join('\n');
+}
+
+// ==================== 선택형 암호화 (Web Crypto AES-GCM) ====================
+async function deriveAesKey(password) {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: enc.encode('ahei-couple-salt-v2'), iterations: 100000, hash: 'SHA-256' },
+    baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+async function packSyncMsg(payload, pass) {
+  if (!pass || !window.crypto || !crypto.subtle) return { enc: false, data: payload };
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveAesKey(pass);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
+  return { enc: true, iv: btoa(String.fromCharCode(...iv)), ct: btoa(String.fromCharCode(...new Uint8Array(ct))) };
+}
+async function unpackSyncMsg(msg, pass) {
+  if (!msg || !msg.enc) return msg?.data || msg;
+  if (!pass || !window.crypto || !crypto.subtle) throw new Error('비밀번호가 필요합니다.');
+  const iv = Uint8Array.from(atob(msg.iv), c => c.charCodeAt(0));
+  const ct = Uint8Array.from(atob(msg.ct), c => c.charCodeAt(0));
+  const key = await deriveAesKey(pass);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+// ==================== 무료 자동 실시간 동기화 엔진 ====================
+function showSyncFeedback(msg, isErr) {
+  const el = document.getElementById('syncFeedback');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `text-[11px] mt-1 ${isErr ? 'text-coral-700' : 'text-sage-700'}`;
+  el.classList.remove('hidden');
+}
+
+function stopCloudPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+function disconnectPeer() {
+  if (peerConn) { try { peerConn.close(); } catch (e) {} peerConn = null; }
+  if (peerInstance) { try { peerInstance.destroy(); } catch (e) {} peerInstance = null; }
+  document.getElementById('btnPeerDisconnect')?.classList.add('hidden');
+  if (state.syncConfig.mode === 'peer') setSyncStatus('local', '로컬 저장 중');
+}
+
+function setupPeerConnection(conn) {
+  peerConn = conn;
+  conn.on('open', async () => {
+    setSyncStatus('connected', '실시간 연결됨');
+    document.getElementById('btnPeerDisconnect')?.classList.remove('hidden');
+    showSyncFeedback('P2P 실시간 연결 완료! 이제 두 기기가 자동 동기화됩니다.');
+    showToast('상대방과 실시간 연결됐어요!');
+    const packed = await packSyncMsg(getCompactPayload(), state.syncConfig.peerPass);
+    conn.send(packed);
+  });
+  conn.on('data', async (raw) => {
+    try {
+      const data = await unpackSyncMsg(raw, state.syncConfig.peerPass);
+      if (data && (data.updatedAt || 0) >= (state.updatedAt || 0)) {
+        applyImportedPayload(data, true);
+      }
+    } catch (err) {
+      showSyncFeedback('복호화 실패: 방 비밀번호가 서로 같은지 확인하세요.', true);
+    }
+  });
+  conn.on('close', () => {
+    peerConn = null;
+    setSyncStatus('local', '로컬 저장 중');
+    document.getElementById('btnPeerDisconnect')?.classList.add('hidden');
+    showSyncFeedback('상대방과 연결이 끊어졌어요.', true);
+  });
+}
+
+function makePeerId(room) {
+  const clean = room.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 32) || 'couple';
+  return `ahei-v2-${clean}-host`;
+}
+
+function startPeerHost() {
+  if (!window.Peer) { showSyncFeedback('PeerJS 라이브러리를 불러오지 못했어요.', true); return; }
+  const room = document.getElementById('peerRoom').value.trim();
+  const pass = document.getElementById('peerPass').value;
+  if (!room) { showSyncFeedback('비밀 방 코드를 입력해 주세요.', true); return; }
+  disconnectPeer(); stopCloudPolling();
+  state.syncConfig.mode = 'peer'; state.syncConfig.peerRoom = room; state.syncConfig.peerPass = pass;
+  saveState(true);
+  try {
+    peerInstance = new Peer(makePeerId(room));
+    showSyncFeedback('호스트 방 생성 중... 상대방이 참여하길 기다리는 중입니다.');
+    peerInstance.on('open', () => {
+      setSyncStatus('connected', '실시간 대기중');
+      document.getElementById('btnPeerDisconnect')?.classList.remove('hidden');
+      showSyncFeedback(`방 "${room}" 생성 완료! 상대방이 같은 코드로 [방 참여하기]를 누르면 연결돼요.`);
+    });
+    peerInstance.on('connection', (conn) => setupPeerConnection(conn));
+    peerInstance.on('error', (err) => {
+      setSyncStatus('error', '연결 오류');
+      showSyncFeedback(`P2P 오류: ${err.type || err.message} (다른 방 코드를 써보거나 공유 링크를 이용하세요)`, true);
+    });
+  } catch (e) {
+    showSyncFeedback(`P2P 시작 실패: ${e.message}`, true);
+  }
+}
+
+function startPeerJoin() {
+  if (!window.Peer) { showSyncFeedback('PeerJS 라이브러리를 불러오지 못했어요.', true); return; }
+  const room = document.getElementById('peerRoom').value.trim();
+  const pass = document.getElementById('peerPass').value;
+  if (!room) { showSyncFeedback('비밀 방 코드를 입력해 주세요.', true); return; }
+  disconnectPeer(); stopCloudPolling();
+  state.syncConfig.mode = 'peer'; state.syncConfig.peerRoom = room; state.syncConfig.peerPass = pass;
+  saveState(true);
+  try {
+    peerInstance = new Peer();
+    showSyncFeedback(`방 "${room}"에 연결 시도 중...`);
+    peerInstance.on('open', () => {
+      const conn = peerInstance.connect(makePeerId(room), { reliable: true });
+      setupPeerConnection(conn);
+    });
+    peerInstance.on('error', (err) => {
+      setSyncStatus('error', '연결 오류');
+      showSyncFeedback(`연결 실패: ${err.type || err.message} (호스트가 먼저 방을 열었는지 확인하세요)`, true);
+    });
+  } catch (e) {
+    showSyncFeedback(`P2P 참여 실패: ${e.message}`, true);
+  }
+}
+
+async function cloudPush() {
+  const sc = state.syncConfig;
+  const payload = getCompactPayload();
+  if (sc.mode === 'firebase') {
+    const base = (sc.firebaseUrl || '').replace(/\/+$/, '');
+    const room = (sc.firebaseRoom || 'couple-ahei').trim();
+    if (!base.startsWith('https://')) throw new Error('https://로 시작하는 Firebase URL을 입력하세요.');
+    const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${sc.firebaseToken ? `?auth=${encodeURIComponent(sc.firebaseToken)}` : ''}`;
+    const res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    flashSynced();
+  } else if (sc.mode === 'supabase') {
+    const base = (sc.supabaseUrl || '').replace(/\/+$/, '');
+    if (!base.startsWith('https://') || !sc.supabaseKey) throw new Error('Supabase URL과 key를 입력하세요.');
+    const [tRaw, rRaw] = (sc.supabaseRoom || 'couple_state/default').split('/');
+    const table = tRaw.trim() || 'couple_state';
+    const room = (rRaw || 'default').trim();
+    const res = await fetch(`${base}/rest/v1/${encodeURIComponent(table)}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': sc.supabaseKey,
+        'Authorization': `Bearer ${sc.supabaseKey}`,
+        'Prefer': 'resolution=merge-duplicates',
+      },
+      body: JSON.stringify({ id: room, payload, updated_at: new Date().toISOString() }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    flashSynced();
+  }
+}
+
+async function cloudPull(silent) {
+  const sc = state.syncConfig;
+  try {
+    if (sc.mode === 'firebase') {
+      const base = (sc.firebaseUrl || '').replace(/\/+$/, '');
+      const room = (sc.firebaseRoom || 'couple-ahei').trim();
+      if (!base.startsWith('https://')) return;
+      const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${sc.firebaseToken ? `?auth=${encodeURIComponent(sc.firebaseToken)}` : ''}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data && (data.updatedAt || 0) > (state.updatedAt || 0)) applyImportedPayload(data, true);
+      else if (!silent) showSyncFeedback('이미 최신 상태입니다.');
+      setSyncStatus('connected', '실시간 연결됨');
+    } else if (sc.mode === 'supabase') {
+      const base = (sc.supabaseUrl || '').replace(/\/+$/, '');
+      if (!base.startsWith('https://') || !sc.supabaseKey) return;
+      const [tRaw, rRaw] = (sc.supabaseRoom || 'couple_state/default').split('/');
+      const table = tRaw.trim() || 'couple_state';
+      const room = (rRaw || 'default').trim();
+      const res = await fetch(`${base}/rest/v1/${encodeURIComponent(table)}?id=eq.${encodeURIComponent(room)}&select=payload`, {
+        headers: { 'apikey': sc.supabaseKey, 'Authorization': `Bearer ${sc.supabaseKey}` },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      const data = rows?.[0]?.payload;
+      if (data && (data.updatedAt || 0) > (state.updatedAt || 0)) applyImportedPayload(data, true);
+      else if (!silent) showSyncFeedback('이미 최신 상태입니다.');
+      setSyncStatus('connected', '실시간 연결됨');
+    }
+  } catch (err) {
+    if (!silent) showSyncFeedback(`동기화 실패: ${err.message}`, true);
+    setSyncStatus('error', '동기화 오류');
+  }
+}
+
+function startCloudPolling() {
+  stopCloudPolling();
+  if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') {
+    setSyncStatus('connected', '실시간 연결됨');
+    cloudPull(true);
+    pollTimer = setInterval(() => cloudPull(true), 6000);
+  }
+}
+
+async function broadcastLiveChange() {
+  if (peerConn && peerConn.open) {
+    try {
+      const packed = await packSyncMsg(getCompactPayload(), state.syncConfig.peerPass);
+      peerConn.send(packed);
+      flashSynced();
+    } catch (e) {}
+  } else if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') {
+    try { await cloudPush(); } catch (e) { setSyncStatus('error', '동기화 오류'); }
+  }
+}
+
+// ==================== 렌더링 ====================
+function renderNav() {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === state.activeTab;
+    btn.className = `nav-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${active ? 'bg-white text-sage-700 shadow-soft' : 'text-ink-600 hover:text-ink-900'}`;
+  });
+  document.querySelectorAll('.mnav-btn').forEach(btn => {
+    const active = btn.dataset.tab === state.activeTab;
+    btn.className = `mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold transition ${active ? 'text-sage-600' : 'text-ink-400'}`;
+  });
+  document.querySelectorAll('.tab-view').forEach(sec => {
+    sec.classList.toggle('hidden', sec.id !== `view-${state.activeTab}`);
+  });
+}
+
+function renderProfileButtons() {
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    const active = btn.dataset.profile === state.activeProfile;
+    const label = btn.dataset.profile === 'me' ? state.profileNames.me : btn.dataset.profile === 'gf' ? state.profileNames.gf : '함께';
+    btn.textContent = label;
+    btn.className = `profile-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap ${
+      active
+        ? (btn.dataset.profile === 'gf' ? 'bg-coral-50 text-coral-700' : btn.dataset.profile === 'me' ? 'bg-sage-50 text-sage-700' : 'bg-sand text-ink-900')
+        : 'text-ink-400 hover:text-ink-900'
+    }`;
+  });
+}
+
+function renderToday() {
+  const d = state.activeDay;
+  document.getElementById('todayDayBadge').textContent = `Day ${d}`;
+  document.getElementById('todayDateLabel').textContent = getDayDateStr(d);
+  const avgScore = Math.round((calcDayScore(d, 'me') + calcDayScore(d, 'gf')) / 2);
+  document.getElementById('todayScoreVal').textContent = avgScore;
+  document.getElementById('todayCostVal').textContent = fmtWon(calcDayCost(d));
+
+  const profiles = state.activeProfile === 'both' ? ['me', 'gf'] : [state.activeProfile];
+  const container = document.getElementById('todayMealsContainer');
+
+  container.innerHTML = SLOTS.map(slot => {
+    const meal = getMeal(d, slot.key);
+    const cost = getMealCost(d, slot.key);
+    const svg = getFoodIllustration(meal);
+
+    const checkRows = profiles.map(p => {
+      const log = getMealLog(d, p, slot.key);
+      const isGf = p === 'gf';
+      const checkCls = log.done
+        ? (isGf ? 'bg-coral-500 border-coral-500 text-white' : 'bg-sage-500 border-sage-500 text-white')
+        : 'bg-white border-borderwarm text-transparent';
+      const emojis = EMOJIS.map(em =>
+        `<button type="button" data-action="emoji" data-day="${d}" data-profile="${p}" data-slot="${slot.key}" data-emoji="${em}" class="w-6 h-6 rounded-md text-xs flex items-center justify-center transition ${log.emoji === em ? 'bg-sand scale-110' : 'opacity-50 hover:opacity-100'}">${em}</button>`
+      ).join('');
+      return `
+        <div class="space-y-1.5 pt-2.5 border-t border-borderwarm/60">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="toggle-meal" data-day="${d}" data-profile="${p}" data-slot="${slot.key}" class="flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md border-2 flex items-center justify-center transition ${checkCls}">
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </span>
+              <span class="text-xs font-semibold ${log.done ? 'text-ink-900' : 'text-ink-600'}">${esc(state.profileNames[p])}</span>
+            </button>
+            <div class="flex items-center gap-0.5">${emojis}</div>
+          </div>
+          <input type="text" data-action="memo" data-day="${d}" data-profile="${p}" data-slot="${slot.key}" value="${esc(log.memo)}" placeholder="${esc(state.profileNames[p])} 한 줄 메모" class="w-full px-2.5 py-1.5 rounded-xl bg-cream text-xs focus:outline-none focus:ring-2 ${isGf ? 'focus:ring-coral-500/20' : 'focus:ring-sage-500/20'}" />
+        </div>`;
+    }).join('');
+
+    const payerBtn = (key, lbl) => {
+      const act = cost.payer === key;
+      const cls = act
+        ? (key === 'gf' ? 'bg-coral-500 text-white' : key === 'me' ? 'bg-sage-500 text-white' : 'bg-ink-900 text-white')
+        : 'bg-cream text-ink-600 hover:bg-sand';
+      return `<button type="button" data-action="payer" data-day="${d}" data-slot="${slot.key}" data-payer="${key}" class="px-2 py-1 rounded-lg text-[10px] font-semibold transition ${cls}">${lbl}</button>`;
+    };
+
+    return `
+      <article class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft flex flex-col gap-3">
+        <!-- 상단: 음식 SVG 썸네일 + 메뉴 정보 -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-soft">${svg}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-sage-600">${slot.label} · ${meal.kcal}kcal</span>
+              <div class="flex items-center gap-2">
+                ${isCookableMeal(meal, slot.key) ? `<button type="button" data-action="open-recipe" data-day="${d}" data-slot="${slot.key}" class="text-[11px] font-semibold text-sage-600 hover:text-sage-700 px-2 py-0.5 rounded-md bg-sage-50 hover:bg-sage-100 transition">레시피</button>` : ''}
+                <button type="button" data-action="edit-meal" data-day="${d}" data-slot="${slot.key}" class="text-[11px] font-medium text-ink-400 hover:text-ink-900">교체</button>
+              </div>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-ink-900 truncate mt-0.5">${esc(meal.name)}</h3>
+            <p class="text-[11px] text-ink-600 line-clamp-2 mt-0.5 leading-snug">${esc(meal.desc)}</p>
+          </div>
+        </div>
+
+        <!-- 비용 입력 바 -->
+        <div class="flex items-center gap-2 bg-cream/70 rounded-2xl px-3 py-2">
+          <i data-lucide="coins" class="w-3.5 h-3.5 text-ink-400 shrink-0"></i>
+          <input type="number" min="0" step="100" data-action="cost" data-day="${d}" data-slot="${slot.key}" value="${cost.amount || ''}" placeholder="식비 입력" class="flex-1 min-w-0 bg-transparent text-xs font-semibold text-ink-900 focus:outline-none" />
+          <span class="text-[11px] text-ink-400 shrink-0">원</span>
+          <div class="flex items-center gap-1 shrink-0 ml-1">
+            ${payerBtn('me', state.profileNames.me)}
+            ${payerBtn('gf', state.profileNames.gf)}
+            ${payerBtn('split', '더치')}
+          </div>
+        </div>
+
+        <!-- 체크 & 메모 -->
+        <div class="space-y-2">${checkRows}</div>
+      </article>`;
+  }).join('');
+
+  // 클린 체크 칩
+  document.getElementById('cautionContainer').innerHTML = CAUTION_ITEMS.map(item => {
+    const btns = profiles.map(p => {
+      const on = getCaution(d, p, item.key);
+      const isGf = p === 'gf';
+      return `<button type="button" data-action="toggle-caution" data-day="${d}" data-profile="${p}" data-key="${item.key}" class="flex-1 py-1 rounded-lg text-[10px] font-semibold transition ${on ? (isGf ? 'bg-coral-500 text-white' : 'bg-sage-500 text-white') : 'bg-white text-ink-400 border border-borderwarm'}">${on ? '✓ ' : ''}${esc(state.profileNames[p])}</button>`;
+    }).join('');
+    return `
+      <div class="bg-cream rounded-2xl p-2.5 space-y-2">
+        <p class="text-[11px] font-bold text-ink-900 text-center">${item.label}</p>
+        <div class="flex gap-1">${btns}</div>
+      </div>`;
+  }).join('');
+
+  // 오늘의 추억 사진 스트립
+  const todayISO = getDayISOStr(d);
+  const todayPhotos = (state.memories || []).filter(mem => mem.date === todayISO);
+  const tpSec = document.getElementById('todayPhotosSection');
+  if (todayPhotos.length) {
+    tpSec.classList.remove('hidden');
+    document.getElementById('todayPhotosGrid').innerHTML = todayPhotos.map(renderMemoryCard).join('');
+  } else {
+    tpSec.classList.add('hidden');
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
+
+let activeFilter = '전체';
+let searchQuery = '';
+
+function renderPlanner() {
+  document.querySelectorAll('.pview-btn').forEach(btn => {
+    const a = btn.dataset.pview === state.plannerView;
+    btn.className = `pview-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${a ? 'bg-white text-ink-900 shadow-soft' : 'text-ink-600'}`;
+  });
+  document.querySelectorAll('.filter-chip').forEach(c => {
+    const a = c.dataset.filter === activeFilter;
+    c.className = `filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${a ? 'bg-sage-500 text-white' : 'bg-cream text-ink-600 hover:bg-sand'}`;
+  });
+  document.querySelectorAll('.pweek-btn').forEach(btn => {
+    const a = Number(btn.dataset.pweek) === state.plannerWeek;
+    btn.className = `pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${a ? 'bg-ink-900 text-white' : 'bg-sand text-ink-600'}`;
+  });
+  document.getElementById('plannerWeekTabs').classList.toggle('hidden', state.plannerView === 'day');
+
+  const days = state.plannerView === 'day' ? [state.activeDay] : getWeekDays(state.plannerWeek);
+  const q = searchQuery.trim().toLowerCase();
+
+  const cards = days.map(d => {
+    const items = SLOTS.map(s => {
+      const meal = getMeal(d, s.key);
+      const okFilter = activeFilter === '전체' || (meal.tags || []).includes(activeFilter);
+      const okSearch = !q || `${meal.name} ${meal.desc} ${(meal.ing||[]).join(' ')}`.toLowerCase().includes(q);
+      if (!okFilter || !okSearch) return '';
+      const meD = getMealLog(d, 'me', s.key).done;
+      const gfD = getMealLog(d, 'gf', s.key).done;
+      return `
+        <button type="button" data-action="edit-meal" data-day="${d}" data-slot="${s.key}" class="text-left bg-cream/70 hover:bg-sage-50/70 rounded-2xl p-2.5 transition flex items-center gap-2.5">
+          <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0">${getFoodIllustration(meal)}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-bold text-ink-400">${s.label}</span>
+              <span class="flex gap-1">
+                <span class="w-2 h-2 rounded-full ${meD ? 'bg-sage-500' : 'bg-borderwarm'}"></span>
+                <span class="w-2 h-2 rounded-full ${gfD ? 'bg-coral-500' : 'bg-borderwarm'}"></span>
+              </span>
+            </div>
+            <p class="text-xs font-bold text-ink-900 truncate mt-0.5">${esc(meal.name)}</p>
+            <p class="text-[10px] text-ink-400">${meal.kcal}kcal</p>
+          </div>
+        </button>`;
+    }).filter(Boolean);
+    if (!items.length) return '';
+    return `
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-lg bg-sage-100 text-sage-700">D${d}</span>
+            <span class="text-xs sm:text-sm font-semibold text-ink-900">${getDayDateStr(d)}</span>
+          </div>
+          <button type="button" data-action="jump-day" data-day="${d}" class="text-[11px] font-semibold text-sage-600 hover:underline">체크하기</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">${items.join('')}</div>
+      </div>`;
+  }).filter(Boolean);
+
+  document.getElementById('plannerListContainer').innerHTML = cards.length
+    ? cards.join('')
+    : `<div class="bg-white border border-borderwarm rounded-3xl p-10 text-center text-xs text-ink-400">일치하는 메뉴가 없어요.</div>`;
+}
+
+function renderStats() {
+  const wk = getWeekOfDay(state.activeDay);
+  const weekDays = getWeekDays(wk);
+  const allDays = Array.from({ length: 30 }, (_, i) => i + 1);
+
+  const todayCost = calcDayCost(state.activeDay);
+  const weekCost = weekDays.reduce((a, d) => a + calcDayCost(d), 0);
+
+  let monthCost = 0, costMeals = 0, paidMe = 0, paidGf = 0, paidSplit = 0;
+  allDays.forEach(d => {
+    SLOTS.forEach(s => {
+      const c = getMealCost(d, s.key);
+      const amt = Number(c.amount) || 0;
+      if (amt > 0) {
+        monthCost += amt;
+        costMeals++;
+        if (c.payer === 'me') paidMe += amt;
+        else if (c.payer === 'gf') paidGf += amt;
+        else paidSplit += amt;
+      }
+    });
+  });
+
+  document.getElementById('statTodayCost').textContent = fmtWon(todayCost);
+  document.getElementById('statWeekCost').textContent = fmtWon(weekCost);
+  document.getElementById('statMonthCost').textContent = fmtWon(monthCost);
+  document.getElementById('statPerPerson').textContent = fmtWon(monthCost / 2);
+  document.getElementById('statPerMeal').textContent = costMeals ? fmtWon(monthCost / costMeals) : '0';
+
+  document.getElementById('payerLabelMe').textContent = `${state.profileNames.me} 결제`;
+  document.getElementById('payerLabelGf').textContent = `${state.profileNames.gf} 결제`;
+  document.getElementById('statPaidMe').textContent = `${fmtWon(paidMe)}원`;
+  document.getElementById('statPaidGf').textContent = `${fmtWon(paidGf)}원`;
+  document.getElementById('statPaidSplit').textContent = `${fmtWon(paidSplit)}원`;
+
+  const budget = Math.max(0, Number(state.monthlyBudget) || 0);
+  document.getElementById('monthlyBudgetInput').value = budget;
+  const pct = budget > 0 ? Math.min(100, Math.round((monthCost / budget) * 100)) : 0;
+  const rawPct = budget > 0 ? Math.round((monthCost / budget) * 100) : 0;
+  const bar = document.getElementById('budgetBar');
+  bar.style.width = `${pct}%`;
+  bar.className = `h-full rounded-full transition-all duration-300 ${rawPct > 100 ? 'bg-coral-500' : 'bg-sage-500'}`;
+  document.getElementById('budgetStatusText').textContent = budget > 0
+    ? (monthCost > budget ? `목표 초과 +${fmtWon(monthCost - budget)}원 (${rawPct}%)` : `남은 예산 ${fmtWon(budget - monthCost)}원 (${rawPct}% 사용)`)
+    : '목표 금액을 입력해 주세요';
+
+  document.getElementById('statStreak').textContent = calcStreak();
+  document.getElementById('statWeekRate').textContent = calcCompletionRate(weekDays);
+  document.getElementById('statMonthRate').textContent = calcCompletionRate(allDays);
+
+  // 차트 1: 이번 주 일별 식비
+  const cCtx = document.getElementById('costChart');
+  if (costChartInstance) costChartInstance.destroy();
+  costChartInstance = new Chart(cCtx, {
+    type: 'bar',
+    data: {
+      labels: weekDays.map(d => `D${d}`),
+      datasets: [{
+        label: '지출(원)',
+        data: weekDays.map(d => calcDayCost(d)),
+        backgroundColor: '#D0765C',
+        borderRadius: 8,
+        maxBarThickness: 26,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#646D66' } },
+        y: { beginAtZero: true, grid: { color: '#EEE9DF' }, ticks: { font: { size: 10 }, color: '#959D96' } }
+      }
+    }
+  });
+
+  // 차트 2: 주간 AHEI 점수 추이
+  const tCtx = document.getElementById('trendChart');
+  if (trendChartInstance) trendChartInstance.destroy();
+  trendChartInstance = new Chart(tCtx, {
+    type: 'line',
+    data: {
+      labels: weekDays.map(d => `D${d}`),
+      datasets: [
+        { label: state.profileNames.me, data: weekDays.map(d => calcDayScore(d, 'me')), borderColor: '#5F8068', backgroundColor: 'rgba(95,128,104,0.12)', fill: true, tension: 0.35, pointRadius: 3.5 },
+        { label: state.profileNames.gf, data: weekDays.map(d => calcDayScore(d, 'gf')), borderColor: '#D0765C', backgroundColor: 'rgba(208,118,92,0.08)', fill: true, tension: 0.35, pointRadius: 3.5 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#646D66' } },
+        y: { min: 0, max: 100, grid: { color: '#EEE9DF' }, ticks: { stepSize: 25, font: { size: 10 }, color: '#959D96' } }
+      }
+    }
+  });
+
+  // 차트 3: 권장·주의 밸런스
+  const goodCounts = { '채소':0, '통곡물':0, '불포화지방':0, '콩류':0, '과일':0, '생선':0, '견과류':0, '유제품':0 };
+  let cleanCnt = 0;
+  const profiles = state.activeProfile === 'both' ? ['me', 'gf'] : [state.activeProfile];
+  weekDays.forEach(d => {
+    SLOTS.forEach(s => {
+      const meal = getMeal(d, s.key);
+      profiles.forEach(p => { if (getMealLog(d, p, s.key).done) (meal.good||[]).forEach(g => { if (goodCounts[g] !== undefined) goodCounts[g]++; }); });
+    });
+    profiles.forEach(p => CAUTION_ITEMS.forEach(c => { if (getCaution(d, p, c.key)) cleanCnt++; }));
+  });
+  const bCtx = document.getElementById('balanceChart');
+  if (balanceChartInstance) balanceChartInstance.destroy();
+  balanceChartInstance = new Chart(bCtx, {
+    type: 'bar',
+    data: {
+      labels: ['채소','통곡물','불포화지방','콩류','과일','생선','견과류','유제품','주의회피'],
+      datasets: [{
+        data: [goodCounts['채소'],goodCounts['통곡물'],goodCounts['불포화지방'],goodCounts['콩류'],goodCounts['과일'],goodCounts['생선'],goodCounts['견과류'],goodCounts['유제품'],cleanCnt],
+        backgroundColor: ['#5F8068','#5F8068','#779880','#5F8068','#779880','#5F8068','#8FA996','#8FA996','#D0765C'],
+        borderRadius: 7, maxBarThickness: 28,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#646D66' } },
+        y: { beginAtZero: true, grid: { color: '#EEE9DF' }, ticks: { stepSize: 5, font: { size: 10 }, color: '#959D96' } }
+      }
+    }
+  });
+}
+
+function buildGroceryData(wk) {
+  const map = {};
+  getWeekDays(wk).forEach(d => SLOTS.forEach(s => {
+    (getMeal(d, s.key).ing || []).forEach(r => {
+      const name = r.trim();
+      if (!name) return;
+      if (!map[name]) map[name] = { name, cat: guessCat(name), count: 0, custom: false };
+      map[name].count++;
+    });
+  }));
+  (state.customGroceries[wk] || []).forEach(it => {
+    if (it.name) map[it.name] = { name: it.name, cat: it.cat || guessCat(it.name), count: 1, custom: true };
+  });
+  const grouped = {};
+  GROCERY_CATS.forEach(c => grouped[c] = []);
+  Object.values(map).forEach(i => (grouped[i.cat] = grouped[i.cat] || []).push(i));
+  Object.keys(grouped).forEach(c => grouped[c].sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, 'ko')));
+  return grouped;
+}
+
+function renderGrocery() {
+  const wk = state.groceryWeek;
+  document.querySelectorAll('.gweek-btn').forEach(btn => {
+    const a = Number(btn.dataset.gweek) === wk;
+    btn.className = `gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${a ? 'bg-sage-500 text-white' : 'bg-sand text-ink-600'}`;
+  });
+  const grouped = buildGroceryData(wk);
+  let total = 0, done = 0;
+  const html = GROCERY_CATS.map(cat => {
+    const items = grouped[cat] || [];
+    if (!items.length) return '';
+    const rows = items.map(it => {
+      const k = `${wk}-${it.name}`;
+      const ck = !!state.groceryChecks[k];
+      total++; if (ck) done++;
+      return `
+        <div class="flex items-center justify-between py-1.5 px-2 rounded-xl hover:bg-cream">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" data-action="toggle-grocery" data-key="${esc(k)}" ${ck?'checked':''} class="ahei-check w-4 h-4 rounded shrink-0" />
+            <span class="text-xs sm:text-sm truncate ${ck ? 'line-through text-ink-400' : 'text-ink-900'}">${esc(it.name)}</span>
+          </label>
+          ${it.custom
+            ? `<button type="button" data-action="del-custom-grocery" data-name="${esc(it.name)}" class="text-ink-400 hover:text-coral-600 p-0.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
+            : `<span class="text-[10px] text-ink-400">${it.count}회</span>`}
+        </div>`;
+    }).join('');
+    return `
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft">
+        <h3 class="text-xs font-bold text-ink-900 mb-2 pb-1.5 border-b border-borderwarm">${cat}</h3>
+        <div class="space-y-0.5">${rows}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('groceryCategoriesContainer').innerHTML = html;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('groceryProgressBar').style.width = `${pct}%`;
+  document.getElementById('groceryProgressText').textContent = `${done} / ${total}`;
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderAll() {
+  renderNav();
+  renderProfileButtons();
+  if (state.activeTab === 'today') renderToday();
+  if (state.activeTab === 'planner') renderPlanner();
+  if (state.activeTab === 'stats') renderStats();
+  if (state.activeTab === 'calendar') renderCalendar();
+  if (state.activeTab === 'grocery') renderGrocery();
+}
+
+// ==================== 모달 제어 ====================
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); if (window.lucide) lucide.createIcons(); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+function openMealEdit(day, slot) {
+  editingTarget = { day, slot };
+  const meal = getMeal(day, slot);
+  const sMeta = SLOTS.find(s => s.key === slot);
+  document.getElementById('mealEditTitle').textContent = `Day ${day} · ${sMeta.label} 메뉴 교체`;
+  document.getElementById('editMealName').value = meal.name;
+  document.getElementById('editMealDesc').value = meal.desc;
+  document.getElementById('editMealKcal').value = meal.kcal || 450;
+  document.getElementById('editMealTags').value = (meal.tags || []).join(', ');
+  document.getElementById('editMealIng').value = (meal.ing || []).join(', ');
+  document.getElementById('swapPresets').innerHTML = SWAP_PRESETS.map((p, i) => `
+    <button type="button" data-preset="${i}" class="preset-btn text-left p-2 rounded-xl bg-cream hover:bg-sage-50 flex items-center gap-2.5 transition">
+      <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0">${getFoodIllustration(p)}</div>
+      <div class="min-w-0 flex-1">
+        <p class="text-xs font-bold text-ink-900 truncate">${esc(p.name)}</p>
+        <p class="text-[10px] text-ink-400 truncate">${p.kcal}kcal</p>
+      </div>
+    </button>`).join('');
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = SWAP_PRESETS[Number(btn.dataset.preset)];
+      document.getElementById('editMealName').value = p.name;
+      document.getElementById('editMealDesc').value = p.desc;
+      document.getElementById('editMealKcal').value = p.kcal;
+      document.getElementById('editMealTags').value = p.tags.join(', ');
+      document.getElementById('editMealIng').value = p.ing;
+    });
+  });
+  openModal('modalMealEdit');
+}
+
+function updateSyncFieldsUI() {
+  const mode = document.getElementById('syncMode').value;
+  document.getElementById('peerFields').classList.toggle('hidden', mode !== 'peer');
+  document.getElementById('firebaseFields').classList.toggle('hidden', mode !== 'firebase');
+  document.getElementById('supabaseFields').classList.toggle('hidden', mode !== 'supabase');
+}
+
+function openShareModal() {
+  document.getElementById('cfgMeName').value = state.profileNames.me;
+  document.getElementById('cfgGfName').value = state.profileNames.gf;
+  document.getElementById('cfgStartDate').value = state.startDate;
+  const sc = state.syncConfig;
+  document.getElementById('syncMode').value = sc.mode || 'local';
+  document.getElementById('peerRoom').value = sc.peerRoom || '';
+  document.getElementById('peerPass').value = sc.peerPass || '';
+  document.getElementById('fbUrl').value = sc.firebaseUrl || '';
+  document.getElementById('fbRoom').value = sc.firebaseRoom || '';
+  document.getElementById('fbToken').value = sc.firebaseToken || '';
+  document.getElementById('sbUrl').value = sc.supabaseUrl || '';
+  document.getElementById('sbKey').value = sc.supabaseKey || '';
+  document.getElementById('sbRoom').value = sc.supabaseRoom || '';
+  document.getElementById('cfgSyncPhotos').checked = !!sc.syncPhotos;
+  updateSyncFieldsUI();
+  openModal('modalShare');
+}
+
+// ==================== 이벤트 바인딩 ====================
+document.addEventListener('DOMContentLoaded', () => {
+  // 탭
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      saveState(true);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // 프로필
+  document.querySelectorAll('.profile-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activeProfile = btn.dataset.profile;
+      saveState(true);
+      renderProfileButtons();
+      if (state.activeTab === 'today') renderToday();
+      if (state.activeTab === 'stats') renderStats();
+    });
+  });
+
+  // 날짜 이동
+  document.getElementById('btnPrevDay').addEventListener('click', () => {
+    if (state.activeDay > 1) { state.activeDay--; saveState(true); renderToday(); }
+  });
+  document.getElementById('btnNextDay').addEventListener('click', () => {
+    if (state.activeDay < 30) { state.activeDay++; saveState(true); renderToday(); }
+  });
+
+  document.getElementById('btnQuickKakao').addEventListener('click', () => copyText(buildKakaoSummary(state.activeDay), '카톡 요약이 복사됐어요!'));
+  document.getElementById('btnOpenEvidence').addEventListener('click', () => openModal('modalEvidence'));
+  document.getElementById('btnOpenShare').addEventListener('click', openShareModal);
+  document.getElementById('syncBadgeBtn').addEventListener('click', openShareModal);
+
+  // 위임 클릭
+  document.body.addEventListener('click', (e) => {
+    const closeBtn = e.target.closest('[data-close]');
+    if (closeBtn) { closeModal(closeBtn.dataset.close); return; }
+    const act = e.target.closest('[data-action]');
+    if (!act) return;
+    const action = act.dataset.action;
+
+    if (action === 'toggle-meal') {
+      const d = Number(act.dataset.day), p = act.dataset.profile, s = act.dataset.slot;
+      setMealLog(d, p, s, { done: !getMealLog(d, p, s).done });
+      renderToday();
+    } else if (action === 'emoji') {
+      const d = Number(act.dataset.day), p = act.dataset.profile, s = act.dataset.slot, em = act.dataset.emoji;
+      setMealLog(d, p, s, { emoji: getMealLog(d, p, s).emoji === em ? '' : em });
+      renderToday();
+    } else if (action === 'payer') {
+      setMealCost(Number(act.dataset.day), act.dataset.slot, { payer: act.dataset.payer });
+      renderToday();
+    } else if (action === 'toggle-caution') {
+      toggleCaution(Number(act.dataset.day), act.dataset.profile, act.dataset.key);
+      renderToday();
+    } else if (action === 'edit-meal') {
+      openMealEdit(Number(act.dataset.day), act.dataset.slot);
+    } else if (action === 'jump-day') {
+      state.activeDay = Number(act.dataset.day);
+      state.activeTab = 'today';
+      saveState(true); renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (action === 'del-custom-grocery') {
+      const wk = state.groceryWeek, name = act.dataset.name;
+      state.customGroceries[wk] = (state.customGroceries[wk] || []).filter(i => i.name !== name);
+      delete state.groceryChecks[`${wk}-${name}`];
+      saveState(); renderGrocery();
+    }
+  });
+
+  // 위임 입력 (메모 / 비용)
+  document.body.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.dataset.action === 'memo') {
+      setMealLog(Number(el.dataset.day), el.dataset.profile, el.dataset.slot, { memo: el.value });
+    } else if (el.dataset.action === 'cost') {
+      const val = Math.max(0, Number(el.value) || 0);
+      setMealCost(Number(el.dataset.day), el.dataset.slot, { amount: val });
+      document.getElementById('todayCostVal').textContent = fmtWon(calcDayCost(state.activeDay));
+    }
+  });
+
+  // 장보기 체크
+  document.body.addEventListener('change', (e) => {
+    if (e.target.dataset.action === 'toggle-grocery') {
+      state.groceryChecks[e.target.dataset.key] = e.target.checked;
+      saveState(); renderGrocery();
+    }
+  });
+
+  // 월 목표 식비 입력
+  document.getElementById('monthlyBudgetInput').addEventListener('input', (e) => {
+    state.monthlyBudget = Math.max(0, Number(e.target.value) || 0);
+    saveState();
+    renderStats();
+  });
+
+  // 식단표 컨트롤
+  document.querySelectorAll('.pview-btn').forEach(b => b.addEventListener('click', () => { state.plannerView = b.dataset.pview; saveState(true); renderPlanner(); }));
+  document.querySelectorAll('.pweek-btn').forEach(b => b.addEventListener('click', () => { state.plannerWeek = Number(b.dataset.pweek); saveState(true); renderPlanner(); }));
+  document.querySelectorAll('.filter-chip').forEach(c => c.addEventListener('click', () => { activeFilter = c.dataset.filter; renderPlanner(); }));
+  document.getElementById('mealSearchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderPlanner(); });
+  document.getElementById('btnResetMeals').addEventListener('click', () => { state.customMeals = {}; saveState(); renderAll(); showToast('기본 30일 식단으로 복원했어요.'); });
+
+  // 메뉴 수정 저장/복원
+  document.getElementById('btnSaveMeal').addEventListener('click', () => {
+    if (!editingTarget) return;
+    const { day, slot } = editingTarget;
+    const name = document.getElementById('editMealName').value.trim();
+    if (!name) return;
+    state.customMeals[`${day}-${slot}`] = {
+      name,
+      desc: document.getElementById('editMealDesc').value.trim(),
+      kcal: Number(document.getElementById('editMealKcal').value) || 450,
+      tags: document.getElementById('editMealTags').value.split(',').map(s => s.trim()).filter(Boolean),
+      ing: document.getElementById('editMealIng').value.split(',').map(s => s.trim()).filter(Boolean),
+      good: BASE_PLAN[day-1][slot].good || ['채소', '통곡물'],
+    };
+    saveState(); closeModal('modalMealEdit'); renderAll(); showToast('메뉴를 교체했어요.');
+  });
+  document.getElementById('btnRestoreMeal').addEventListener('click', () => {
+    if (!editingTarget) return;
+    delete state.customMeals[`${editingTarget.day}-${editingTarget.slot}`];
+    saveState(); closeModal('modalMealEdit'); renderAll(); showToast('기본 메뉴로 복원했어요.');
+  });
+
+  // 장보기
+  document.querySelectorAll('.gweek-btn').forEach(b => b.addEventListener('click', () => { state.groceryWeek = Number(b.dataset.gweek); saveState(true); renderGrocery(); }));
+  document.getElementById('customGroceryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('customGroceryInput');
+    const name = inp.value.trim(); if (!name) return;
+    const wk = state.groceryWeek;
+    if (!state.customGroceries[wk]) state.customGroceries[wk] = [];
+    state.customGroceries[wk].push({ name, cat: document.getElementById('customGroceryCat').value });
+    inp.value = ''; saveState(); renderGrocery();
+  });
+  document.getElementById('btnCopyGrocery').addEventListener('click', () => {
+    const wk = state.groceryWeek, g = buildGroceryData(wk);
+    const lines = [`🛒 [AHEI ${wk}주차 장보기]`];
+    GROCERY_CATS.forEach(cat => {
+      const left = (g[cat]||[]).filter(i => !state.groceryChecks[`${wk}-${i.name}`]).map(i => i.name);
+      if (left.length) lines.push(`• ${cat}: ${left.join(', ')}`);
+    });
+    copyText(lines.join('\n'), '미구매 목록이 복사됐어요!');
+  });
+  document.getElementById('btnClearGroceryWeek').addEventListener('click', () => {
+    const wk = state.groceryWeek;
+    Object.keys(state.groceryChecks).forEach(k => { if (k.startsWith(`${wk}-`)) delete state.groceryChecks[k]; });
+    saveState(); renderGrocery();
+  });
+
+  // 연동 모달
+  document.getElementById('btnSaveBasicCfg').addEventListener('click', () => {
+    state.profileNames.me = document.getElementById('cfgMeName').value.trim() || '나';
+    state.profileNames.gf = document.getElementById('cfgGfName').value.trim() || '여친';
+    state.startDate = document.getElementById('cfgStartDate').value || '2026-12-28';
+    saveState(); renderAll(); showToast('호칭과 시작일을 저장했어요.');
+  });
+  document.getElementById('syncMode').addEventListener('change', (e) => {
+    updateSyncFieldsUI();
+    if (e.target.value === 'local') {
+      disconnectPeer(); stopCloudPolling();
+      state.syncConfig.mode = 'local'; saveState(true);
+      setSyncStatus('local', '로컬 저장 중');
+    }
+  });
+  document.getElementById('btnPeerHost').addEventListener('click', startPeerHost);
+  document.getElementById('btnPeerJoin').addEventListener('click', startPeerJoin);
+  document.getElementById('btnPeerDisconnect').addEventListener('click', () => {
+    disconnectPeer(); showSyncFeedback('연결을 해제했습니다.');
+  });
+
+  const saveCloud = (mode) => {
+    disconnectPeer();
+    state.syncConfig.mode = mode;
+    if (mode === 'firebase') {
+      state.syncConfig.firebaseUrl = document.getElementById('fbUrl').value.trim();
+      state.syncConfig.firebaseRoom = document.getElementById('fbRoom').value.trim();
+      state.syncConfig.firebaseToken = document.getElementById('fbToken').value.trim();
+    } else {
+      state.syncConfig.supabaseUrl = document.getElementById('sbUrl').value.trim();
+      state.syncConfig.supabaseKey = document.getElementById('sbKey').value.trim();
+      state.syncConfig.supabaseRoom = document.getElementById('sbRoom').value.trim();
+    }
+    saveState(true);
+    startCloudPolling();
+    showSyncFeedback('자동 동기화(6초 주기)를 시작했습니다.');
+  };
+  document.getElementById('btnGenFbRoom').addEventListener('click', () => {
+    const arr = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (let i = 0; i < 12; i++) arr[i] = Math.floor(Math.random() * 256);
+    const code = 'ahei-' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    document.getElementById('fbRoom').value = code;
+    copyText(code, '추측 어려운 비밀 룸 ID가 생성·복사됐어요!');
+  });
+  document.getElementById('btnSaveCloudCfg').addEventListener('click', () => saveCloud('firebase'));
+  document.getElementById('btnSaveCloudCfgSb').addEventListener('click', () => saveCloud('supabase'));
+  document.getElementById('btnCloudPull').addEventListener('click', () => cloudPull(false));
+  document.getElementById('btnCloudPullSb').addEventListener('click', () => cloudPull(false));
+
+  // 수동 공유 / 백업
+  document.getElementById('btnCopyKakaoModal').addEventListener('click', () => copyText(buildKakaoSummary(state.activeDay), '카톡 요약이 복사됐어요!'));
+  document.getElementById('btnGenShareUrl').addEventListener('click', () => {
+    const url = `${window.location.href.split('#')[0]}#ahei=${encodeB64(getCompactPayload(false))}`;
+    document.getElementById('importCodeInput').value = url;
+    copyText(url, '공유 링크가 복사됐어요!');
+  });
+  document.getElementById('btnImportCode').addEventListener('click', () => {
+    let raw = document.getElementById('importCodeInput').value.trim();
+    if (!raw) return;
+    if (raw.includes('#ahei=')) raw = raw.split('#ahei=')[1];
+    try { applyImportedPayload(decodeB64(raw), false); showToast('기록을 불러왔어요!'); }
+    catch (e) { showToast('올바르지 않은 코드예요.'); }
+  });
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(getCompactPayload(true), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `ahei-couple-${state.startDate}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('inputImportJson').addEventListener('change', (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { try { applyImportedPayload(JSON.parse(r.result), false); showToast('JSON 복원 완료!'); } catch (err) { showToast('파일 읽기 실패'); } };
+    r.readAsText(f); e.target.value = '';
+  });
+
+  // 초기화
+  document.getElementById('btnRequestResetAll').addEventListener('click', () => openModal('modalConfirmReset'));
+  document.getElementById('btnConfirmResetAll').addEventListener('click', () => {
+    disconnectPeer(); stopCloudPolling();
+    state = defaultState(); saveState(true);
+    closeModal('modalConfirmReset'); closeModal('modalShare');
+    setSyncStatus('local', '로컬 저장 중'); renderAll(); showToast('초기화 완료');
+  });
+
+  // 해시 감지
+  if (window.location.hash && window.location.hash.includes('#ahei=')) {
+    try { pendingHashState = decodeB64(window.location.hash.split('#ahei=')[1]); document.getElementById('hashBanner').classList.remove('hidden'); } catch (e) {}
+  }
+  document.getElementById('btnApplyHash').addEventListener('click', () => {
+    if (pendingHashState) { applyImportedPayload(pendingHashState, false); showToast('링크 기록을 불러왔어요!'); }
+    document.getElementById('hashBanner').classList.add('hidden');
+  });
+  document.getElementById('btnDismissHash').addEventListener('click', () => document.getElementById('hashBanner').classList.add('hidden'));
+
+  // 저장된 클라우드 모드면 자동 폴링 재개
+  if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') {
+    startCloudPolling();
+  }
+  renderAll();
+});
+
+// ==================== 추가 기능 1: 레시피 모달 ====================
+let recipeState = { day: 1, slot: 'lunch', servings: 1 };
+
+function isCookableMeal(meal, slotKey) {
+  if (slotKey === 'snack') return false;
+  if (/요거트.*볼|감귤|아몬드|사과|바나나/.test(meal.name) && !/오트밀|죽|팬케이크|토스트|샌드위치/.test(meal.name)) return false;
+  return true;
+}
+
+function getIngredientAmount(name, servings) {
+  const s = servings;
+  if (/현미|귀리|보리|잡곡/.test(name)) return `${Math.round(65 * s)}g`;
+  if (/오트밀/.test(name)) return `${40 * s}g`;
+  if (/메밀면/.test(name)) return `${90 * s}g`;
+  if (/통밀빵/.test(name)) return `${1 * s}장`;
+  if (/고등어|연어|삼치|갈치|대구|오징어|새우|닭가슴살|닭안심/.test(name)) return `${120 * s}g`;
+  if (/북어/.test(name)) return `${35 * s}g`;
+  if (/두부|순두부/.test(name)) return `${120 * s}g`;
+  if (/달걀/.test(name)) return `${2 * s}개`;
+  if (/병아리콩|렌틸콩|에다마메|낫토/.test(name)) return `${50 * s}g`;
+  if (/시금치|콩나물|취나물|봄동|양배추|양상추|부추|미나리|브로콜리/.test(name)) return `${70 * s}g`;
+  if (/버섯|애호박|가지|무|파프리카|오이|당근|양파/.test(name)) return `${60 * s}g`;
+  if (/방울토마토/.test(name)) return `${6 * s}알`;
+  if (/아보카도/.test(name)) return `${s === 1 ? '1/2' : '1'}개`;
+  if (/들기름|올리브유/.test(name)) return `${1 * s}큰술`;
+  if (/들깨/.test(name)) return `${1.5 * s}큰술`;
+  if (/된장|청국장/.test(name)) return `${1 * s}작은술`;
+  if (/미역/.test(name)) return `${5 * s}g`;
+  if (/그릭요거트/.test(name)) return `${100 * s}g`;
+  if (/우유/.test(name)) return `${150 * s}ml`;
+  if (/호두|아몬드|캐슈넛|피스타치오|호박씨/.test(name)) return `${15 * s}g`;
+  if (/치아씨드|아마씨/.test(name)) return `${1 * s}큰술`;
+  if (/사과|배|키위|자몽/.test(name)) return `${s === 1 ? '1/2' : '1'}개`;
+  return `${s}인 분량`;
+}
+
+function getRecipeSteps(meal) {
+  const t = detectFoodType(meal);
+  if (t === 'fish') return [
+    '생선·해산물 물기를 키친타월로 닦고 레몬즙이나 후추만 살짝 뿌려 둡니다(소금 최소화).',
+    '곁들일 채소는 한입 크기로 손질해 올리브유나 들기름에 가볍게 버무립니다.',
+    '팬이나 에어프라이어(180°C 12~15분)에서 겉이 노릇하게 익을 때까지 구워 냅니다.',
+    '따뜻한 통곡물밥과 나물을 곁들여 마무리합니다.'
+  ];
+  if (t === 'bibimbap') return [
+    '현미·잡곡밥을 그릇에 담고, 채소·나물은 살짝 데치거나 생채로 준비합니다.',
+    '단백질 재료(두부/연어/달걀 등)를 팬에 노릇하게 굽거나 삶아 올립니다.',
+    '밥 위에 재료를 색감 좋게 둘러 담습니다.',
+    '들기름 1큰술과 저염 간장(또는 된장)을 소량 넣어 가볍게 비벼 드세요.'
+  ];
+  if (t === 'tofu') return [
+    '두부·콩류는 물기를 살짝 제거해 먹기 좋은 크기로 썰어 준비합니다.',
+    '채소(버섯·애호박·양파 등)와 함께 올리브유 또는 들기름으로 2~3분 가볍게 볶습니다.',
+    '저염 간장/된장 또는 천연 육수로 간을 약하게 맞춥니다.',
+    '불을 끄기 전 깻잎·깨·들기름을 살짝 더해 향을 살립니다.'
+  ];
+  if (t === 'soup') return [
+    '표고버섯·무·다시마로 천연 육수를 5~10분간 우려냅니다.',
+    '주재료(두부/생선/채소)를 먹기 좋게 썰어 육수에 넣고 끓입니다.',
+    '된장·청국장·저염 간장은 평소보다 절반만 넣어 담백하게 맞춥니다.',
+    '마지막에 들깨가루나 들기름, 부추/파를 얹어 완성합니다.'
+  ];
+  if (t === 'noodle') return [
+    '메밀면(또는 두부면)을 끓는 물에 알맞게 삶아 찬물에 헹군 뒤 물기를 꼭 짭니다.',
+    '깻잎·오이·김 등 곁들임 재료를 가늘게 채 썰어 둡니다.',
+    '그릇에 면을 담고 들기름과 저염 간장을 적당량 넣어 고루 버무립니다.',
+    '삶은 달걀이나 구운 두부를 올려 단백질을 채워 줍니다.'
+  ];
+  if (t === 'chicken') return [
+    '닭가슴살과 채소를 한입 크기로 썰어 후추·마늘로 살짝 밑간합니다.',
+    '달군 팬에 올리브유를 두르고 닭가슴살을 먼저 노릇하게 익힙니다.',
+    '브로콜리·파프리카 등 채소를 넣어 2~3분간 아삭하게 볶아 줍니다.',
+    '잡곡밥과 함께 담아 가볍게 즐깁니다.'
+  ];
+  if (t === 'toast') return [
+    '통밀빵을 토스터나 마른 팬에 바삭하게 구워 줍니다.',
+    '아보카도나 리코타를 고르게 펴 바르고 반숙 달걀·토마토를 올립니다.',
+    '통후추와 올리브유를 몇 방울 뿌려 마무리합니다.'
+  ];
+  return [
+    '오트밀과 우유(또는 요거트)를 그릇에 담아 부드럽게 불립니다.',
+    '과일을 먹기 좋게 썰어 올립니다.',
+    '견과류·치아씨드를 토핑해 식감과 불포화지방을 더합니다.'
+  ];
+}
+
+function renderRecipeModal() {
+  const { day, slot, servings } = recipeState;
+  const meal = getMeal(day, slot);
+  document.getElementById('recipeTitle').textContent = meal.name;
+  document.getElementById('recipeSub').textContent = `Day ${day} · ${SLOTS.find(s => s.key === slot).label} · ${meal.kcal}kcal`;
+
+  document.querySelectorAll('.serving-btn').forEach(btn => {
+    const act = Number(btn.dataset.serving) === servings;
+    btn.className = `serving-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${act ? 'bg-sage-500 text-white' : 'text-ink-600'}`;
+  });
+
+  document.getElementById('recipeIngredients').innerHTML = (meal.ing || []).map(ing => `
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-cream border border-borderwarm text-xs text-ink-900">
+      <span class="font-medium">${esc(ing)}</span>
+      <span class="text-[10px] font-semibold text-sage-700">${getIngredientAmount(ing, servings)}</span>
+    </span>`).join('');
+
+  document.getElementById('recipeSteps').innerHTML = getRecipeSteps(meal).map((step, i) => `
+    <li class="flex items-start gap-2.5">
+      <span class="w-5 h-5 rounded-full bg-sage-100 text-sage-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+      <span>${esc(step)}</span>
+    </li>`).join('');
+
+  const q = encodeURIComponent(`${meal.name} 저염 레시피`);
+  const qSimple = encodeURIComponent(meal.name.replace(/&| 정식/g, ' ').trim());
+  document.getElementById('linkYoutube').href = `https://www.youtube.com/results?search_query=${q}`;
+  document.getElementById('link10000').href = `https://www.10000recipe.com/recipe/list.html?q=${qSimple}`;
+  document.getElementById('linkNaver').href = `https://search.naver.com/search.naver?query=${q}`;
+}
+
+function openRecipe(day, slot) {
+  recipeState = { day, slot, servings: 2 };
+  renderRecipeModal();
+  openModal('modalRecipe');
+}
+
+// ==================== 추가 기능 2: 캘린더 & 기념일 ====================
+let calYear = 2026;
+let calMonth = 11; // 0-indexed (11 = 12월)
+let calSelectedDate = '2026-12-28';
+let editingEventId = null;
+let memoryFilter = 'all';
+let editingMemoryId = null;
+
+function getDayISOStr(dayNum) {
+  const [y, mo, d] = (state.startDate || '2026-12-28').split('-').map(Number);
+  const dt = new Date(y, (mo || 1) - 1, (d || 1) + (dayNum - 1));
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function getPlanDayByISO(iso) {
+  const [sy, sm, sd] = (state.startDate || '2026-12-28').split('-').map(Number);
+  const [y, m, d] = iso.split('-').map(Number);
+  const start = new Date(sy, (sm||1)-1, sd||1);
+  const target = new Date(y, (m||1)-1, d||1);
+  const diff = Math.round((target - start) / 86400000) + 1;
+  return (diff >= 1 && diff <= 30) ? diff : null;
+}
+function getTodayISO() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+}
+function getEventsOnDate(iso) {
+  const mmdd = iso.slice(5);
+  return (state.events || []).filter(ev => ev.date === iso || (ev.repeat && ev.date.slice(5) === mmdd));
+}
+function calcDDayDiff(ev, baseISO) {
+  const [by, bm, bd] = baseISO.split('-').map(Number);
+  const base = new Date(by, bm-1, bd);
+  let [ey, em, ed] = ev.date.split('-').map(Number);
+  let target = new Date(ev.repeat ? by : ey, em-1, ed);
+  if (ev.repeat && target < base) target = new Date(by + 1, em-1, ed);
+  return Math.round((target - base) / 86400000);
+}
+function catDotColor(cat) {
+  if (cat === 'anniv') return 'bg-coral-500';
+  if (cat === 'together') return 'bg-sage-500';
+  if (cat === 'me') return 'bg-sky-500';
+  return 'bg-amber-400';
+}
+function catLabel(cat) {
+  if (cat === 'anniv') return '기념일';
+  if (cat === 'together') return '함께';
+  if (cat === 'me') return state.profileNames.me;
+  return state.profileNames.gf;
+}
+
+function renderCalendar() {
+  document.getElementById('calLegendMe').textContent = state.profileNames.me;
+  document.getElementById('calLegendGf').textContent = state.profileNames.gf;
+  document.getElementById('calMonthTitle').textContent = `${calYear}년 ${calMonth + 1}월`;
+
+  // 다가오는 D-Day 기념일 카드
+  const todayISO = getDayISOStr(state.activeDay);
+  const ddayEvents = (state.events || [])
+    .filter(ev => ev.dday || ev.category === 'anniv')
+    .map(ev => ({ ev, diff: calcDDayDiff(ev, todayISO) }))
+    .sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff))
+    .slice(0, 5);
+  document.getElementById('ddayStrip').innerHTML = ddayEvents.length
+    ? ddayEvents.map(({ ev, diff }) => {
+        const badge = diff === 0 ? 'D-Day' : diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+        return `
+          <button type="button" data-action="cal-jump-date" data-date="${esc(ev.date)}" class="shrink-0 bg-white border border-borderwarm rounded-2xl px-3.5 py-2.5 shadow-soft flex items-center gap-2.5 hover:bg-coral-50/40 transition">
+            <span class="px-2 py-0.5 rounded-lg ${diff === 0 ? 'bg-coral-500 text-white' : 'bg-coral-50 text-coral-700'} text-[11px] font-bold">${badge}</span>
+            <div class="text-left">
+              <p class="text-xs font-bold text-ink-900 whitespace-nowrap">${esc(ev.title)}</p>
+              <p class="text-[10px] text-ink-400">${esc(ev.date)}${ev.repeat ? ' · 매년' : ''}</p>
+            </div>
+          </button>`;
+      }).join('')
+    : `<div class="bg-white border border-borderwarm rounded-2xl px-4 py-2.5 text-xs text-ink-400">기념일을 추가하면 여기에 D-Day가 표시돼요.</div>`;
+
+  // 달력 그리드
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < firstDow; i++) cells += `<div class="h-14 sm:h-16"></div>`;
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const iso = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const isSel = iso === calSelectedDate;
+    const isStart = iso === getDayISOStr(state.activeDay);
+    const evs = getEventsOnDate(iso);
+    const hasPhoto = (state.memories || []).some(mem => mem.date === iso);
+    const dots = evs.slice(0, 4).map(ev => `<span class="w-1.5 h-1.5 rounded-full ${catDotColor(ev.category)}"></span>`).join('');
+    cells += `
+      <button type="button" data-action="cal-select" data-date="${iso}" class="h-14 sm:h-16 rounded-2xl border transition flex flex-col items-center justify-start pt-1.5 gap-1 ${
+        isSel ? 'bg-sage-50 border-sage-500 ring-1 ring-sage-500/30' : isStart ? 'bg-coral-50/50 border-coral-200' : 'bg-cream/50 border-transparent hover:bg-sand/70'
+      }">
+        <span class="text-xs font-semibold ${isSel ? 'text-sage-700 font-bold' : 'text-ink-900'}">${day}</span>
+        <div class="flex items-center gap-0.5 flex-wrap justify-center px-1">
+          ${dots}
+          ${hasPhoto ? '<span class="w-1.5 h-1.5 rounded-sm bg-ink-600"></span>' : ''}
+        </div>
+      </button>`;
+  }
+  document.getElementById('calGrid').innerHTML = cells;
+
+  // 선택 날짜 상세
+  document.getElementById('calDetailDate').textContent = calSelectedDate;
+  const planDay = getPlanDayByISO(calSelectedDate);
+  const linkedBox = document.getElementById('calLinkedMealBox');
+  if (planDay) {
+    linkedBox.classList.remove('hidden');
+    document.getElementById('calLinkedDayBadge').textContent = `Day ${planDay}`;
+    document.getElementById('calLinkedMealText').textContent = `점심: ${getMeal(planDay, 'lunch').name}`;
+    document.getElementById('calLinkedCostText').textContent = `${fmtWon(calcDayCost(planDay))}원`;
+    document.getElementById('btnCalJumpMeal').dataset.day = planDay;
+  } else {
+    linkedBox.classList.add('hidden');
+  }
+
+  const dayEvs = getEventsOnDate(calSelectedDate);
+  document.getElementById('calEventsList').innerHTML = dayEvs.length
+    ? dayEvs.map(ev => `
+        <button type="button" data-action="edit-event" data-id="${esc(ev.id)}" class="w-full text-left bg-cream/80 hover:bg-sand/70 rounded-2xl p-3 flex items-center justify-between gap-2 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full ${catDotColor(ev.category)} shrink-0"></span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-ink-900 truncate">${esc(ev.title)}</p>
+              <p class="text-[10px] text-ink-400 truncate">${catLabel(ev.category)}${ev.time ? ' · ' + ev.time : ''}${ev.memo ? ' · ' + esc(ev.memo) : ''}${ev.repeat ? ' · 매년' : ''}</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ink-400 shrink-0"></i>
+        </button>`).join('')
+    : `<p class="text-xs text-ink-400 py-2 text-center">등록된 일정이 없어요.</p>`;
+
+  // 해당 날짜 사진
+  const dayPhotos = (state.memories || []).filter(mem => mem.date === calSelectedDate);
+  const dpWrap = document.getElementById('calDayPhotosWrap');
+  if (dayPhotos.length) {
+    dpWrap.classList.remove('hidden');
+    document.getElementById('calDayPhotosGrid').innerHTML = dayPhotos.map(renderMemoryCard).join('');
+  } else {
+    dpWrap.classList.add('hidden');
+  }
+
+  // 추억 모아보기 타임라인
+  const allMems = [...(state.memories || [])]
+    .filter(mem => memoryFilter === 'all' || mem.author === memoryFilter)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  document.getElementById('memoryCountBadge').textContent = `${allMems.length}장`;
+  document.querySelectorAll('.mem-filter-btn').forEach(btn => {
+    const a = btn.dataset.mfilter === memoryFilter;
+    btn.className = `mem-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${a ? 'bg-ink-900 text-white' : 'bg-sand text-ink-600'}`;
+    if (btn.dataset.mfilter === 'me') btn.textContent = state.profileNames.me;
+    if (btn.dataset.mfilter === 'gf') btn.textContent = state.profileNames.gf;
+  });
+  document.getElementById('allMemoriesGrid').innerHTML = allMems.length
+    ? allMems.map(renderMemoryCard).join('')
+    : `<div class="col-span-full py-8 text-center text-xs text-ink-400">아직 업로드된 추억 사진이 없어요. 오늘 탭이나 날짜 상세에서 사진을 올려보세요!</div>`;
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderMemoryCard(mem) {
+  const authorName = mem.author === 'gf' ? state.profileNames.gf : state.profileNames.me;
+  const authorDot = mem.author === 'gf' ? 'bg-coral-500' : 'bg-sage-500';
+  return `
+    <button type="button" data-action="open-memory" data-id="${esc(mem.id)}" class="text-left bg-white border border-borderwarm rounded-2xl p-2 pb-3 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition flex flex-col gap-2">
+      <div class="w-full aspect-square rounded-xl overflow-hidden bg-sand">
+        <img src="${mem.dataUrl}" alt="${esc(mem.caption || '추억')}" class="w-full h-full object-cover" />
+      </div>
+      <div class="px-1 space-y-1">
+        <div class="flex items-center justify-between gap-1 text-[10px] text-ink-400">
+          <span>${esc(mem.date)}</span>
+          <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full ${authorDot}"></span>${esc(authorName)}</span>
+        </div>
+        <p class="text-[11px] font-semibold text-ink-900 truncate">${esc(mem.caption || '오늘의 기록')}</p>
+        ${mem.tag ? `<span class="inline-block text-[9px] font-medium px-1.5 py-0.5 rounded bg-sage-50 text-sage-700 truncate max-w-full">${esc(mem.tag)}</span>` : ''}
+      </div>
+    </button>`;
+}
+
+function openEventModal(eventId, presetDate) {
+  editingEventId = eventId || null;
+  const ev = eventId ? (state.events || []).find(x => x.id === eventId) : null;
+  document.getElementById('eventModalTitle').textContent = ev ? '일정 수정' : '일정 추가';
+  document.getElementById('evTitle').value = ev ? ev.title : '';
+  document.getElementById('evDate').value = ev ? ev.date : (presetDate || calSelectedDate);
+  document.getElementById('evTime').value = ev ? (ev.time || '') : '';
+  document.getElementById('evCategory').value = ev ? ev.category : 'together';
+  document.getElementById('evMemo').value = ev ? (ev.memo || '') : '';
+  document.getElementById('evRepeat').checked = ev ? !!ev.repeat : false;
+  document.getElementById('evDDay').checked = ev ? !!ev.dday : false;
+  document.getElementById('btnDeleteEvent').classList.toggle('hidden', !ev);
+  openModal('modalEvent');
+}
+
+// ==================== 추가 기능 3: 사진 자동 리사이즈·압축 ====================
+function compressImageFile(file, maxSize = 720, quality = 0.65) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxSize || h > maxSize) {
+          if (w >= h) { h = Math.round((h * maxSize) / w); w = maxSize; }
+          else { w = Math.round((w * maxSize) / h); h = maxSize; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoUpload(files, targetDate) {
+  if (!files || !files.length) return;
+  const author = state.activeProfile === 'gf' ? 'gf' : 'me';
+  const planDay = getPlanDayByISO(targetDate);
+  const tag = planDay ? `Day ${planDay} · ${getMeal(planDay, 'lunch').name}` : (getEventsOnDate(targetDate)[0]?.title || '추억 기록');
+  let added = 0;
+  for (const file of Array.from(files)) {
+    try {
+      const dataUrl = await compressImageFile(file, 720, 0.65);
+      state.memories = state.memories || [];
+      state.memories.unshift({
+        id: `mem-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: targetDate,
+        dataUrl,
+        caption: '',
+        author,
+        tag,
+      });
+      if (!saveState()) {
+        state.memories.shift();
+        break;
+      }
+      added++;
+    } catch (e) {
+      showToast('사진을 처리하지 못했어요.');
+    }
+  }
+  if (added > 0) {
+    renderAll();
+    showToast(`사진 ${added}장이 압축되어 추억 카드로 저장됐어요!`);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 레시피 버튼/토글/장보기 담기
+  document.body.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-action]');
+    if (!act) return;
+    const action = act.dataset.action;
+    if (action === 'open-recipe') {
+      openRecipe(Number(act.dataset.day), act.dataset.slot);
+    } else if (action === 'cal-select') {
+      calSelectedDate = act.dataset.date;
+      renderCalendar();
+    } else if (action === 'cal-jump-date') {
+      const [y, mo] = act.dataset.date.split('-').map(Number);
+      calYear = y; calMonth = mo - 1; calSelectedDate = act.dataset.date;
+      renderCalendar();
+    } else if (action === 'edit-event') {
+      openEventModal(act.dataset.id);
+    } else if (action === 'open-memory') {
+      const mem = (state.memories || []).find(x => x.id === act.dataset.id);
+      if (!mem) return;
+      editingMemoryId = mem.id;
+      document.getElementById('memPreviewImg').src = mem.dataUrl;
+      document.getElementById('memPreviewMeta').textContent = `${mem.date} · ${mem.author === 'gf' ? state.profileNames.gf : state.profileNames.me}`;
+      document.getElementById('memPreviewTag').textContent = mem.tag || '';
+      document.getElementById('memCaptionInput').value = mem.caption || '';
+      openModal('modalMemory');
+    }
+  });
+
+  document.querySelectorAll('.serving-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      recipeState.servings = Number(btn.dataset.serving);
+      renderRecipeModal();
+    });
+  });
+
+  document.getElementById('btnAddRecipeGrocery').addEventListener('click', () => {
+    const { day, slot } = recipeState;
+    const meal = getMeal(day, slot);
+    const wk = getWeekOfDay(day);
+    state.customGroceries[wk] = state.customGroceries[wk] || [];
+    const existing = new Set(state.customGroceries[wk].map(i => i.name));
+    let count = 0;
+    (meal.ing || []).forEach(name => {
+      if (!existing.has(name)) {
+        state.customGroceries[wk].push({ name, cat: guessCat(name) });
+        count++;
+      }
+    });
+    saveState();
+    showToast(`${wk}주차 장보기에 재료 ${count}개를 담았어요!`);
+  });
+
+  // 캘린더 이동 & 일정 모달
+  document.getElementById('btnPrevMonth').addEventListener('click', () => {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  });
+  document.getElementById('btnNextMonth').addEventListener('click', () => {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  });
+  document.getElementById('btnCalToday').addEventListener('click', () => {
+    const iso = getDayISOStr(state.activeDay);
+    const [y, mo] = iso.split('-').map(Number);
+    calYear = y; calMonth = mo - 1; calSelectedDate = iso;
+    renderCalendar();
+  });
+  document.getElementById('btnAddEventTop').addEventListener('click', () => openEventModal(null, calSelectedDate));
+  document.getElementById('btnAddEventDetail').addEventListener('click', () => openEventModal(null, calSelectedDate));
+  document.getElementById('btnCalJumpMeal').addEventListener('click', (e) => {
+    const d = Number(e.target.dataset.day);
+    if (d) { state.activeDay = d; state.activeTab = 'today'; saveState(true); renderAll(); }
+  });
+  document.getElementById('btnGoAllMemories').addEventListener('click', () => {
+    state.activeTab = 'calendar';
+    saveState(true); renderAll();
+    setTimeout(() => document.getElementById('allMemoriesGrid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+  });
+
+  document.getElementById('btnSaveEvent').addEventListener('click', () => {
+    const title = document.getElementById('evTitle').value.trim();
+    const date = document.getElementById('evDate').value;
+    if (!title || !date) { showToast('제목과 날짜를 입력해 주세요.'); return; }
+    const obj = {
+      id: editingEventId || `ev-${Date.now()}`,
+      title, date,
+      time: document.getElementById('evTime').value,
+      category: document.getElementById('evCategory').value,
+      memo: document.getElementById('evMemo').value.trim(),
+      repeat: document.getElementById('evRepeat').checked,
+      dday: document.getElementById('evDDay').checked,
+    };
+    state.events = state.events || [];
+    if (editingEventId) {
+      const idx = state.events.findIndex(x => x.id === editingEventId);
+      if (idx >= 0) state.events[idx] = obj;
+    } else {
+      state.events.push(obj);
+    }
+    calSelectedDate = date;
+    const [y, mo] = date.split('-').map(Number);
+    calYear = y; calMonth = mo - 1;
+    saveState(); closeModal('modalEvent'); renderCalendar();
+    showToast('일정을 저장했어요!');
+  });
+  document.getElementById('btnDeleteEvent').addEventListener('click', () => {
+    if (!editingEventId) return;
+    state.events = (state.events || []).filter(x => x.id !== editingEventId);
+    saveState(); closeModal('modalEvent'); renderCalendar();
+    showToast('일정을 삭제했어요.');
+  });
+
+  // 사진 업로드 핸들러 (오늘 탭 & 캘린더)
+  document.getElementById('todayPhotoInput').addEventListener('change', (e) => {
+    handlePhotoUpload(e.target.files, getDayISOStr(state.activeDay));
+    e.target.value = '';
+  });
+  document.getElementById('calPhotoInput').addEventListener('change', (e) => {
+    handlePhotoUpload(e.target.files, calSelectedDate);
+    e.target.value = '';
+  });
+
+  // 추억 필터 & 캡션 저장/삭제
+  document.querySelectorAll('.mem-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      memoryFilter = btn.dataset.mfilter;
+      renderCalendar();
+    });
+  });
+  document.getElementById('btnSaveMemory').addEventListener('click', () => {
+    const mem = (state.memories || []).find(x => x.id === editingMemoryId);
+    if (!mem) return;
+    mem.caption = document.getElementById('memCaptionInput').value.trim();
+    saveState(); closeModal('modalMemory'); renderAll();
+    showToast('캡션을 저장했어요.');
+  });
+  document.getElementById('btnDeleteMemory').addEventListener('click', () => {
+    state.memories = (state.memories || []).filter(x => x.id !== editingMemoryId);
+    saveState(); closeModal('modalMemory'); renderAll();
+    showToast('사진을 삭제했어요.');
+  });
+
+  // 사진 포함 동기화 토글
+  document.getElementById('cfgSyncPhotos').addEventListener('change', (e) => {
+    state.syncConfig.syncPhotos = e.target.checked;
+    saveState(true);
+    showToast(e.target.checked ? '이제 동기화 시 압축 사진도 함께 전송됩니다.' : '텍스트 데이터만 빠르게 동기화합니다.');
+  });
+});
+
+</script>
+</body>
+</html>
