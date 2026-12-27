@@ -433,6 +433,74 @@
         <h3 class="text-sm font-bold text-ink-900 mb-3">이번 주 권장·주의 식품 밸런스</h3>
         <div class="relative h-60"><canvas id="balanceChart"></canvas></div>
       </div>
+
+      <!-- 식재료 구매·소진 장부 (1끼당 단가 자동 계산) -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-ink-900">식재료 구매·소진 장부</h3>
+            <p class="text-[11px] text-ink-400 mt-0.5">전부 먹음 체크 전은 <span class="text-amber-600 font-semibold">예상 단가</span>, 체크 시 실제 소진 끼니 수로 <span class="text-sage-700 font-semibold">확정 단가</span> 자동 계산</p>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 font-semibold">확정 <span id="ingConfirmedTotal">0</span>원</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 font-semibold">예상 <span id="ingEstimatedTotal">0</span>원</span>
+          </div>
+        </div>
+
+        <!-- 등록 폼 -->
+        <form id="ingLedgerForm" class="bg-cream/80 border border-borderwarm rounded-2xl p-3 grid grid-cols-2 sm:grid-cols-12 gap-2 items-end">
+          <div class="col-span-2 sm:col-span-3">
+            <label class="text-[10px] text-ink-400 font-medium">식품명</label>
+            <input id="ingName" type="text" required placeholder="예: 연어 필렛 500g" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-white border border-borderwarm text-xs focus:outline-none" />
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label class="text-[10px] text-ink-400 font-medium">구매비용(원)</label>
+            <input id="ingPrice" type="number" min="0" step="100" required placeholder="18000" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-white border border-borderwarm text-xs focus:outline-none" />
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label class="text-[10px] text-ink-400 font-medium">예상 끼니 수</label>
+            <input id="ingEstMeals" type="number" min="1" step="1" required value="4" class="w-full mt-0.5 px-2.5 py-1.5 rounded-xl bg-white border border-borderwarm text-xs focus:outline-none" />
+          </div>
+          <div class="col-span-1 sm:col-span-2">
+            <label class="text-[10px] text-ink-400 font-medium">구매일</label>
+            <input id="ingDate" type="date" class="w-full mt-0.5 px-2 py-1.5 rounded-xl bg-white border border-borderwarm text-[11px] focus:outline-none" />
+          </div>
+          <div class="col-span-1 sm:col-span-1">
+            <label class="text-[10px] text-ink-400 font-medium">결제</label>
+            <select id="ingPayer" class="w-full mt-0.5 px-1.5 py-1.5 rounded-xl bg-white border border-borderwarm text-[11px]">
+              <option value="split">더치</option>
+              <option value="me">나</option>
+              <option value="gf">여친</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-2">
+            <button type="submit" class="w-full py-1.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold transition">+ 장부 등록</button>
+          </div>
+        </form>
+
+        <!-- 필터 & 리스트 -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-ingfilter="all" class="ing-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-ink-900 text-white">전체</button>
+          <button type="button" data-ingfilter="est" class="ing-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-ink-600">예상 중</button>
+          <button type="button" data-ingfilter="done" class="ing-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sand text-ink-600">전부 먹음(확정)</button>
+        </div>
+        <div id="ingLedgerList" class="space-y-2"></div>
+      </div>
+
+      <!-- 과거 월별 식비 히스토리 -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-ink-900">월별 식비 히스토리</h3>
+            <p class="text-[11px] text-ink-400 mt-0.5">직접 입력 식비 + 식재료 장부 기준 · 확정금액/예상금액 구분 집계</p>
+          </div>
+          <select id="historyMonthSelect" class="px-3 py-1.5 rounded-xl bg-cream border border-borderwarm text-xs font-semibold">
+            <option value="all">전체 월</option>
+          </select>
+        </div>
+        <div class="relative h-56"><canvas id="monthlyHistoryChart"></canvas></div>
+        <div id="monthlyHistoryCards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
     </section>
 
     <!-- ============== 탭 4: 장보기 ============== -->
@@ -690,6 +758,9 @@
             <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>장보기에 담기
           </button>
         </div>
+
+        <!-- 권장 정량 한 줄 요약 -->
+        <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl px-3.5 py-2.5 text-xs text-sage-700 font-medium" id="recipePortionLine"></div>
 
         <!-- 필요 재료 -->
         <div>
@@ -1100,6 +1171,7 @@ function defaultState() {
       { id: 'ev-welcome', title: 'AHEI 30일 챌린지 시작', date: '2026-12-28', time: '', category: 'anniv', memo: '함께 건강하게 먹기', repeat: false, dday: true },
     ],
     memories: [], // { id, date, dataUrl, caption, author, tag }
+    ingredients: [], // { id, name, price, payer, date, estMeals, usedMeals, done }
     syncConfig: {
       mode: DEFAULT_FIREBASE_URL ? 'firebase' : 'local',
       syncPhotos: false,
@@ -1130,6 +1202,7 @@ function loadState() {
       costs: parsed.costs || {},
       events: Array.isArray(parsed.events) ? parsed.events : defaultState().events,
       memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+      ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
     });
   } catch (e) {
     return defaultState();
@@ -1297,6 +1370,7 @@ function getCompactPayload(includePhotos) {
     groceryChecks: state.groceryChecks,
     customGroceries: state.customGroceries,
     events: state.events || [],
+    ingredients: state.ingredients || [],
     updatedAt: state.updatedAt || Date.now(),
   };
   if (withPhotos) {
@@ -1318,6 +1392,7 @@ function applyImportedPayload(data, fromRemote) {
   if (data.groceryChecks) state.groceryChecks = data.groceryChecks;
   if (data.customGroceries) state.customGroceries = data.customGroceries;
   if (Array.isArray(data.events)) state.events = data.events;
+  if (Array.isArray(data.ingredients)) state.ingredients = data.ingredients;
   if (Array.isArray(data.memories)) state.memories = data.memories;
   if (data.updatedAt) state.updatedAt = data.updatedAt;
   saveState(true);
@@ -1681,6 +1756,7 @@ function renderToday() {
             </div>
             <h3 class="text-sm sm:text-base font-bold text-ink-900 truncate mt-0.5">${esc(meal.name)}</h3>
             <p class="text-[11px] text-ink-600 line-clamp-2 mt-0.5 leading-snug">${esc(meal.desc)}</p>
+            <p class="text-[10px] font-medium text-sage-700 bg-sage-50/80 rounded-lg px-2 py-0.5 mt-1.5 inline-block max-w-full truncate">📏 ${state.activeProfile === 'both' ? '2인' : '1인'} 권장: ${esc(getPortionGuide(meal, state.activeProfile === 'both' ? 2 : 1))}</p>
           </div>
         </div>
 
@@ -1922,6 +1998,10 @@ function renderStats() {
       }
     }
   });
+
+  renderIngredientLedger();
+  renderMonthlyHistory();
+  if (window.lucide) lucide.createIcons();
 }
 
 function buildGroceryData(wk) {
@@ -1965,9 +2045,12 @@ function renderGrocery() {
             <input type="checkbox" data-action="toggle-grocery" data-key="${esc(k)}" ${ck?'checked':''} class="ahei-check w-4 h-4 rounded shrink-0" />
             <span class="text-xs sm:text-sm truncate ${ck ? 'line-through text-ink-400' : 'text-ink-900'}">${esc(it.name)}</span>
           </label>
-          ${it.custom
-            ? `<button type="button" data-action="del-custom-grocery" data-name="${esc(it.name)}" class="text-ink-400 hover:text-coral-600 p-0.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
-            : `<span class="text-[10px] text-ink-400">${it.count}회</span>`}
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-action="quick-add-ing" data-name="${esc(it.name)}" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 hover:bg-sage-100 transition">장부</button>
+            ${it.custom
+              ? `<button type="button" data-action="del-custom-grocery" data-name="${esc(it.name)}" class="text-ink-400 hover:text-coral-600 p-0.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
+              : `<span class="text-[10px] text-ink-400">${it.count}회</span>`}
+          </div>
         </div>`;
     }).join('');
     return `
@@ -2408,6 +2491,7 @@ function renderRecipeModal() {
     btn.className = `serving-btn px-3 py-1 rounded-lg text-xs font-semibold transition ${act ? 'bg-sage-500 text-white' : 'text-ink-600'}`;
   });
 
+  document.getElementById('recipePortionLine').textContent = `📏 ${servings}인 기준 권장 정량: ${getPortionGuide(meal, servings)}`;
   document.getElementById('recipeIngredients').innerHTML = (meal.ing || []).map(ing => `
     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-cream border border-borderwarm text-xs text-ink-900">
       <span class="font-medium">${esc(ing)}</span>
@@ -2833,6 +2917,316 @@ document.addEventListener('DOMContentLoaded', () => {
     state.syncConfig.syncPhotos = e.target.checked;
     saveState(true);
     showToast(e.target.checked ? '이제 동기화 시 압축 사진도 함께 전송됩니다.' : '텍스트 데이터만 빠르게 동기화합니다.');
+  });
+});
+
+
+// ==================== 끼니별 권장 정량(1인/2인) 가이드 ====================
+function getPortionGuide(meal, servings) {
+  const s = servings || 1;
+  const n = `${meal.name} ${meal.desc || ''}`;
+  const t = detectFoodType(meal);
+  if (/그릭요거트|오트밀|요거트|스무디/.test(n)) {
+    return `요거트 ${100*s}g · 과일 ${80*s}g · 견과 ${15*s}g`;
+  }
+  if (t === 'snack' || /감귤|아몬드|방울토마토|사과|배|키위|자몽|딸기/.test(n) && meal.kcal < 240) {
+    return `과일 ${s === 1 ? '1줌(약 100g)' : '2줌(약 200g)'} · 견과 ${15*s}g`;
+  }
+  if (t === 'fish') {
+    return `잡곡밥 ${150*s}g · 생선/해물 ${120*s}g · 채소 ${150*s}g · 오일 ${s}큰술`;
+  }
+  if (t === 'chicken') {
+    return `잡곡밥 ${150*s}g · 닭가슴살 ${120*s}g · 채소 ${150*s}g · 올리브유 ${s}큰술`;
+  }
+  if (t === 'bibimbap') {
+    return `현미밥 ${150*s}g · 나물/채소 ${160*s}g · 단백질 ${90*s}g · 들기름 ${s}큰술`;
+  }
+  if (t === 'tofu') {
+    return `잡곡밥 ${140*s}g · 두부/콩 ${120*s}g · 채소 ${150*s}g · 들기름 ${s}큰술`;
+  }
+  if (t === 'soup') {
+    return `잡곡밥 ${140*s}g · 건더기 ${150*s}g · 국물 ${s === 1 ? '소량(150ml)' : '300ml 이내'}`;
+  }
+  if (t === 'noodle') {
+    return `메밀면 ${90*s}g · 채소 ${100*s}g · 달걀 ${2*s}개 · 들기름 ${s}큰술`;
+  }
+  if (t === 'toast') {
+    return `통밀빵 ${s}장 · 달걀 ${s}개 · 아보카도 ${s === 1 ? '1/2' : '1'}개 · 채소 ${80*s}g`;
+  }
+  return `통곡물 ${130*s}g · 단백질 ${100*s}g · 채소 ${150*s}g`;
+}
+
+// ==================== 식재료 구매·소진 장부 & 월별 식비 히스토리 ====================
+let ingFilter = 'all';
+let historyMonthFilter = 'all';
+let monthlyHistoryChartInstance = null;
+
+function getIngUnitCost(item) {
+  const price = Math.max(0, Number(item.price) || 0);
+  if (item.done) {
+    const used = Math.max(1, Number(item.usedMeals) || Number(item.estMeals) || 1);
+    return Math.round(price / used);
+  }
+  const est = Math.max(1, Number(item.estMeals) || 1);
+  return Math.round(price / est);
+}
+
+function renderIngredientLedger() {
+  const list = state.ingredients || [];
+  let confirmedTotal = 0, estimatedTotal = 0;
+  list.forEach(it => {
+    const p = Math.max(0, Number(it.price) || 0);
+    if (it.done) confirmedTotal += p;
+    else estimatedTotal += p;
+  });
+  const ctEl = document.getElementById('ingConfirmedTotal');
+  const etEl = document.getElementById('ingEstimatedTotal');
+  if (ctEl) ctEl.textContent = fmtWon(confirmedTotal);
+  if (etEl) etEl.textContent = fmtWon(estimatedTotal);
+
+  const dateInput = document.getElementById('ingDate');
+  if (dateInput && !dateInput.value) dateInput.value = getDayISOStr(state.activeDay);
+
+  const payerSel = document.getElementById('ingPayer');
+  if (payerSel) {
+    payerSel.options[1].text = state.profileNames.me;
+    payerSel.options[2].text = state.profileNames.gf;
+  }
+
+  document.querySelectorAll('.ing-filter-btn').forEach(btn => {
+    const act = btn.dataset.ingfilter === ingFilter;
+    btn.className = `ing-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${act ? 'bg-ink-900 text-white' : 'bg-sand text-ink-600'}`;
+  });
+
+  const filtered = list.filter(it => ingFilter === 'all' ? true : ingFilter === 'done' ? !!it.done : !it.done)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  const container = document.getElementById('ingLedgerList');
+  if (!container) return;
+
+  if (!filtered.length) {
+    container.innerHTML = `<p class="text-xs text-ink-400 text-center py-5">등록된 식재료 장부가 없어요. 위 폼이나 장보기 탭의 <strong>장부</strong> 버튼으로 추가해 보세요.</p>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(it => {
+    const unit = getIngUnitCost(it);
+    const payerTxt = it.payer === 'me' ? state.profileNames.me : it.payer === 'gf' ? state.profileNames.gf : '더치';
+    const badge = it.done
+      ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">확정</span>`
+      : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">예상</span>`;
+    return `
+      <div class="bg-cream/60 border border-borderwarm rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            ${badge}
+            <span class="text-xs sm:text-sm font-bold text-ink-900">${esc(it.name)}</span>
+            <span class="text-[10px] text-ink-400">${esc(it.date || '')} · ${esc(payerTxt)}</span>
+          </div>
+          <p class="text-[11px] text-ink-600">
+            구매 <strong>${fmtWon(it.price)}원</strong> · ${it.done ? `실제 <strong>${it.usedMeals}끼</strong>` : `예상 <strong>${it.estMeals}끼</strong> (소진 ${it.usedMeals || 0}끼)`}
+            → <span class="font-bold ${it.done ? 'text-sage-700' : 'text-amber-700'}">${it.done ? '확정' : '예상'} 1끼 ${fmtWon(unit)}원</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <div class="inline-flex items-center bg-white border border-borderwarm rounded-xl overflow-hidden">
+            <button type="button" data-action="ing-dec" data-id="${esc(it.id)}" class="px-2 py-1 text-xs font-bold text-ink-600 hover:bg-sand">-</button>
+            <span class="px-2 text-[11px] font-semibold text-ink-900">${it.usedMeals || 0}끼</span>
+            <button type="button" data-action="ing-inc" data-id="${esc(it.id)}" class="px-2 py-1 text-xs font-bold text-ink-600 hover:bg-sand">+</button>
+          </div>
+          <button type="button" data-action="ing-toggle-done" data-id="${esc(it.id)}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${it.done ? 'bg-sand text-ink-600 hover:bg-borderwarm' : 'bg-sage-500 text-white hover:bg-sage-600'}">
+            ${it.done ? '확정 취소' : '전부 먹음'}
+          </button>
+          <button type="button" data-action="ing-del" data-id="${esc(it.id)}" class="p-1.5 rounded-xl text-ink-400 hover:text-coral-600 hover:bg-coral-50 transition" title="삭제">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function collectMonthlyStats() {
+  const months = {};
+  const ensure = (ym) => {
+    if (!months[ym]) months[ym] = { ym, confirmed: 0, estimated: 0, mealCount: 0, ingDone: [] };
+    return months[ym];
+  };
+  // 기본 시작월 포함
+  ensure((state.startDate || '2026-12-28').slice(0, 7));
+
+  // 직접 입력한 끼니 식비 (해당 날짜의 나/여친 중 1명 이상 완료 체크 시 확정, 미체크 시 예상)
+  for (let d = 1; d <= 30; d++) {
+    const iso = getDayISOStr(d);
+    const ym = iso.slice(0, 7);
+    SLOTS.forEach(s => {
+      const c = getMealCost(d, s.key);
+      const amt = Number(c.amount) || 0;
+      if (amt > 0) {
+        const m = ensure(ym);
+        const isConfirmed = getMealLog(d, 'me', s.key).done || getMealLog(d, 'gf', s.key).done;
+        if (isConfirmed) m.confirmed += amt;
+        else m.estimated += amt;
+        m.mealCount += 1;
+      }
+    });
+  }
+
+  // 식재료 구매·소진 장부
+  (state.ingredients || []).forEach(it => {
+    const ym = (it.date || state.startDate || '2026-12-28').slice(0, 7);
+    const p = Math.max(0, Number(it.price) || 0);
+    const m = ensure(ym);
+    if (it.done) {
+      const used = Math.max(1, Number(it.usedMeals) || Number(it.estMeals) || 1);
+      m.confirmed += p;
+      m.mealCount += used;
+      m.ingDone.push({ name: it.name, unit: Math.round(p / used), used, price: p });
+    } else {
+      m.estimated += p;
+      m.mealCount += Math.max(1, Number(it.estMeals) || 1);
+    }
+  });
+
+  return Object.values(months).sort((a, b) => a.ym.localeCompare(b.ym));
+}
+
+function renderMonthlyHistory() {
+  const rows = collectMonthlyStats();
+  const sel = document.getElementById('historyMonthSelect');
+  if (!sel) return;
+  const curVal = historyMonthFilter;
+  sel.innerHTML = `<option value="all">전체 월</option>` + rows.map(r => `<option value="${r.ym}">${r.ym}</option>`).join('');
+  sel.value = rows.some(r => r.ym === curVal) ? curVal : 'all';
+  historyMonthFilter = sel.value;
+
+  const hCtx = document.getElementById('monthlyHistoryChart');
+  if (hCtx) {
+    if (monthlyHistoryChartInstance) monthlyHistoryChartInstance.destroy();
+    monthlyHistoryChartInstance = new Chart(hCtx, {
+      type: 'bar',
+      data: {
+        labels: rows.map(r => r.ym),
+        datasets: [
+          { label: '확정금액(원)', data: rows.map(r => r.confirmed), backgroundColor: '#5F8068', borderRadius: 6, maxBarThickness: 32 },
+          { label: '예상금액(원)', data: rows.map(r => r.estimated), backgroundColor: '#E8B86D', borderRadius: 6, maxBarThickness: 32 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 }, color: '#646D66' } },
+          y: { stacked: true, beginAtZero: true, grid: { color: '#EEE9DF' }, ticks: { font: { size: 10 }, color: '#959D96' } }
+        }
+      }
+    });
+  }
+
+  const shown = historyMonthFilter === 'all' ? [...rows].reverse() : rows.filter(r => r.ym === historyMonthFilter);
+  const cardsEl = document.getElementById('monthlyHistoryCards');
+  if (!cardsEl) return;
+  cardsEl.innerHTML = shown.map(r => {
+    const total = r.confirmed + r.estimated;
+    const perMeal = r.mealCount > 0 ? Math.round(total / r.mealCount) : 0;
+    const doneChips = r.ingDone.length
+      ? r.ingDone.map(i => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 font-medium">${esc(i.name)} · 1끼 ${fmtWon(i.unit)}원 (${i.used}끼)</span>`).join('')
+      : `<span class="text-[10px] text-ink-400">전부 먹음 확정된 식재료가 아직 없어요.</span>`;
+    return `
+      <div class="bg-cream/60 border border-borderwarm rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-ink-900">${r.ym}</span>
+          <span class="text-xs font-bold text-ink-900">합계 ${fmtWon(total)}원</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="bg-white rounded-xl p-2 border border-borderwarm/70">
+            <p class="text-ink-400 text-[10px]">확정 / 예상</p>
+            <p class="font-bold text-sage-700">${fmtWon(r.confirmed)} / <span class="text-amber-700">${fmtWon(r.estimated)}</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-2 border border-borderwarm/70">
+            <p class="text-ink-400 text-[10px]">1인 평균 / 1끼 평균</p>
+            <p class="font-bold text-ink-900">${fmtWon(total/2)} / ${fmtWon(perMeal)}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1 pt-0.5">${doneChips}</div>
+      </div>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 식재료 장부 폼 제출
+  const form = document.getElementById('ingLedgerForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('ingName').value.trim();
+      const price = Math.max(0, Number(document.getElementById('ingPrice').value) || 0);
+      const estMeals = Math.max(1, Number(document.getElementById('ingEstMeals').value) || 1);
+      const date = document.getElementById('ingDate').value || getDayISOStr(state.activeDay);
+      const payer = document.getElementById('ingPayer').value || 'split';
+      if (!name) return;
+      state.ingredients = state.ingredients || [];
+      state.ingredients.unshift({
+        id: `ing-${Date.now()}-${Math.random().toString(36).slice(2,5)}`,
+        name, price, payer, date, estMeals, usedMeals: 0, done: false
+      });
+      saveState();
+      document.getElementById('ingName').value = '';
+      document.getElementById('ingPrice').value = '';
+      renderStats();
+      showToast(`"${name}" 구매 내역이 장부에 등록됐어요!`);
+    });
+  }
+
+  document.querySelectorAll('.ing-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ingFilter = btn.dataset.ingfilter;
+      renderIngredientLedger();
+    });
+  });
+
+  const histSel = document.getElementById('historyMonthSelect');
+  if (histSel) {
+    histSel.addEventListener('change', (e) => {
+      historyMonthFilter = e.target.value;
+      renderMonthlyHistory();
+    });
+  }
+
+  document.body.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-action]');
+    if (!act) return;
+    const action = act.dataset.action;
+    if (action === 'ing-inc' || action === 'ing-dec') {
+      const it = (state.ingredients || []).find(x => x.id === act.dataset.id);
+      if (!it) return;
+      it.usedMeals = Math.max(0, (Number(it.usedMeals) || 0) + (action === 'ing-inc' ? 1 : -1));
+      saveState(); renderStats();
+    } else if (action === 'ing-toggle-done') {
+      const it = (state.ingredients || []).find(x => x.id === act.dataset.id);
+      if (!it) return;
+      it.done = !it.done;
+      if (it.done && !(Number(it.usedMeals) > 0)) {
+        it.usedMeals = Math.max(1, Number(it.estMeals) || 1);
+      }
+      saveState(); renderStats();
+      showToast(it.done ? `"${it.name}" 확정 1끼 단가가 계산됐어요!` : `"${it.name}" 예상 중으로 되돌렸어요.`);
+    } else if (action === 'ing-del') {
+      state.ingredients = (state.ingredients || []).filter(x => x.id !== act.dataset.id);
+      saveState(); renderStats();
+      showToast('장부 항목을 삭제했어요.');
+    } else if (action === 'quick-add-ing') {
+      state.activeTab = 'stats';
+      saveState(true);
+      renderAll();
+      setTimeout(() => {
+        const nameInp = document.getElementById('ingName');
+        if (nameInp) {
+          nameInp.value = act.dataset.name;
+          nameInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.getElementById('ingPrice')?.focus();
+        }
+      }, 100);
+    }
   });
 });
 
