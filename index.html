@@ -65,9 +65,26 @@
   <style>
     html, body {
       background-color: #FAF8F4;
+      background-image:
+        radial-gradient(at 8% 0%, rgba(227, 236, 229, 0.55) 0px, transparent 48%),
+        radial-gradient(at 92% 4%, rgba(252, 243, 240, 0.65) 0px, transparent 45%);
+      background-attachment: fixed;
       color: #272C28;
       font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .meal-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .meal-card:hover {
+      box-shadow: 0 10px 28px rgba(43, 48, 44, 0.07);
+    }
+    .score-ring-progress {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .safe-bottom {
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -98,9 +115,9 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-ink-900 truncate">AHEI 30일</h1>
-            <button id="syncBadgeBtn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-borderwarm text-[10px] font-medium text-ink-600 hover:bg-sand transition shrink-0" title="동기화 상태">
+            <button id="syncBadgeBtn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 border border-borderwarm/90 text-[10px] font-semibold text-ink-600 hover:bg-sand transition shrink-0 shadow-[0_1px_4px_rgba(43,48,44,0.04)]" title="동기화 및 종단간 암호화 상태">
               <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-ink-400"></span>
-              <span id="syncText" class="hidden xs:inline sm:inline">로컬 저장 중</span>
+              <span id="syncText" class="truncate max-w-[120px] sm:max-w-none">로컬 저장 중</span>
             </button>
           </div>
         </div>
@@ -140,6 +157,14 @@
     </div>
   </div>
 
+  <!-- E2EE 복호화 실패 안내 배너 -->
+  <div id="e2eeErrorBanner" class="hidden max-w-5xl mx-auto px-4 pt-3 w-full">
+    <div class="bg-coral-50 border border-coral-200 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-coral-700">
+      <span>🔒 복호화 키가 일치하지 않아요. 최신 초대 링크(<code>#room=...&amp;key=...</code>)로 다시 연결해 주세요.</span>
+      <button type="button" id="btnDismissE2eeErr" class="px-2.5 py-1 rounded-lg bg-white border border-coral-200 text-[11px] font-semibold shrink-0">닫기</button>
+    </div>
+  </div>
+
   <!-- 메인 컨테이너 -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-24 md:pb-12">
 
@@ -163,26 +188,46 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-5 sm:gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-borderwarm">
-          <div>
-            <p class="text-[11px] text-ink-400">오늘 점수</p>
-            <p class="text-xl font-bold text-sage-700 leading-tight"><span id="todayScoreVal">0</span><span class="text-xs font-normal text-ink-400">/100</span></p>
+        <div class="flex items-center gap-3.5 sm:gap-5 pt-3 sm:pt-0 border-t sm:border-t-0 border-borderwarm flex-wrap sm:flex-nowrap">
+          <!-- 원형 SVG AHEI 점수 링 -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="relative w-12 h-12">
+              <svg viewBox="0 0 48 48" class="w-12 h-12 -rotate-90">
+                <circle cx="24" cy="24" r="19" fill="none" stroke="#ECE7DF" stroke-width="4.5"/>
+                <circle id="todayScoreRing" cx="24" cy="24" r="19" fill="none" stroke="#5F8068" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38" class="score-ring-progress"/>
+              </svg>
+              <span id="todayScoreVal" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-sage-700">0</span>
+            </div>
+            <div>
+              <p class="text-[10px] text-ink-400">오늘 AHEI</p>
+              <span id="todayStreakPill" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-coral-700 bg-coral-50 px-1.5 py-0.5 rounded-full mt-0.5">🔥 0일</span>
+            </div>
           </div>
-          <div class="w-px h-8 bg-borderwarm"></div>
-          <div>
-            <p class="text-[11px] text-ink-400">오늘 식비</p>
-            <p class="text-xl font-bold text-ink-900 leading-tight"><span id="todayCostVal">0</span><span class="text-xs font-normal text-ink-400">원</span></p>
+          <div class="w-px h-8 bg-borderwarm hidden sm:block"></div>
+          <div class="shrink-0">
+            <p class="text-[10px] text-ink-400">오늘 식비</p>
+            <p class="text-base sm:text-lg font-bold text-ink-900 leading-tight"><span id="todayCostVal">0</span><span class="text-[11px] font-normal text-ink-400">원</span></p>
           </div>
-          <div class="ml-auto sm:ml-2 flex items-center gap-1.5 shrink-0">
-            <label class="px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="오늘 사진 기록 추가">
+          <div class="ml-auto flex items-center gap-1.5 shrink-0">
+            <label class="px-2.5 sm:px-3 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer" title="오늘 사진 기록 추가">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">사진 기록</span>
               <input id="todayPhotoInput" type="file" accept="image/*" multiple class="hidden" />
             </label>
-            <button id="btnQuickKakao" class="px-3 py-2 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>카톡 요약
+            <button id="btnQuickKakao" class="px-2.5 sm:px-3 py-2 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-xs font-semibold flex items-center gap-1.5 transition shrink-0">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>요약</span>
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- 현재 주차 식단 모드 & AHEI 균형 요약 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2 text-[11px] flex-wrap">
+          <span id="todayModeBadge" class="px-2.5 py-1 rounded-full bg-white border border-borderwarm font-semibold text-ink-900">1주차 · 다양함</span>
+          <span id="todayBalanceBadge" class="px-2.5 py-1 rounded-full bg-sage-50 border border-sage-200/70 font-semibold text-sage-700">균형 96점</span>
+          <span id="todayIngCountBadge" class="px-2.5 py-1 rounded-full bg-sand font-medium text-ink-600">이번 주 재료 0가지</span>
+        </div>
+        <button type="button" id="btnTodaySwitchMode" class="text-[11px] font-semibold text-sage-600 hover:underline">모드 변경 →</button>
       </div>
 
       <!-- 오늘의 4끼 카드 (SVG 일러스트 + 체크 + 비용 입력) -->
@@ -234,6 +279,24 @@
             <button data-filter="오메가3" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">오메가3</button>
             <button data-filter="콩·두부" class="filter-chip px-2.5 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap transition">콩·두부</button>
           </div>
+        </div>
+
+        <!-- 주차별 3단계 식단 모드 혼합 선택 -->
+        <div class="bg-cream/80 border border-borderwarm rounded-2xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold text-ink-900">주차별 식단 모드</span>
+              <span id="plannerBalancePill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-50 text-sage-700">AHEI 균형 96점</span>
+              <span id="plannerIngPill" class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white border border-borderwarm text-ink-600">선택 주 재료 0가지</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] text-ink-400 mr-0.5">전체:</span>
+              <button type="button" data-action="set-all-modes" data-mode="simple" class="px-2 py-0.5 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[10px] font-semibold text-ink-600">간소화</button>
+              <button type="button" data-action="set-all-modes" data-mode="moderate" class="px-2 py-0.5 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[10px] font-semibold text-ink-600">적당함</button>
+              <button type="button" data-action="set-all-modes" data-mode="diverse" class="px-2 py-0.5 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[10px] font-semibold text-ink-600">다양함</button>
+            </div>
+          </div>
+          <div id="plannerWeekModeMatrix" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
         </div>
 
         <div id="plannerWeekTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -402,8 +465,8 @@
         </div>
       </div>
 
-      <!-- 달성률 & 스트릭 요약 -->
-      <div class="grid grid-cols-3 gap-3">
+      <!-- 달성률 & 스트릭 & AHEI 균형 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft text-center">
           <p class="text-[11px] text-ink-400">연속 달성</p>
           <p class="text-xl font-bold text-coral-600 mt-0.5"><span id="statStreak">0</span><span class="text-xs font-normal text-ink-400">일</span></p>
@@ -415,6 +478,10 @@
         <div class="bg-white border border-borderwarm rounded-2xl p-4 shadow-soft text-center">
           <p class="text-[11px] text-ink-400">월간 달성률</p>
           <p class="text-xl font-bold text-ink-900 mt-0.5"><span id="statMonthRate">0</span><span class="text-xs font-normal text-ink-400">%</span></p>
+        </div>
+        <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 shadow-soft text-center">
+          <p class="text-[11px] text-sage-700 font-medium">AHEI 식단 균형</p>
+          <p class="text-xl font-bold text-sage-700 mt-0.5"><span id="statBalanceScore">96</span><span class="text-xs font-normal text-sage-600">점</span></p>
         </div>
       </div>
 
@@ -487,6 +554,28 @@
         <div id="ingLedgerList" class="space-y-2"></div>
       </div>
 
+      <!-- 커플 정산 자동 계산기 (반반 기준) -->
+      <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-ink-900">커플 정산 자동 계산기</h3>
+            <p class="text-[11px] text-ink-400 mt-0.5">선택한 월의 직접 입력 식비 + 식재료 장부 기준 50:50 정산</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="settleMonthSelect" class="px-2.5 py-1 rounded-xl bg-cream border border-borderwarm text-xs font-semibold"></select>
+            <button type="button" id="btnCopySettlement" class="px-3 py-1.5 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-xs font-semibold transition whitespace-nowrap">카톡 정산 복사</button>
+          </div>
+        </div>
+        <div id="settlementSummaryBox" class="bg-gradient-to-r from-sage-50 to-coral-50 border border-borderwarm rounded-2xl p-4 text-center space-y-1">
+          <p id="settlementHeadline" class="text-sm sm:text-base font-bold text-ink-900">이미 딱 반반이에요! ✨</p>
+          <p id="settlementSub" class="text-[11px] text-ink-600">나 0원 · 여친 0원 · 더치 0원</p>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <input id="settleMemoInput" type="text" placeholder="정산 메모 (예: 12월 말 토스 송금 완료)" class="flex-1 px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
+          <button type="button" id="btnToggleSettleDone" class="px-4 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-sage-500 text-white">정산 완료 체크</button>
+        </div>
+      </div>
+
       <!-- 과거 월별 식비 히스토리 -->
       <div class="bg-white border border-borderwarm rounded-3xl p-4 sm:p-5 shadow-soft space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -512,6 +601,14 @@
             <button id="btnCopyGrocery" class="px-3 py-1.5 rounded-xl bg-sage-500 text-white text-xs font-semibold hover:bg-sage-600 transition">미구매 복사</button>
             <button id="btnClearGroceryWeek" class="px-2.5 py-1.5 rounded-xl bg-sand text-ink-600 text-xs font-medium">해제</button>
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-cream/80 border border-borderwarm rounded-2xl px-3 py-2">
+          <div class="flex items-center gap-2 text-[11px]">
+            <span class="font-bold text-ink-900" id="groceryModeTitle">1주차 모드</span>
+            <span id="groceryIngCountBadge" class="px-2 py-0.5 rounded-full bg-sage-50 text-sage-700 font-semibold">재료 0가지</span>
+          </div>
+          <div id="groceryModeChips" class="flex items-center gap-1"></div>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="groceryWeekTabs">
@@ -542,12 +639,21 @@
       </div>
 
       <div id="groceryCategoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+      <!-- 냉장고 보유 재고 (접이식) -->
+      <details id="pantryDetails" class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft">
+        <summary class="cursor-pointer flex items-center justify-between text-sm font-bold text-ink-900 list-none select-none">
+          <span class="flex items-center gap-2">🧊 집에 있는 재료 (보유 중) <span id="pantryCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sage-50 text-sage-700">0개</span></span>
+          <span class="text-[11px] font-normal text-ink-400">장보기 목록에서 자동 제외됨</span>
+        </summary>
+        <div id="pantryList" class="mt-3 pt-3 border-t border-borderwarm flex flex-wrap gap-1.5"></div>
+      </details>
     </section>
 
   </main>
 
   <!-- 모바일 하단 5탭 바 -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-borderwarm px-1 py-1.5 grid grid-cols-5">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/88 backdrop-blur-lg border-t border-borderwarm/90 px-1.5 pt-1.5 safe-bottom grid grid-cols-5 shadow-[0_-4px_20px_rgba(43,48,44,0.05)]">
     <button data-tab="today" class="mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold transition">
       <i data-lucide="home" class="w-5 h-5"></i><span>오늘</span>
     </button>
@@ -573,6 +679,14 @@
         <button data-close="modalMealEdit" class="p-1 rounded-lg hover:bg-sand text-ink-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-5 overflow-y-auto space-y-3.5">
+        <div class="flex items-center justify-between gap-2 bg-cream/80 rounded-2xl p-2">
+          <span class="text-[11px] font-semibold text-ink-600 pl-1">이 끼니만 모드 대안:</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-action="modal-swap-mode" data-mode="simple" class="px-2.5 py-1 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[11px] font-semibold text-ink-900">간소화</button>
+            <button type="button" data-action="modal-swap-mode" data-mode="moderate" class="px-2.5 py-1 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[11px] font-semibold text-ink-900">적당함</button>
+            <button type="button" data-action="modal-swap-mode" data-mode="diverse" class="px-2.5 py-1 rounded-lg bg-white border border-borderwarm hover:bg-sage-50 text-[11px] font-semibold text-ink-900">다양함</button>
+          </div>
+        </div>
         <input id="editMealName" type="text" placeholder="메뉴 이름" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-sm focus:outline-none" />
         <input id="editMealDesc" type="text" placeholder="구성·설명" class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-xs focus:outline-none" />
         <div class="grid grid-cols-2 gap-2">
@@ -658,10 +772,33 @@
               <button id="btnGenFbRoom" type="button" class="px-2.5 py-2 rounded-xl bg-sand hover:bg-borderwarm text-ink-900 text-[11px] font-semibold shrink-0 transition">난수 생성</button>
             </div>
             <input id="fbToken" type="password" placeholder="선택: auth 토큰" class="w-full px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnModalNewE2eeRoom" type="button" class="py-1.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-[11px] font-semibold">새 E2EE 룸 생성</button>
+              <button id="btnModalCopyInvite" type="button" class="py-1.5 rounded-xl bg-coral-50 hover:bg-coral-100 text-coral-700 text-[11px] font-semibold">초대 링크 복사</button>
+            </div>
+            <button id="btnModalCopyRules" type="button" class="w-full py-1.5 rounded-xl bg-white border border-borderwarm hover:bg-sand text-ink-600 text-[11px] font-semibold">Firebase 규칙 JSON 복사 (현재 룸 ID 반영)</button>
             <div class="flex gap-2">
               <button id="btnSaveCloudCfg" type="button" class="flex-1 py-2 rounded-xl bg-sage-500 text-white text-xs font-semibold">저장·자동 동기화 켜기</button>
               <button id="btnCloudPull" type="button" class="px-3 py-2 rounded-xl bg-white border border-borderwarm text-xs font-semibold">지금 받기</button>
             </div>
+
+            <!-- 선택형 보안 로그인 모드 (비밀번호는 저장하지 않고 세션 idToken만 사용) -->
+            <details class="bg-white border border-borderwarm rounded-xl p-2.5 mt-1">
+              <summary class="cursor-pointer text-[11px] font-bold text-ink-900 flex items-center justify-between list-none select-none">
+                <span>🔒 보안 로그인 모드 (선택 · Firebase Auth)</span>
+                <span id="fbAuthBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sand text-ink-600">기본 룸 모드</span>
+              </summary>
+              <div class="space-y-1.5 mt-2.5">
+                <input id="fbApiKey" type="text" placeholder="Firebase Web API Key" class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-borderwarm text-[11px]" />
+                <input id="fbAuthEmail" type="email" placeholder="이메일 (허용된 본인/상대 계정)" class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-borderwarm text-[11px]" />
+                <input id="fbAuthPass" type="password" placeholder="비밀번호 (브라우저에 저장 안 됨)" class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-borderwarm text-[11px]" />
+                <div class="flex gap-1.5">
+                  <button id="btnFbSignIn" type="button" class="flex-1 py-1.5 rounded-lg bg-ink-900 text-white text-[11px] font-semibold hover:bg-sage-700">로그인·토큰 연결</button>
+                  <button id="btnFbSignOut" type="button" class="hidden px-3 py-1.5 rounded-lg bg-coral-50 text-coral-700 text-[11px] font-semibold">로그아웃</button>
+                </div>
+                <p class="text-[10px] text-ink-400 leading-snug">※ 비밀번호는 절대 코드나 localStorage에 저장하지 않으며, 로그인 시 발급된 세션 idToken만 메모리에 유지해 요청에 첨부합니다.</p>
+              </div>
+            </details>
           </div>
 
           <!-- 방법 A-2: Supabase -->
@@ -855,6 +992,54 @@
     </div>
   </div>
 
+  <!-- ============== 모달: 첫 접속 커플 E2EE 룸 연결 ============== -->
+  <div id="modalOnboarding" class="fixed inset-0 z-50 hidden bg-ink-900/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl border border-borderwarm overflow-hidden">
+      <div class="px-6 pt-6 pb-4 bg-gradient-to-br from-sage-50 via-cream to-coral-50/70 border-b border-borderwarm/70">
+        <div class="w-11 h-11 rounded-2xl bg-sage-500 text-white flex items-center justify-center mb-3 shadow-soft">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-lg font-bold text-ink-900 tracking-tight">둘만의 E2EE 커플 룸 연결</h3>
+        <p class="text-xs text-ink-600 mt-1 leading-relaxed">모든 식단·식비·일정·사진은 브라우저에서 <strong>AES-256-GCM</strong>으로 암호화된 뒤 저장되며, 암호화 키는 서버로 절대 전송되지 않아요.</p>
+      </div>
+
+      <div class="p-6 space-y-3">
+        <!-- 생성 전 버튼 영역 -->
+        <div id="onboardInitActions" class="space-y-2.5">
+          <button type="button" id="btnCreateCoupleRoom" class="w-full py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold shadow-soft transition flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>새 커플 룸 만들기 (E2EE)
+          </button>
+          <button type="button" id="btnStartLocalOnly" class="w-full py-2.5 rounded-2xl bg-sand/80 hover:bg-borderwarm text-ink-600 text-xs font-semibold transition">
+            로컬로 먼저 쓰기 (나중에 연동 가능)
+          </button>
+        </div>
+
+        <!-- 생성 완료 후 초대 링크 & 규칙 복사 영역 -->
+        <div id="onboardCreatedPanel" class="hidden space-y-3">
+          <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5 text-xs text-sage-700 space-y-1">
+            <p class="font-bold">✨ 비밀 커플 룸이 생성됐어요!</p>
+            <p class="text-[11px] leading-relaxed">아래 <strong>초대 링크</strong>를 상대방에게 보내 한 번만 열면 자동 연결됩니다. 암호화 키는 링크의 <code>#</code> 뒤에만 포함되어 서버로 전송되지 않아요.</p>
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-[10px] font-semibold text-ink-400">생성된 비밀 룸 ID</label>
+            <input id="onboardRoomId" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-cream border border-borderwarm text-[11px] font-mono text-ink-900" />
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" id="btnCopyInviteLinkOnboard" class="w-full py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="link" class="w-3.5 h-3.5"></i>#해시 초대 링크 복사 (상대방에게 전송)
+            </button>
+            <button type="button" id="btnCopyRulesOnboard" class="w-full py-2.5 rounded-xl bg-white border border-borderwarm hover:bg-sand text-ink-900 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Firebase 보안 규칙 JSON 복사
+            </button>
+            <button type="button" id="btnFinishOnboarding" class="w-full py-2.5 rounded-xl bg-ink-900 hover:bg-sage-700 text-white text-xs font-semibold transition">
+              시작하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-ink-900 text-white text-xs font-medium shadow-xl whitespace-nowrap"></div>
 
@@ -863,7 +1048,8 @@
 const STORAGE_KEY = 'ahei_couple_v2';
 // Firebase Realtime Database (Spark 무료 플랜) 기본 연결 설정
 const DEFAULT_FIREBASE_URL = 'https://goodeatt-99d93-default-rtdb.asia-southeast1.firebasedatabase.app';
-const DEFAULT_ROOM_ID = 'ahei-qr6a9uin3k95tu7dz0qpc36wr0o5';
+const DEFAULT_ROOM_ID = '';
+const PUBLIC_APP_URL = 'https://rldjr8213-boop.github.io/goodeatt/';
 const SLOTS = [
   { key: 'breakfast', label: '아침', time: '07:30~09:00' },
   { key: 'lunch',     label: '점심', time: '12:00~13:30' },
@@ -1172,13 +1358,19 @@ function defaultState() {
     ],
     memories: [], // { id, date, dataUrl, caption, author, tag }
     ingredients: [], // { id, name, price, payer, date, estMeals, usedMeals, done }
+    weekModes: { 1: 'diverse', 2: 'diverse', 3: 'diverse', 4: 'diverse' }, // 'simple' | 'moderate' | 'diverse'
+    settlements: {}, // { "2026-12": { done: false, memo: '' } }
+    pantryStock: {}, // { "현미": true }
     syncConfig: {
-      mode: DEFAULT_FIREBASE_URL ? 'firebase' : 'local',
+      mode: 'local',
       syncPhotos: false,
+      e2eeKey: '',
       peerRoom: '', peerPass: '',
-      firebaseUrl: DEFAULT_FIREBASE_URL, firebaseRoom: DEFAULT_ROOM_ID, firebaseToken: '',
+      firebaseUrl: DEFAULT_FIREBASE_URL, firebaseRoom: '', firebaseToken: '',
+      fbApiKey: '', fbEmail: '',
       supabaseUrl: '', supabaseKey: '', supabaseRoom: '',
     },
+    dismissedOnboarding: false,
     updatedAt: 0,
   };
 }
@@ -1194,7 +1386,8 @@ function loadState() {
         const sc = Object.assign(defaultState().syncConfig, parsed.syncConfig || {});
         if (DEFAULT_FIREBASE_URL && !sc.firebaseUrl) {
           sc.firebaseUrl = DEFAULT_FIREBASE_URL;
-          sc.firebaseRoom = sc.firebaseRoom || DEFAULT_ROOM_ID;
+        }
+        if (sc.firebaseRoom && sc.e2eeKey && sc.mode === 'local') {
           sc.mode = 'firebase';
         }
         return sc;
@@ -1203,6 +1396,9 @@ function loadState() {
       events: Array.isArray(parsed.events) ? parsed.events : defaultState().events,
       memories: Array.isArray(parsed.memories) ? parsed.memories : [],
       ingredients: Array.isArray(parsed.ingredients) ? parsed.ingredients : [],
+      weekModes: Object.assign({ 1: 'diverse', 2: 'diverse', 3: 'diverse', 4: 'diverse' }, parsed.weekModes || {}),
+      settlements: parsed.settlements && typeof parsed.settlements === 'object' ? parsed.settlements : {},
+      pantryStock: parsed.pantryStock && typeof parsed.pantryStock === 'object' ? parsed.pantryStock : {},
     });
   } catch (e) {
     return defaultState();
@@ -1234,7 +1430,9 @@ function setSyncStatus(kind, label) {
   if (kind === 'connected') {
     dotCls += 'bg-emerald-500 animate-pulse';
     pillCls += 'bg-emerald-50 text-emerald-700';
+    if (state.syncConfig.e2eeKey && !label.includes('E2EE')) label = '🔒 E2EE · ' + label;
   } else if (kind === 'synced') {
+    if (state.syncConfig.e2eeKey && !label.includes('E2EE')) label = '🔒 ' + label;
     dotCls += 'bg-sage-500';
     pillCls += 'bg-sage-100 text-sage-700';
   } else if (kind === 'error') {
@@ -1252,14 +1450,19 @@ function setSyncStatus(kind, label) {
   }
 }
 
+function fmtClock() {
+  const n = new Date();
+  return `${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
+}
 function flashSynced() {
-  setSyncStatus('synced', '방금 동기화됨');
+  const hm = fmtClock();
+  setSyncStatus('synced', `${hm} 동기화`);
   clearTimeout(syncFlashTimer);
   syncFlashTimer = setTimeout(() => {
-    if (peerConn && peerConn.open) setSyncStatus('connected', '실시간 연결됨');
-    else if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') setSyncStatus('connected', '실시간 연결됨');
-    else setSyncStatus('local', '로컬 저장 중');
-  }, 2000);
+    if (peerConn && peerConn.open) setSyncStatus('connected', `실시간 · ${hm}`);
+    else if (state.syncConfig.mode === 'firebase' || state.syncConfig.mode === 'supabase') setSyncStatus('connected', `실시간 · ${hm}`);
+    else setSyncStatus('local', `${hm} 로컬 저장`);
+  }, 2400);
 }
 
 function saveState(skipPush) {
@@ -1305,7 +1508,24 @@ function getWeekDays(w) {
   if (w === 4) return [22,23,24,25,26,27,28,29,30];
   return Array.from({ length: 30 }, (_, i) => i + 1);
 }
-function getMeal(d, slot) { return state.customMeals[`${d}-${slot}`] || BASE_PLAN[d - 1][slot]; }
+function getModeMeal(d, slot, mode) {
+  const idx = (d - 1);
+  if (mode === 'simple') {
+    const arr = SIMPLE_POOL[slot];
+    return arr[idx % arr.length];
+  }
+  if (mode === 'moderate') {
+    const arr = MODERATE_POOL[slot];
+    return arr[idx % arr.length];
+  }
+  return BASE_PLAN[idx][slot];
+}
+function getMeal(d, slot) {
+  if (state.customMeals[`${d}-${slot}`]) return state.customMeals[`${d}-${slot}`];
+  const wk = getWeekOfDay(d);
+  const mode = (state.weekModes && state.weekModes[wk]) || 'diverse';
+  return getModeMeal(d, slot, mode);
+}
 function getMealLog(d, p, slot) { return state.logs?.[d]?.[p]?.[slot] || { done: false, memo: '', emoji: '' }; }
 function setMealLog(d, p, slot, patch) {
   if (!state.logs[d]) state.logs[d] = {};
@@ -1371,6 +1591,9 @@ function getCompactPayload(includePhotos) {
     customGroceries: state.customGroceries,
     events: state.events || [],
     ingredients: state.ingredients || [],
+    weekModes: state.weekModes || { 1: 'diverse', 2: 'diverse', 3: 'diverse', 4: 'diverse' },
+    settlements: state.settlements || {},
+    pantryStock: state.pantryStock || {},
     updatedAt: state.updatedAt || Date.now(),
   };
   if (withPhotos) {
@@ -1393,6 +1616,11 @@ function applyImportedPayload(data, fromRemote) {
   if (data.customGroceries) state.customGroceries = data.customGroceries;
   if (Array.isArray(data.events)) state.events = data.events;
   if (Array.isArray(data.ingredients)) state.ingredients = data.ingredients;
+  if (data.weekModes && typeof data.weekModes === 'object') {
+    state.weekModes = Object.assign({ 1: 'diverse', 2: 'diverse', 3: 'diverse', 4: 'diverse' }, data.weekModes);
+  }
+  if (data.settlements && typeof data.settlements === 'object') state.settlements = data.settlements;
+  if (data.pantryStock && typeof data.pantryStock === 'object') state.pantryStock = data.pantryStock;
   if (Array.isArray(data.memories)) state.memories = data.memories;
   if (data.updatedAt) state.updatedAt = data.updatedAt;
   saveState(true);
@@ -1581,11 +1809,14 @@ async function cloudPush() {
   const payload = getCompactPayload();
   if (sc.mode === 'firebase') {
     const base = (sc.firebaseUrl || '').replace(/\/+$/, '');
-    const room = (sc.firebaseRoom || 'couple-ahei').trim();
-    if (!base.startsWith('https://')) throw new Error('https://로 시작하는 Firebase URL을 입력하세요.');
-    const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${sc.firebaseToken ? `?auth=${encodeURIComponent(sc.firebaseToken)}` : ''}`;
-    const res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const room = (sc.firebaseRoom || '').trim();
+    if (!base.startsWith('https://') || !room) throw new Error('Firebase URL과 비밀 룸 ID가 필요합니다.');
+    const bodyObj = sc.e2eeKey ? await e2eeEncryptPayload(payload, sc.e2eeKey) : payload;
+    const authTok = getActiveFbAuthToken(sc);
+    const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${authTok ? `?auth=${encodeURIComponent(authTok)}` : ''}`;
+    const res = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    document.getElementById('e2eeErrorBanner')?.classList.add('hidden');
     flashSynced();
   } else if (sc.mode === 'supabase') {
     const base = (sc.supabaseUrl || '').replace(/\/+$/, '');
@@ -1613,15 +1844,38 @@ async function cloudPull(silent) {
   try {
     if (sc.mode === 'firebase') {
       const base = (sc.firebaseUrl || '').replace(/\/+$/, '');
-      const room = (sc.firebaseRoom || 'couple-ahei').trim();
-      if (!base.startsWith('https://')) return;
-      const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${sc.firebaseToken ? `?auth=${encodeURIComponent(sc.firebaseToken)}` : ''}`;
+      const room = (sc.firebaseRoom || '').trim();
+      if (!base.startsWith('https://') || !room) return;
+      const authTok = getActiveFbAuthToken(sc);
+      const url = `${base}/ahei_rooms/${encodeURIComponent(room)}.json${authTok ? `?auth=${encodeURIComponent(authTok)}` : ''}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+      const raw = await res.json();
+      if (!raw) {
+        if (!silent) showSyncFeedback('아직 저장된 데이터가 없어요. 첫 기록이 자동으로 올라갑니다.');
+        setSyncStatus('connected', sc.e2eeKey ? 'E2EE 보호 중' : '실시간 연결됨');
+        return;
+      }
+      let data = raw;
+      if (raw.e2ee) {
+        if (!sc.e2eeKey) {
+          document.getElementById('e2eeErrorBanner')?.classList.remove('hidden');
+          setSyncStatus('error', '키 필요');
+          return;
+        }
+        try {
+          data = await e2eeDecryptPayload(raw, sc.e2eeKey);
+          document.getElementById('e2eeErrorBanner')?.classList.add('hidden');
+        } catch (decErr) {
+          document.getElementById('e2eeErrorBanner')?.classList.remove('hidden');
+          setSyncStatus('error', '키 불일치');
+          if (!silent) showSyncFeedback('복호화 실패: 초대 링크의 키와 현재 키가 다릅니다.', true);
+          return;
+        }
+      }
       if (data && (data.updatedAt || 0) > (state.updatedAt || 0)) applyImportedPayload(data, true);
       else if (!silent) showSyncFeedback('이미 최신 상태입니다.');
-      setSyncStatus('connected', '실시간 연결됨');
+      setSyncStatus('connected', sc.e2eeKey ? 'E2EE 보호 중' : '실시간 연결됨');
     } else if (sc.mode === 'supabase') {
       const base = (sc.supabaseUrl || '').replace(/\/+$/, '');
       if (!base.startsWith('https://') || !sc.supabaseKey) return;
@@ -1639,8 +1893,8 @@ async function cloudPull(silent) {
       setSyncStatus('connected', '실시간 연결됨');
     }
   } catch (err) {
-    if (!silent) showSyncFeedback(`동기화 실패: ${err.message}`, true);
-    setSyncStatus('error', '동기화 오류');
+    if (!silent) showSyncFeedback(`연결을 확인해 주세요 (로컬에 안전 저장됨): ${err.message}`, true);
+    setSyncStatus('error', '오프라인 · 로컬 보관');
   }
 }
 
@@ -1673,7 +1927,7 @@ function renderNav() {
   });
   document.querySelectorAll('.mnav-btn').forEach(btn => {
     const active = btn.dataset.tab === state.activeTab;
-    btn.className = `mnav-btn flex flex-col items-center gap-0.5 py-1 rounded-xl text-[11px] font-semibold transition ${active ? 'text-sage-600' : 'text-ink-400'}`;
+    btn.className = `mnav-btn flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[10px] font-semibold transition ${active ? 'text-sage-700 bg-sage-50/90' : 'text-ink-400 hover:text-ink-600'}`;
   });
   document.querySelectorAll('.tab-view').forEach(sec => {
     sec.classList.toggle('hidden', sec.id !== `view-${state.activeTab}`);
@@ -1699,6 +1953,13 @@ function renderToday() {
   document.getElementById('todayDateLabel').textContent = getDayDateStr(d);
   const avgScore = Math.round((calcDayScore(d, 'me') + calcDayScore(d, 'gf')) / 2);
   document.getElementById('todayScoreVal').textContent = avgScore;
+  const ring = document.getElementById('todayScoreRing');
+  if (ring) {
+    const circ = 119.38;
+    ring.style.strokeDashoffset = String(circ * (1 - Math.min(100, Math.max(0, avgScore)) / 100));
+  }
+  const stPill = document.getElementById('todayStreakPill');
+  if (stPill) stPill.textContent = `🔥 ${calcStreak()}일`;
   document.getElementById('todayCostVal').textContent = fmtWon(calcDayCost(d));
 
   const profiles = state.activeProfile === 'both' ? ['me', 'gf'] : [state.activeProfile];
@@ -1742,7 +2003,7 @@ function renderToday() {
     };
 
     return `
-      <article class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft flex flex-col gap-3">
+      <article class="meal-card bg-white border border-borderwarm/90 rounded-3xl p-4 sm:p-5 shadow-soft flex flex-col gap-3.5">
         <!-- 상단: 음식 SVG 썸네일 + 메뉴 정보 -->
         <div class="flex items-center gap-3.5">
           <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 shadow-soft">${svg}</div>
@@ -1756,7 +2017,7 @@ function renderToday() {
             </div>
             <h3 class="text-sm sm:text-base font-bold text-ink-900 truncate mt-0.5">${esc(meal.name)}</h3>
             <p class="text-[11px] text-ink-600 line-clamp-2 mt-0.5 leading-snug">${esc(meal.desc)}</p>
-            <p class="text-[10px] font-medium text-sage-700 bg-sage-50/80 rounded-lg px-2 py-0.5 mt-1.5 inline-block max-w-full truncate">📏 ${state.activeProfile === 'both' ? '2인' : '1인'} 권장: ${esc(getPortionGuide(meal, state.activeProfile === 'both' ? 2 : 1))}</p>
+            <p class="text-[10px] font-medium text-sage-700 bg-sage-50/90 border border-sage-200/50 rounded-lg px-2 py-0.5 mt-1.5 inline-block max-w-full leading-snug">📏 ${state.activeProfile === 'both' ? '2인' : '1인'} 권장: ${esc(getPortionGuide(meal, state.activeProfile === 'both' ? 2 : 1))}</p>
           </div>
         </div>
 
@@ -1791,6 +2052,18 @@ function renderToday() {
       </div>`;
   }).join('');
 
+  // 현재 주차 모드 & AHEI 균형 & 재료 수 배지
+  const curWk = getWeekOfDay(d);
+  const curMode = (state.weekModes && state.weekModes[curWk]) || 'diverse';
+  const wkIngCnt = countWeekIngredients(curWk);
+  const balScore = calcPlanBalanceScore(getWeekDays(curWk));
+  const modeEl = document.getElementById('todayModeBadge');
+  if (modeEl) modeEl.textContent = `${curWk}주차 · ${MODE_LABELS[curMode]}`;
+  const balEl = document.getElementById('todayBalanceBadge');
+  if (balEl) balEl.textContent = `AHEI 균형 ${balScore}점`;
+  const ingEl = document.getElementById('todayIngCountBadge');
+  if (ingEl) ingEl.textContent = `이번 주 재료 ${wkIngCnt}가지`;
+
   // 오늘의 추억 사진 스트립
   const todayISO = getDayISOStr(d);
   const todayPhotos = (state.memories || []).filter(mem => mem.date === todayISO);
@@ -1822,6 +2095,14 @@ function renderPlanner() {
     btn.className = `pweek-btn px-3 py-1 rounded-xl text-[11px] font-semibold whitespace-nowrap transition ${a ? 'bg-ink-900 text-white' : 'bg-sand text-ink-600'}`;
   });
   document.getElementById('plannerWeekTabs').classList.toggle('hidden', state.plannerView === 'day');
+
+  renderWeekModeMatrix();
+  const focusWk = state.plannerView === 'day' ? getWeekOfDay(state.activeDay) : (state.plannerWeek || 1);
+  const pDaysForBal = state.plannerWeek === 0 ? Array.from({length:30},(_,i)=>i+1) : getWeekDays(focusWk);
+  const pBalEl = document.getElementById('plannerBalancePill');
+  if (pBalEl) pBalEl.textContent = `AHEI 균형 ${calcPlanBalanceScore(pDaysForBal)}점`;
+  const pIngEl = document.getElementById('plannerIngPill');
+  if (pIngEl) pIngEl.textContent = `${state.plannerWeek === 0 ? '월 전체' : focusWk + '주차'} 재료 ${state.plannerWeek === 0 ? countDaysIngredients(pDaysForBal) : countWeekIngredients(focusWk)}가지`;
 
   const days = state.plannerView === 'day' ? [state.activeDay] : getWeekDays(state.plannerWeek);
   const q = searchQuery.trim().toLowerCase();
@@ -1918,6 +2199,8 @@ function renderStats() {
   document.getElementById('statStreak').textContent = calcStreak();
   document.getElementById('statWeekRate').textContent = calcCompletionRate(weekDays);
   document.getElementById('statMonthRate').textContent = calcCompletionRate(allDays);
+  const sBalEl = document.getElementById('statBalanceScore');
+  if (sBalEl) sBalEl.textContent = calcPlanBalanceScore(allDays);
 
   // 차트 1: 이번 주 일별 식비
   const cCtx = document.getElementById('costChart');
@@ -2000,6 +2283,7 @@ function renderStats() {
   });
 
   renderIngredientLedger();
+  renderSettlement();
   renderMonthlyHistory();
   if (window.lucide) lucide.createIcons();
 }
@@ -2030,29 +2314,41 @@ function renderGrocery() {
     const a = Number(btn.dataset.gweek) === wk;
     btn.className = `gweek-btn px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${a ? 'bg-sage-500 text-white' : 'bg-sand text-ink-600'}`;
   });
+  const gMode = (state.weekModes && state.weekModes[wk]) || 'diverse';
+  const gmTitle = document.getElementById('groceryModeTitle');
+  if (gmTitle) gmTitle.textContent = `${wk}주차 식단 모드`;
+  const gmChips = document.getElementById('groceryModeChips');
+  if (gmChips) {
+    gmChips.innerHTML = ['simple','moderate','diverse'].map(md =>
+      `<button type="button" data-action="set-week-mode" data-week="${wk}" data-mode="${md}" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold transition ${gMode === md ? 'bg-sage-500 text-white' : 'bg-white border border-borderwarm text-ink-600 hover:bg-sand'}">${MODE_LABELS[md]}</button>`
+    ).join('');
+  }
   const grouped = buildGroceryData(wk);
   let total = 0, done = 0;
   const html = GROCERY_CATS.map(cat => {
     const items = grouped[cat] || [];
     if (!items.length) return '';
     const rows = items.map(it => {
+      if (state.pantryStock && state.pantryStock[it.name]) return '';
       const k = `${wk}-${it.name}`;
       const ck = !!state.groceryChecks[k];
       total++; if (ck) done++;
       return `
-        <div class="flex items-center justify-between py-1.5 px-2 rounded-xl hover:bg-cream">
+        <div class="flex items-center justify-between py-1.5 px-2 rounded-xl hover:bg-cream gap-1.5">
           <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
             <input type="checkbox" data-action="toggle-grocery" data-key="${esc(k)}" ${ck?'checked':''} class="ahei-check w-4 h-4 rounded shrink-0" />
             <span class="text-xs sm:text-sm truncate ${ck ? 'line-through text-ink-400' : 'text-ink-900'}">${esc(it.name)}</span>
           </label>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-action="quick-add-ing" data-name="${esc(it.name)}" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-sage-50 text-sage-700 hover:bg-sage-100 transition">장부</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-action="toggle-pantry" data-name="${esc(it.name)}" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-sand text-ink-600 hover:bg-sky-50 hover:text-sky-700 transition">보유</button>
+            <button type="button" data-action="quick-add-ing" data-name="${esc(it.name)}" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-sage-50 text-sage-700 hover:bg-sage-100 transition">장부</button>
             ${it.custom
               ? `<button type="button" data-action="del-custom-grocery" data-name="${esc(it.name)}" class="text-ink-400 hover:text-coral-600 p-0.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>`
-              : `<span class="text-[10px] text-ink-400">${it.count}회</span>`}
+              : `<span class="text-[10px] text-ink-400">${it.count}</span>`}
           </div>
         </div>`;
     }).join('');
+    if (!rows.trim()) return '';
     return `
       <div class="bg-white border border-borderwarm rounded-3xl p-4 shadow-soft">
         <h3 class="text-xs font-bold text-ink-900 mb-2 pb-1.5 border-b border-borderwarm">${cat}</h3>
@@ -2063,6 +2359,9 @@ function renderGrocery() {
   const pct = total ? Math.round((done / total) * 100) : 0;
   document.getElementById('groceryProgressBar').style.width = `${pct}%`;
   document.getElementById('groceryProgressText').textContent = `${done} / ${total}`;
+  const gCntEl = document.getElementById('groceryIngCountBadge');
+  if (gCntEl) gCntEl.textContent = `구매 필요 ${total}가지`;
+  renderPantrySection();
   if (window.lucide) lucide.createIcons();
 }
 
@@ -2129,6 +2428,9 @@ function openShareModal() {
   document.getElementById('fbUrl').value = sc.firebaseUrl || '';
   document.getElementById('fbRoom').value = sc.firebaseRoom || '';
   document.getElementById('fbToken').value = sc.firebaseToken || '';
+  document.getElementById('fbApiKey').value = sc.fbApiKey || '';
+  document.getElementById('fbAuthEmail').value = sc.fbEmail || '';
+  updateFbAuthUI();
   document.getElementById('sbUrl').value = sc.supabaseUrl || '';
   document.getElementById('sbKey').value = sc.supabaseKey || '';
   document.getElementById('sbRoom').value = sc.supabaseRoom || '';
@@ -2281,7 +2583,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const wk = state.groceryWeek, g = buildGroceryData(wk);
     const lines = [`🛒 [AHEI ${wk}주차 장보기]`];
     GROCERY_CATS.forEach(cat => {
-      const left = (g[cat]||[]).filter(i => !state.groceryChecks[`${wk}-${i.name}`]).map(i => i.name);
+      const left = (g[cat]||[]).filter(i => !state.groceryChecks[`${wk}-${i.name}`] && !(state.pantryStock && state.pantryStock[i.name])).map(i => i.name);
       if (left.length) lines.push(`• ${cat}: ${left.join(', ')}`);
     });
     copyText(lines.join('\n'), '미구매 목록이 복사됐어요!');
@@ -2646,7 +2948,7 @@ function renderCalendar() {
           </div>
           <i data-lucide="chevron-right" class="w-4 h-4 text-ink-400 shrink-0"></i>
         </button>`).join('')
-    : `<p class="text-xs text-ink-400 py-2 text-center">등록된 일정이 없어요.</p>`;
+    : `<div class="py-4 text-center space-y-1.5"><p class="text-xs text-ink-400">이 날 등록된 일정이 없어요.</p><button type="button" data-action="quick-new-event" class="text-[11px] font-semibold text-sage-600 hover:underline">+ 새 일정·기념일 추가하기</button></div>`;
 
   // 해당 날짜 사진
   const dayPhotos = (state.memories || []).filter(mem => mem.date === calSelectedDate);
@@ -2671,7 +2973,7 @@ function renderCalendar() {
   });
   document.getElementById('allMemoriesGrid').innerHTML = allMems.length
     ? allMems.map(renderMemoryCard).join('')
-    : `<div class="col-span-full py-8 text-center text-xs text-ink-400">아직 업로드된 추억 사진이 없어요. 오늘 탭이나 날짜 상세에서 사진을 올려보세요!</div>`;
+    : `<div class="col-span-full py-8 text-center space-y-2"><p class="text-2xl">📷</p><p class="text-xs text-ink-400">아직 기록된 추억 사진이 없어요.<br/>오늘 먹은 건강한 한 끼나 데이트 사진을 남겨보세요!</p></div>`;
 
   if (window.lucide) lucide.createIcons();
 }
@@ -2680,7 +2982,7 @@ function renderMemoryCard(mem) {
   const authorName = mem.author === 'gf' ? state.profileNames.gf : state.profileNames.me;
   const authorDot = mem.author === 'gf' ? 'bg-coral-500' : 'bg-sage-500';
   return `
-    <button type="button" data-action="open-memory" data-id="${esc(mem.id)}" class="text-left bg-white border border-borderwarm rounded-2xl p-2 pb-3 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition flex flex-col gap-2">
+    <button type="button" data-action="open-memory" data-id="${esc(mem.id)}" class="text-left bg-white border border-borderwarm/80 rounded-2xl p-2 pb-3.5 shadow-card hover:-translate-y-1 transition-all duration-200 flex flex-col gap-2">
       <div class="w-full aspect-square rounded-xl overflow-hidden bg-sand">
         <img src="${mem.dataUrl}" alt="${esc(mem.caption || '추억')}" class="w-full h-full object-cover" />
       </div>
@@ -2744,6 +3046,9 @@ async function handlePhotoUpload(files, targetDate) {
   let added = 0;
   for (const file of Array.from(files)) {
     try {
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('용량이 큰 사진은 자동으로 최적화해 저장 중이에요...');
+      }
       const dataUrl = await compressImageFile(file, 720, 0.65);
       state.memories = state.memories || [];
       state.memories.unshift({
@@ -3227,6 +3532,562 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }, 100);
     }
+  });
+});
+
+
+// ==================== 3단계 식단 모드 데이터 (간소화 ~12종 / 적당함 ~20~24종 / 다양함 풀 식단) ====================
+const MODE_LABELS = { simple: '간소화', moderate: '적당함', diverse: '다양함' };
+
+// 간소화: 핵심 ~12가지 재료 돌려먹기 (현미·잡곡, 오트밀, 달걀, 두부, 연어/고등어, 닭가슴살, 양배추/브로콜리, 방울토마토, 사과/블루베리, 올리브유/들기름, 견과류, 그릭요거트)
+const SIMPLE_POOL = {
+  breakfast: [
+    m('그릭요거트·블루베리·견과 볼', '무가당 그릭요거트 + 냉동 블루베리 + 무염 견과류', 300, ['채식','초간편','고단백'], '그릭요거트, 블루베리, 아몬드', ['유제품','과일','견과류']),
+    m('오트밀·사과·달걀 아침', '오트밀 + 사과 반 개 + 삶은 달걀 2개', 340, ['채식','초간편','고단백'], '오트밀, 사과, 달걀', ['통곡물','과일']),
+    m('그릭요거트·사과·오트 볼', '그릭요거트 + 오트밀 + 사과 + 무염 견과류', 320, ['채식','초간편'], '그릭요거트, 오트밀, 사과, 호두', ['유제품','통곡물','과일','견과류']),
+    m('달걀·브로콜리·방울토마토 접시', '스크램블 달걀 2개 + 데친 브로콜리 + 방울토마토 + 올리브유', 310, ['채식','초간편','고단백'], '달걀, 브로콜리, 방울토마토, 올리브유', ['채소','불포화지방']),
+  ],
+  lunch: [
+    m('연어구이 & 현미밥·브로콜리', '현미밥 + 냉동 연어구이 + 데친 브로콜리 + 올리브유', 540, ['고단백','오메가3','초간편'], '현미, 연어, 브로콜리, 올리브유', ['생선','통곡물','채소','불포화지방']),
+    m('닭가슴살·양배추 볶음밥', '현미밥 + 닭가슴살 + 양배추 + 방울토마토 + 올리브유', 510, ['고단백','초간편'], '현미, 닭가슴살, 양배추, 방울토마토, 올리브유', ['통곡물','채소','불포화지방']),
+    m('고등어구이 & 잡곡밥·양배추', '잡곡밥 + 냉동 고등어구이 + 양배추 + 들기름', 550, ['고단백','오메가3','초간편'], '잡곡, 고등어, 양배추, 들기름', ['생선','통곡물','채소','불포화지방']),
+    m('두부·브로콜리 현미 덮밥', '현미밥 + 구운 두부 + 브로콜리 + 들기름', 480, ['채식','콩·두부','초간편'], '현미, 두부, 브로콜리, 들기름', ['콩류','통곡물','채소','불포화지방']),
+  ],
+  dinner: [
+    m('두부·양배추 들기름 구이 & 현미밥', '현미밥 반 공기 + 두부부침 + 양배추구이 + 들기름', 460, ['채식','콩·두부','초간편'], '현미, 두부, 양배추, 들기름', ['콩류','채소','통곡물','불포화지방']),
+    m('고등어·브로콜리 구이 & 잡곡밥', '잡곡밥 + 고등어구이 + 브로콜리 + 방울토마토', 520, ['고단백','오메가3','초간편'], '잡곡, 고등어, 브로콜리, 방울토마토, 올리브유', ['생선','채소','통곡물','불포화지방']),
+    m('닭가슴살·양배추 샐러드 볼', '닭가슴살 + 양배추 + 방울토마토 + 올리브유 + 현미밥 반 공기', 450, ['고단백','초간편'], '닭가슴살, 양배추, 방울토마토, 올리브유, 현미', ['채소','불포화지방','통곡물']),
+    m('달걀·두부 브로콜리 볶음', '현미밥 반 공기 + 두부 + 달걀 + 브로콜리 + 들기름', 470, ['채식','콩·두부','고단백','초간편'], '현미, 두부, 달걀, 브로콜리, 들기름', ['콩류','채소','불포화지방','통곡물']),
+  ],
+  snack: [
+    m('사과 반 개 & 무염 견과류', '사과 반 개 + 아몬드/호두 15g', 165, ['채식','초간편'], '사과, 아몬드', ['과일','견과류']),
+    m('그릭요거트 & 블루베리', '무가당 그릭요거트 100g + 냉동 블루베리', 155, ['채식','초간편'], '그릭요거트, 블루베리', ['유제품','과일']),
+    m('방울토마토 & 호두', '방울토마토 10알 + 호두 4알', 150, ['채식','초간편'], '방울토마토, 호두', ['채소','견과류']),
+  ],
+};
+
+// 적당함: 핵심 + 계절/보조 식재료 (약 20~24가지)
+const MODERATE_POOL = {
+  breakfast: [
+    m('그릭요거트·블루베리·호두 볼', '그릭요거트 + 블루베리 + 호두 + 사과', 305, ['채식','초간편','고단백'], '그릭요거트, 블루베리, 호두, 사과', ['유제품','과일','견과류']),
+    m('오트밀·바나나·우유 죽', '귀리 오트밀 + 저지방 우유 + 바나나 + 아몬드', 330, ['채식','초간편'], '오트밀, 저지방 우유, 바나나, 아몬드', ['통곡물','유제품','과일','견과류']),
+    m('통밀빵·아보카도·달걀', '통밀빵 + 아보카도 + 반숙 달걀 + 방울토마토', 360, ['채식','초간편'], '통밀빵, 아보카도, 달걀, 방울토마토', ['통곡물','과일','불포화지방']),
+    m('시금치·버섯 달걀 오믈렛', '달걀 2개 + 시금치 + 표고버섯 + 올리브유', 320, ['채식','고단백','초간편'], '달걀, 시금치, 표고버섯, 올리브유', ['채소','불포화지방']),
+    m('그릭요거트·키위·아몬드 볼', '그릭요거트 + 키위 1개 + 아몬드', 290, ['채식','초간편'], '그릭요거트, 키위, 아몬드', ['유제품','과일','견과류']),
+  ],
+  lunch: [
+    m('고등어구이 & 시금치 현미정식', '현미밥 + 고등어구이 + 시금치나물(들기름)', 550, ['고단백','오메가3'], '현미, 고등어, 시금치, 들기름', ['생선','통곡물','채소','불포화지방']),
+    m('연어 아보카도 현미 포케', '현미밥 + 연어 + 아보카도 + 오이 + 들기름', 560, ['고단백','오메가3','초간편'], '현미, 연어, 아보카도, 오이, 들기름', ['생선','통곡물','채소','불포화지방']),
+    m('두부·병아리콩 비빔밥', '보리현미밥 + 구운 두부 + 병아리콩 + 콩나물 + 들기름', 510, ['채식','콩·두부'], '보리, 현미, 두부, 병아리콩, 콩나물, 들기름', ['콩류','통곡물','채소','불포화지방']),
+    m('닭가슴살·브로콜리 볶음밥', '잡곡밥 + 닭가슴살 + 브로콜리 + 표고버섯 + 올리브유', 520, ['고단백','초간편'], '잡곡, 닭가슴살, 브로콜리, 표고버섯, 올리브유', ['통곡물','채소','불포화지방']),
+    m('들기름 메밀국수 & 달걀', '메밀면 + 들기름 + 깻잎 + 삶은 달걀 2개', 480, ['채식','초간편','고단백'], '메밀면, 들기름, 깻잎, 달걀', ['통곡물','채소','불포화지방']),
+  ],
+  dinner: [
+    m('두부·버섯 맑은 된장국 & 보리밥', '보리밥 + 두부 + 표고버섯 + 애호박 + 저염 된장', 470, ['채식','콩·두부'], '보리, 두부, 표고버섯, 애호박, 된장', ['콩류','채소','통곡물']),
+    m('삼치/연어 구이 & 양배추 쌈', '현미밥 + 연어구이 + 데친 양배추 + 깻잎 + 들기름', 530, ['고단백','오메가3'], '현미, 연어, 양배추, 깻잎, 들기름', ['생선','채소','통곡물','불포화지방']),
+    m('닭가슴살·양배추 미역국 정식', '잡곡밥 + 닭가슴살 + 양배추 + 버섯미역국', 490, ['고단백'], '잡곡, 닭가슴살, 양배추, 미역, 표고버섯', ['채소','통곡물']),
+    m('두부·시금치·콩나물 비빔밥', '현미밥 + 구운 두부 + 시금치 + 콩나물 + 들기름', 480, ['채식','콩·두부'], '현미, 두부, 시금치, 콩나물, 들기름', ['콩류','채소','통곡물','불포화지방']),
+  ],
+  snack: [
+    m('감귤 2개 & 아몬드', '감귤 2개 + 무염 아몬드 15g', 170, ['채식','초간편'], '감귤, 아몬드', ['과일','견과류']),
+    m('키위 1개 & 저지방 우유', '키위 1개 + 저지방 우유 1컵', 165, ['채식','초간편'], '키위, 저지방 우유', ['과일','유제품']),
+    m('사과 반 개 & 호두', '사과 반 개 + 호두 4알', 165, ['채식','초간편'], '사과, 호두', ['과일','견과류']),
+    m('방울토마토 & 그릭요거트', '방울토마토 8알 + 그릭요거트 100g', 150, ['채식','초간편'], '방울토마토, 그릭요거트', ['채소','유제품']),
+  ],
+};
+
+function countDaysIngredients(days) {
+  const set = new Set();
+  days.forEach(d => SLOTS.forEach(s => {
+    (getMeal(d, s.key).ing || []).forEach(r => { if (r && r.trim()) set.add(r.trim()); });
+  }));
+  return set.size;
+}
+function countWeekIngredients(wk) {
+  return countDaysIngredients(getWeekDays(wk));
+}
+
+// AHEI 7대 권장군 충족률 기반 식단 균형 점수 (0~100)
+function calcPlanBalanceScore(days) {
+  const core = ['채소', '과일', '통곡물', '불포화지방', '견과류', '콩류', '생선'];
+  const counts = {};
+  core.forEach(k => counts[k] = 0);
+  days.forEach(d => SLOTS.forEach(s => {
+    (getMeal(d, s.key).good || []).forEach(g => {
+      if (counts[g] !== undefined) counts[g]++;
+    });
+  }));
+  const scale = days.length / 7;
+  let scoreSum = 0;
+  core.forEach(k => {
+    const target = (k === '채소' || k === '통곡물' || k === '불포화지방' || k === '과일') ? 6 * scale : 3 * scale;
+    scoreSum += Math.min(1, counts[k] / Math.max(1, target));
+  });
+  return Math.round((scoreSum / core.length) * 100);
+}
+
+function renderWeekModeMatrix() {
+  const el = document.getElementById('plannerWeekModeMatrix');
+  if (!el) return;
+  el.innerHTML = [1, 2, 3, 4].map(wk => {
+    const cur = (state.weekModes && state.weekModes[wk]) || 'diverse';
+    const rangeTxt = wk === 4 ? '22~30일' : `${(wk-1)*7+1}~${wk*7}일`;
+    const ingCnt = countWeekIngredients(wk);
+    const chips = ['simple', 'moderate', 'diverse'].map(md =>
+      `<button type="button" data-action="set-week-mode" data-week="${wk}" data-mode="${md}" class="flex-1 py-1 rounded-lg text-[10px] font-semibold transition ${cur === md ? 'bg-sage-500 text-white' : 'bg-cream text-ink-600 hover:bg-sand'}">${MODE_LABELS[md]}</button>`
+    ).join('');
+    return `
+      <div class="bg-white border border-borderwarm rounded-xl p-2 space-y-1.5">
+        <div class="flex items-center justify-between px-0.5">
+          <span class="text-[11px] font-bold text-ink-900">${wk}주차 <span class="text-[10px] font-normal text-ink-400">(${rangeTxt})</span></span>
+          <span class="text-[10px] font-medium text-sage-700">${ingCnt}종</span>
+        </div>
+        <div class="flex gap-1">${chips}</div>
+      </div>`;
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const switchBtn = document.getElementById('btnTodaySwitchMode');
+  if (switchBtn) {
+    switchBtn.addEventListener('click', () => {
+      state.activeTab = 'planner';
+      saveState(true);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  document.body.addEventListener('click', (e) => {
+    const act = e.target.closest('[data-action]');
+    if (!act) return;
+    const action = act.dataset.action;
+
+    if (action === 'set-week-mode') {
+      const wk = Number(act.dataset.week);
+      const md = act.dataset.mode;
+      state.weekModes = state.weekModes || { 1: 'diverse', 2: 'diverse', 3: 'diverse', 4: 'diverse' };
+      state.weekModes[wk] = md;
+      saveState();
+      renderAll();
+      showToast(`${wk}주차 식단을 '${MODE_LABELS[md]}' 모드로 변경했어요! (기존 체크·식비·사진 보존)`);
+    } else if (action === 'set-all-modes') {
+      const md = act.dataset.mode;
+      state.weekModes = { 1: md, 2: md, 3: md, 4: md };
+      saveState();
+      renderAll();
+      showToast(`전체 1~4주차를 '${MODE_LABELS[md]}' 모드로 적용했어요! (기존 기록 보존)`);
+    } else if (action === 'modal-swap-mode') {
+      if (!editingTarget) return;
+      const md = act.dataset.mode;
+      const mObj = getModeMeal(editingTarget.day, editingTarget.slot, md);
+      document.getElementById('editMealName').value = mObj.name;
+      document.getElementById('editMealDesc').value = mObj.desc;
+      document.getElementById('editMealKcal').value = mObj.kcal || 450;
+      document.getElementById('editMealTags').value = (mObj.tags || []).join(', ');
+      document.getElementById('editMealIng').value = (mObj.ing || []).join(', ');
+      showToast(`'${MODE_LABELS[md]}' 대안 메뉴를 불러왔어요. 저장을 눌러 적용하세요!`);
+    }
+  });
+});
+
+
+// ==================== UX 디테일: 모달 바깥 클릭 / ESC 닫기 & 빈 상태 바로가기 ====================
+document.addEventListener('DOMContentLoaded', () => {
+  const modalIds = ['modalMealEdit', 'modalShare', 'modalEvidence', 'modalConfirmReset', 'modalRecipe', 'modalEvent', 'modalMemory'];
+  modalIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', (e) => {
+      if (e.target === el) closeModal(id);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      modalIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) closeModal(id);
+      });
+    }
+  });
+
+  document.body.addEventListener('click', (e) => {
+    const qev = e.target.closest('[data-action="quick-new-event"]');
+    if (qev) openEventModal(null, calSelectedDate);
+  });
+});
+
+
+// ==================== 추가 기능: 커플 정산 자동 계산기 ====================
+let settleMonth = null;
+
+function collectPayerTotalsForMonth(ym) {
+  let mePaid = 0, gfPaid = 0, splitPaid = 0;
+  for (let d = 1; d <= 30; d++) {
+    if (getDayISOStr(d).slice(0, 7) !== ym) continue;
+    SLOTS.forEach(s => {
+      const c = getMealCost(d, s.key);
+      const amt = Math.max(0, Number(c.amount) || 0);
+      if (!amt) return;
+      if (c.payer === 'me') mePaid += amt;
+      else if (c.payer === 'gf') gfPaid += amt;
+      else splitPaid += amt;
+    });
+  }
+  (state.ingredients || []).forEach(it => {
+    if ((it.date || state.startDate || '2026-12-28').slice(0, 7) !== ym) return;
+    const amt = Math.max(0, Number(it.price) || 0);
+    if (!amt) return;
+    if (it.payer === 'me') mePaid += amt;
+    else if (it.payer === 'gf') gfPaid += amt;
+    else splitPaid += amt;
+  });
+  return { mePaid, gfPaid, splitPaid };
+}
+
+function buildSettlementText(ym) {
+  const { mePaid, gfPaid, splitPaid } = collectPayerTotalsForMonth(ym);
+  const meN = state.profileNames.me, gfN = state.profileNames.gf;
+  const diff = Math.round((mePaid - gfPaid) / 2);
+  let line = '이미 딱 반반이에요! ✨';
+  if (diff > 0) line = `${gfN} → ${meN} ${fmtWon(diff)}원 보내면 딱 반반!`;
+  else if (diff < 0) line = `${meN} → ${gfN} ${fmtWon(Math.abs(diff))}원 보내면 딱 반반!`;
+  const rec = (state.settlements && state.settlements[ym]) || {};
+  return [
+    `💸 [AHEI 커플 식비 정산 · ${ym}]`,
+    `• ${meN} 결제: ${fmtWon(mePaid)}원`,
+    `• ${gfN} 결제: ${fmtWon(gfPaid)}원`,
+    `• 더치(반반): ${fmtWon(splitPaid)}원`,
+    `👉 ${line}`,
+    rec.done ? `✅ 정산 완료${rec.memo ? ' (' + rec.memo + ')' : ''}` : `⬜ 정산 대기중${rec.memo ? ' (' + rec.memo + ')' : ''}`
+  ].join('\n');
+}
+
+function renderSettlement() {
+  const rows = collectMonthlyStats();
+  const sel = document.getElementById('settleMonthSelect');
+  if (!sel) return;
+  const defaultYm = (state.startDate || '2026-12-28').slice(0, 7);
+  if (!settleMonth || !rows.some(r => r.ym === settleMonth)) settleMonth = rows[rows.length - 1]?.ym || defaultYm;
+  sel.innerHTML = rows.map(r => `<option value="${r.ym}">${r.ym}</option>`).join('');
+  sel.value = settleMonth;
+
+  const { mePaid, gfPaid, splitPaid } = collectPayerTotalsForMonth(settleMonth);
+  const meN = state.profileNames.me, gfN = state.profileNames.gf;
+  const diff = Math.round((mePaid - gfPaid) / 2);
+
+  const head = document.getElementById('settlementHeadline');
+  if (diff > 0) head.textContent = `${gfN} → ${meN} ${fmtWon(diff)}원 보내면 딱 반반!`;
+  else if (diff < 0) head.textContent = `${meN} → ${gfN} ${fmtWon(Math.abs(diff))}원 보내면 딱 반반!`;
+  else head.textContent = '이미 딱 반반이에요! ✨';
+
+  document.getElementById('settlementSub').textContent = `${meN} ${fmtWon(mePaid)}원 · ${gfN} ${fmtWon(gfPaid)}원 · 더치 ${fmtWon(splitPaid)}원`;
+
+  const rec = (state.settlements && state.settlements[settleMonth]) || { done: false, memo: '' };
+  const memoInp = document.getElementById('settleMemoInput');
+  if (memoInp && document.activeElement !== memoInp) memoInp.value = rec.memo || '';
+  const btnDone = document.getElementById('btnToggleSettleDone');
+  if (btnDone) {
+    btnDone.textContent = rec.done ? '✓ 정산 완료됨' : '정산 완료 체크';
+    btnDone.className = `px-4 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap ${rec.done ? 'bg-sand text-ink-600' : 'bg-sage-500 text-white hover:bg-sage-600'}`;
+  }
+}
+
+// ==================== 추가 기능: 냉장고 보유 재고 ====================
+function renderPantrySection() {
+  const pantry = Object.keys(state.pantryStock || {}).filter(k => state.pantryStock[k]).sort((a, b) => a.localeCompare(b, 'ko'));
+  const badge = document.getElementById('pantryCountBadge');
+  if (badge) badge.textContent = `${pantry.length}개`;
+  const listEl = document.getElementById('pantryList');
+  if (!listEl) return;
+  listEl.innerHTML = pantry.length
+    ? pantry.map(name => `
+        <button type="button" data-action="toggle-pantry" data-name="${esc(name)}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-borderwarm hover:bg-coral-50 hover:border-coral-200 text-xs text-ink-900 transition">
+          <span>${esc(name)}</span>
+          <span class="text-[10px] font-semibold text-coral-600">소진됨</span>
+        </button>`).join('')
+    : `<p class="text-xs text-ink-400">장보기 항목의 <strong>보유</strong> 버튼을 누르면 이곳으로 옮겨져 중복 구매를 막아줍니다.</p>`;
+}
+
+// ==================== 추가 기능: Firebase Authentication 선택형 세션 토큰 ====================
+window.__fbAuth = { idToken: '', refreshToken: '', email: '' };
+
+function getActiveFbAuthToken(sc) {
+  if (window.__fbAuth && window.__fbAuth.idToken) return window.__fbAuth.idToken;
+  return sc.firebaseToken || '';
+}
+
+function updateFbAuthUI() {
+  const badge = document.getElementById('fbAuthBadge');
+  const outBtn = document.getElementById('btnFbSignOut');
+  if (!badge) return;
+  if (window.__fbAuth && window.__fbAuth.idToken) {
+    badge.textContent = `인증됨 (${window.__fbAuth.email || '세션'})`;
+    badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700';
+    outBtn?.classList.remove('hidden');
+  } else {
+    badge.textContent = '기본 룸 모드';
+    badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sand text-ink-600';
+    outBtn?.classList.add('hidden');
+  }
+}
+
+async function signInFirebaseEmail() {
+  const apiKey = document.getElementById('fbApiKey').value.trim();
+  const email = document.getElementById('fbAuthEmail').value.trim();
+  const passInp = document.getElementById('fbAuthPass');
+  const password = passInp.value;
+  if (!apiKey || !email || !password) {
+    showSyncFeedback('Web API Key, 이메일, 비밀번호를 모두 입력해 주세요.', true);
+    return;
+  }
+  try {
+    const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, returnSecureToken: true }),
+    });
+    const data = await res.json();
+    passInp.value = ''; // 비밀번호 즉시 메모리/입력창에서 제거
+    if (!res.ok || !data.idToken) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+    window.__fbAuth = { idToken: data.idToken, refreshToken: data.refreshToken || '', email: data.email || email };
+    state.syncConfig.fbApiKey = apiKey;
+    state.syncConfig.fbEmail = email;
+    saveState(true);
+    updateFbAuthUI();
+    showSyncFeedback('Firebase Auth 로그인 성공! 이제 세션 idToken으로 안전하게 동기화됩니다.');
+    cloudPull(false);
+  } catch (err) {
+    passInp.value = '';
+    showSyncFeedback(`로그인 실패: ${err.message}`, true);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 정산 컨트롤
+  const sSel = document.getElementById('settleMonthSelect');
+  if (sSel) sSel.addEventListener('change', (e) => { settleMonth = e.target.value; renderSettlement(); });
+
+  const sMemo = document.getElementById('settleMemoInput');
+  if (sMemo) sMemo.addEventListener('input', (e) => {
+    if (!settleMonth) return;
+    state.settlements = state.settlements || {};
+    state.settlements[settleMonth] = Object.assign({ done: false, memo: '' }, state.settlements[settleMonth], { memo: e.target.value });
+    saveState();
+  });
+
+  const sBtn = document.getElementById('btnToggleSettleDone');
+  if (sBtn) sBtn.addEventListener('click', () => {
+    if (!settleMonth) return;
+    state.settlements = state.settlements || {};
+    const cur = state.settlements[settleMonth] || { done: false, memo: '' };
+    state.settlements[settleMonth] = Object.assign({}, cur, { done: !cur.done });
+    saveState();
+    renderSettlement();
+    showToast(state.settlements[settleMonth].done ? `${settleMonth} 정산 완료로 표시했어요!` : `${settleMonth} 정산 대기로 되돌렸어요.`);
+  });
+
+  const sCopy = document.getElementById('btnCopySettlement');
+  if (sCopy) sCopy.addEventListener('click', () => {
+    if (!settleMonth) return;
+    copyText(buildSettlementText(settleMonth), '카톡 정산 요약이 복사됐어요!');
+  });
+
+  // 냉장고 보유 재고 토글
+  document.body.addEventListener('click', (e) => {
+    const pBtn = e.target.closest('[data-action="toggle-pantry"]');
+    if (!pBtn) return;
+    const name = pBtn.dataset.name;
+    state.pantryStock = state.pantryStock || {};
+    if (state.pantryStock[name]) {
+      delete state.pantryStock[name];
+      showToast(`"${name}"을(를) 장보기 목록으로 되돌렸어요.`);
+    } else {
+      state.pantryStock[name] = true;
+      showToast(`"${name}" 보유 중! 장보기 목록에서 제외됐어요.`);
+    }
+    saveState();
+    renderGrocery();
+  });
+
+  // Firebase Auth 로그인 / 로그아웃
+  document.getElementById('btnFbSignIn')?.addEventListener('click', signInFirebaseEmail);
+  document.getElementById('btnFbSignOut')?.addEventListener('click', () => {
+    window.__fbAuth = { idToken: '', refreshToken: '', email: '' };
+    updateFbAuthUI();
+    showSyncFeedback('세션 로그아웃 완료. 기본 룸 모드로 돌아갔습니다.');
+  });
+});
+
+
+// ==================== 진짜 종단간 암호화 (E2EE · Web Crypto API AES-256-GCM) ====================
+function bytesToB64Url(bytes) {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64UrlToBytes(str) {
+  let b64 = String(str || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function generateRandomRoomId() {
+  const arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return 'ahei-' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+}
+function generateRandomE2eeKey() {
+  const arr = new Uint8Array(32); // 256-bit AES key
+  crypto.getRandomValues(arr);
+  return bytesToB64Url(arr);
+}
+async function importRawAesKey(b64Key) {
+  const raw = b64UrlToBytes(b64Key);
+  if (raw.length !== 32) throw new Error('유효한 256비트 키가 아닙니다.');
+  return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+}
+async function e2eeEncryptPayload(payload, b64Key) {
+  const key = await importRawAesKey(b64Key);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const pt = new TextEncoder().encode(JSON.stringify(payload));
+  const ctBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, pt);
+  return {
+    e2ee: true,
+    v: 2,
+    iv: bytesToB64Url(iv),
+    ct: bytesToB64Url(new Uint8Array(ctBuf)),
+    updatedAt: payload.updatedAt || Date.now(),
+  };
+}
+async function e2eeDecryptPayload(envelope, b64Key) {
+  const key = await importRawAesKey(b64Key);
+  const iv = b64UrlToBytes(envelope.iv);
+  const ct = b64UrlToBytes(envelope.ct);
+  const ptBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+  return JSON.parse(new TextDecoder().decode(ptBuf));
+}
+
+function buildInviteUrl() {
+  const room = state.syncConfig.firebaseRoom;
+  const key = state.syncConfig.e2eeKey;
+  if (!room || !key) return '';
+  const base = window.location.protocol.startsWith('http')
+    ? window.location.href.split('#')[0]
+    : PUBLIC_APP_URL;
+  return `${base}#room=${encodeURIComponent(room)}&key=${encodeURIComponent(key)}`;
+}
+
+function buildFirebaseRulesJson(roomId) {
+  return JSON.stringify({
+    rules: {
+      '.read': false,
+      '.write': false,
+      ahei_rooms: {
+        [roomId || '여기에_룸ID_입력']: {
+          '.read': true,
+          '.write': true,
+        }
+      }
+    }
+  }, null, 2);
+}
+
+function createNewE2eeRoom() {
+  if (!window.crypto || !crypto.subtle) {
+    showToast('이 브라우저 환경에서는 Web Crypto 암호화를 사용할 수 없어요.');
+    return null;
+  }
+  const roomId = generateRandomRoomId();
+  const e2eeKey = generateRandomE2eeKey();
+  state.syncConfig.firebaseUrl = state.syncConfig.firebaseUrl || DEFAULT_FIREBASE_URL;
+  state.syncConfig.firebaseRoom = roomId;
+  state.syncConfig.e2eeKey = e2eeKey;
+  state.syncConfig.mode = 'firebase';
+  state.dismissedOnboarding = true;
+  saveState(true);
+  startCloudPolling();
+  return { roomId, e2eeKey };
+}
+
+function tryHandleInviteHash() {
+  const hash = window.location.hash || '';
+  if (!hash.includes('room=') || !hash.includes('key=')) return false;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const room = (params.get('room') || '').trim();
+  const key = (params.get('key') || '').trim();
+  if (!room || !key) return false;
+  state.syncConfig.firebaseUrl = state.syncConfig.firebaseUrl || DEFAULT_FIREBASE_URL;
+  state.syncConfig.firebaseRoom = room;
+  state.syncConfig.e2eeKey = key;
+  state.syncConfig.mode = 'firebase';
+  state.dismissedOnboarding = true;
+  saveState(true);
+  // 주소창 #해시 즉시 제거 (캡처·방문 기록 노출 최소화)
+  try {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  } catch (e) {}
+  startCloudPolling();
+  showToast('🔒 초대 링크로 E2EE 커플 룸이 연결됐어요!');
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. 초대 링크 해시 우선 처리
+  const joinedViaHash = tryHandleInviteHash();
+
+  // 2. 첫 접속(저장된 룸 ID & 해시 없음) 시 커플 연결 시트 표시
+  if (!joinedViaHash && !state.syncConfig.firebaseRoom && !state.dismissedOnboarding) {
+    setTimeout(() => openModal('modalOnboarding'), 180);
+  }
+
+  // 온보딩 버튼들
+  document.getElementById('btnCreateCoupleRoom')?.addEventListener('click', () => {
+    const res = createNewE2eeRoom();
+    if (!res) return;
+    document.getElementById('onboardRoomId').value = res.roomId;
+    document.getElementById('onboardInitActions').classList.add('hidden');
+    document.getElementById('onboardCreatedPanel').classList.remove('hidden');
+    showToast('새 E2EE 커플 룸이 생성됐어요!');
+  });
+  document.getElementById('btnStartLocalOnly')?.addEventListener('click', () => {
+    state.dismissedOnboarding = true;
+    saveState(true);
+    closeModal('modalOnboarding');
+    showToast('로컬 모드로 시작했어요. 상단 연동 버튼에서 언제든 연결할 수 있어요.');
+  });
+  document.getElementById('btnCopyInviteLinkOnboard')?.addEventListener('click', () => {
+    const url = buildInviteUrl();
+    if (url) copyText(url, '#해시 초대 링크가 복사됐어요! 상대방에게 보내 주세요.');
+  });
+  document.getElementById('btnCopyRulesOnboard')?.addEventListener('click', () => {
+    copyText(buildFirebaseRulesJson(state.syncConfig.firebaseRoom), 'Firebase 보안 규칙 JSON이 복사됐어요!');
+  });
+  document.getElementById('btnFinishOnboarding')?.addEventListener('click', () => {
+    closeModal('modalOnboarding');
+  });
+
+  // 연동 모달 안 E2EE 버튼들
+  document.getElementById('btnModalNewE2eeRoom')?.addEventListener('click', () => {
+    const res = createNewE2eeRoom();
+    if (!res) return;
+    document.getElementById('fbRoom').value = res.roomId;
+    showSyncFeedback('새 E2EE 커플 룸이 생성됐습니다. 아래 초대 링크와 규칙 JSON을 복사해 주세요!');
+  });
+  document.getElementById('btnModalCopyInvite')?.addEventListener('click', () => {
+    const url = buildInviteUrl();
+    if (!url) { showSyncFeedback('먼저 [새 E2EE 룸 생성]을 눌러 룸과 암호화 키를 만들어 주세요.', true); return; }
+    copyText(url, '#해시 초대 링크가 복사됐어요!');
+  });
+  document.getElementById('btnModalCopyRules')?.addEventListener('click', () => {
+    const r = document.getElementById('fbRoom').value.trim() || state.syncConfig.firebaseRoom;
+    copyText(buildFirebaseRulesJson(r), '현재 룸 ID가 반영된 Firebase 규칙 JSON이 복사됐어요!');
+  });
+  document.getElementById('btnDismissE2eeErr')?.addEventListener('click', () => {
+    document.getElementById('e2eeErrorBanner')?.classList.add('hidden');
   });
 });
 
